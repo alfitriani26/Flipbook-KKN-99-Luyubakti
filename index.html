@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Flipbook Profil Desa Luyubakti Tahun 2026: informasi wilayah, pendidikan, kesehatan, UMKM, dan fasilitas desa di Kecamatan Puspahiang." />
+  <title>Flipbook Profil Desa Luyubakti 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Control Bar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button id="btn-cover" class="brand-btn" type="button" title="Kembali ke Sampul">
+          <span class="brand-emblem brand-emblem--logo" aria-hidden="true">
+            <img class="brand-logo" src="logo-kkn99.png" alt="Logo KKN 99 Desa Luyubakti" />
+          </span>
+          <span class="brand-text">
+            <strong>Profil Desa Luyubakti</strong>
+            <small>Kecamatan Puspahiang, Kabupaten Tasikmalaya (2026)</small>
+          </span>
+        </button>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Navigasi Cepat">
+        <button id="btn-toc" class="tool-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"></path>
+          </svg>
+          Daftar Isi
+        </button>
+        <select id="page-select" class="page-select" aria-label="Pilih Halaman"></select>
+        <button id="btn-highlight-isi" class="tool-btn tool-btn--active" type="button" aria-pressed="true" title="Sorot bagian yang masih perlu diisi">
+          Sorot [isi] <span id="isi-count-pill" class="count-pill">0</span>
+        </button>
+        <button id="btn-download-pdf" class="tool-btn tool-btn--primary" type="button" title="Simpan seluruh halaman buku sebagai PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4"></path>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+          </svg>
+          Unduh PDF
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Flipbook Stage -->
+    <main class="stage" aria-live="polite">
+      <button id="btn-prev" class="nav-arrow nav-arrow--prev" type="button" aria-label="Halaman sebelumnya" title="Halaman sebelumnya (Panah Kiri)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+
+      <div id="book-viewport" class="book-viewport">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <button id="btn-next" class="nav-arrow nav-arrow--next" type="button" aria-label="Halaman berikutnya" title="Halaman berikutnya (Panah Kanan)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+    </main>
+
+    <!-- Bottom Progress & Chapter Quick Bar -->
+    <footer class="bottombar">
+      <div id="chapter-pills" class="chapter-pills" aria-label="Pintasan Bab"></div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="bottom-page-indicator" class="bottom-indicator">Halaman 1 dari 1</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Wadah cetak / ekspor seluruh halaman ke PDF -->
+  <div id="print-book" class="print-book"></div>
+
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
