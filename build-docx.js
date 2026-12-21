@@ -207,26 +207,26 @@ function themeColors(theme) {
   switch (theme) {
     case "forest":
       return {
-        bg: "163729",
+        bg: "011d4a",
         eyebrow: "E6C477",
         title: "FFFCF5",
         summary: "ECE6DA",
         statBg: "224D3A",
         statText: "E6C477",
         footer: "C5CFC9",
-        border: "0E241B",
+        border: "011536",
         isDark: true
       };
     case "terracotta":
       return {
-        bg: "6B352A",
+        bg: "174077",
         eyebrow: "E6C477",
         title: "FFFCF5",
         summary: "F3E7DE",
         statBg: "7E4135",
         statText: "E6C477",
         footer: "DFC9BF",
-        border: "47211A",
+        border: "0A2040",
         isDark: true
       };
     case "slate":
@@ -244,10 +244,10 @@ function themeColors(theme) {
     default:
       return {
         bg: "F3EDE0",
-        eyebrow: "2D6A4F",
-        title: "1B4332",
+        eyebrow: "0E4391",
+        title: "022A67",
         summary: "526158",
-        statBg: "1B4332",
+        statBg: "022A67",
         statText: "FFFFFF",
         footer: "75857B",
         border: "DFD6C3",
@@ -318,7 +318,7 @@ function buildLeftPanelXml(page, bookmarkAnchor) {
           padBot: 120,
           padLeft: 140,
           padRight: 140,
-          borders: { all: { val: "single", sz: 6, color: tc.isDark ? "E6C477" : "1B4332" } }
+          borders: { all: { val: "single", sz: 6, color: tc.isDark ? "E6C477" : "022A67" } }
         })
       ),
       [LEFT_W - 440]
@@ -332,7 +332,7 @@ function buildLeftPanelXml(page, bookmarkAnchor) {
     const colB = hlW - colA;
     const headerRow = wRow(
       wCell(
-        wPara(wRun(left.highlightsTitle || "Ringkasan", { bold: true, caps: true, color: "1B4332", sz: 15 }), {
+        wPara(wRun(left.highlightsTitle || "Ringkasan", { bold: true, caps: true, color: "022A67", sz: 15 }), {
           after: 0
         }),
         hlW,
@@ -388,7 +388,7 @@ function buildProfileCardXml(profile, compact = false) {
       align: "center"
     }),
     badgeW,
-    { fill: "1B4332", vAlign: "center", padTop: 70, padBot: 70, padLeft: 60, padRight: 60 }
+    { fill: "022A67", vAlign: "center", padTop: 70, padBot: 70, padLeft: 60, padRight: 60 }
   );
 
   const infoChipText = (profile.shortInfo || [])
@@ -396,7 +396,7 @@ function buildProfileCardXml(profile, compact = false) {
     .join("   •   ");
 
   const titleCell = wCell(
-    wPara(wRunsWithIsi(profile.name, { font: "Georgia", bold: true, color: "1B4332", sz: compact ? 21 : 24 }), {
+    wPara(wRunsWithIsi(profile.name, { font: "Georgia", bold: true, color: "022A67", sz: compact ? 21 : 24 }), {
       after: 30
     }) +
       wPara(wRunsWithIsi(infoChipText, { bold: true, color: "526158", sz: compact ? 15 : 16 }), {
@@ -417,7 +417,7 @@ function buildProfileCardXml(profile, compact = false) {
   if (profile.facts && profile.facts.length) {
     profile.facts.forEach((f) => {
       bodyContent += wPara(
-        wRun(`${f.label}: `, { bold: true, color: "1B4332", sz: 16 }) +
+        wRun(`${f.label}: `, { bold: true, color: "022A67", sz: 16 }) +
           wRunsWithIsi(f.value, { color: "1E2923", sz: 16 }),
         { after: 35, line: 230 }
       );
@@ -440,14 +440,14 @@ function buildProfileCardXml(profile, compact = false) {
     wRun(profile.contactTitle || "Kotak Informasi & Kontak", {
       bold: true,
       caps: true,
-      color: "1B4332",
+      color: "022A67",
       sz: 15
     }),
     { after: 40 }
   );
   (profile.contactBox || []).forEach((c) => {
     contactXml += wPara(
-      wRun(`${c.label}: `, { bold: true, color: "2D6A4F", sz: compact ? 15 : 16 }) +
+      wRun(`${c.label}: `, { bold: true, color: "0E4391", sz: compact ? 15 : 16 }) +
         wRunsWithIsi(c.value, { color: "1E2923", sz: compact ? 15 : 16 }),
       { after: 25, line: 220 }
     );
@@ -456,7 +456,7 @@ function buildProfileCardXml(profile, compact = false) {
   cardRows += wRow(
     wCell(contactXml, w, {
       gridSpan: 2,
-      fill: "E6F0EB",
+      fill: "E8EEF7",
       padTop: compact ? 60 : 80,
       padBot: compact ? 55 : 75,
       padLeft: 110,
@@ -508,7 +508,7 @@ function buildKVTableXml(title, rows, width) {
   const colA = Math.round(width * 0.44);
   const colB = width - colA;
   const header = wRow(
-    wCell(wPara(wRun(title, { bold: true, caps: true, color: "1B4332", sz: 16 }), { after: 0 }), width, {
+    wCell(wPara(wRun(title, { bold: true, caps: true, color: "022A67", sz: 16 }), { after: 0 }), width, {
       gridSpan: 2,
       fill: "F6F1E6",
       padTop: 70,
@@ -562,13 +562,13 @@ function buildRightBodyXml(page) {
           const infoRuns =
             wHyperlink(
               anchor,
-              wRun(ch.title, { bold: true, color: "1B4332", sz: 19, underline: "single" })
+              wRun(ch.title, { bold: true, color: "022A67", sz: 19, underline: "single" })
             ) + wRun(`\n`, { sz: 10 });
           return wRow(
             wCell(
               wPara(wRun(ch.number, { bold: true, color: "FFFFFF", sz: 17 }), { after: 0, align: "center" }),
               colNum,
-              { fill: "1B4332", vAlign: "center", padTop: 70, padBot: 70, padLeft: 50, padRight: 50 }
+              { fill: "022A67", vAlign: "center", padTop: 70, padBot: 70, padLeft: 50, padRight: 50 }
             ) +
               wCell(
                 wPara(infoRuns.replace("\n", ""), { after: 20 }) +
@@ -580,7 +580,7 @@ function buildRightBodyXml(page) {
                 wPara(
                   wHyperlink(
                     anchor,
-                    wRun(`Hal. ${idx + 1}`, { bold: true, color: "2D6A4F", sz: 17 })
+                    wRun(`Hal. ${idx + 1}`, { bold: true, color: "0E4391", sz: 17 })
                   ),
                   { after: 0, align: "right" }
                 ),
@@ -624,14 +624,14 @@ function buildRightBodyXml(page) {
         ? wTable(
             wRow(
               wCell(
-                wPara(wRun(page.story.originTitle, { bold: true, color: "1B4332", sz: 17 }), { after: 40 }) +
+                wPara(wRun(page.story.originTitle, { bold: true, color: "022A67", sz: 17 }), { after: 40 }) +
                   wPara(wRunsWithIsi(page.story.originText, { color: "1E2923", sz: 16 }), { after: 0, line: 230 }),
                 half,
                 { fill: "FFFFFF", borders: { all: { val: "single", sz: 6, color: "DFD6C3" } }, padTop: 80, padBot: 80, padLeft: 100, padRight: 100 }
               ) +
                 wCell("", gap, { padTop: 0, padBot: 0, padLeft: 0, padRight: 0 }) +
                 wCell(
-                  wPara(wRun(page.story.foundersTitle, { bold: true, color: "1B4332", sz: 17 }), { after: 40 }) +
+                  wPara(wRun(page.story.foundersTitle, { bold: true, color: "022A67", sz: 17 }), { after: 40 }) +
                     wPara(wRunsWithIsi(page.story.foundersText, { color: "1E2923", sz: 16 }), { after: 0, line: 230 }),
                   half,
                   { fill: "FFFFFF", borders: { all: { val: "single", sz: 6, color: "DFD6C3" } }, padTop: 80, padBot: 80, padLeft: 100, padRight: 100 }
@@ -642,7 +642,7 @@ function buildRightBodyXml(page) {
         : "";
 
       const tlHeader = wRow(
-        wCell(wPara(wRun(page.timelineTitle, { bold: true, caps: true, color: "1B4332", sz: 16 }), { after: 0 }), w, {
+        wCell(wPara(wRun(page.timelineTitle, { bold: true, caps: true, color: "022A67", sz: 16 }), { after: 0 }), w, {
           fill: "F6F1E6",
           padTop: 70,
           padBot: 70,
@@ -665,7 +665,7 @@ function buildRightBodyXml(page) {
                 padLeft: 120,
                 padRight: 100,
                 borders: {
-                  left: { val: "single", sz: 18, color: "2D6A4F" },
+                  left: { val: "single", sz: 18, color: "0E4391" },
                   bottom: { val: "single", sz: 4, color: "EAE3D3" }
                 }
               }
@@ -722,24 +722,24 @@ function buildRightBodyXml(page) {
       const g3 = w - col3 * 2 - gGap * 2;
       const groupRow = wRow(
         wCell(
-          wPara(wRun(page.groups[0].badge, { bold: true, caps: true, color: "1B4332", sz: 14 }), { after: 30 }) +
-            wPara(wRun(page.groups[0].title, { bold: true, color: "1B4332", sz: 17 }), { after: 30 }) +
+          wPara(wRun(page.groups[0].badge, { bold: true, caps: true, color: "022A67", sz: 14 }), { after: 30 }) +
+            wPara(wRun(page.groups[0].title, { bold: true, color: "022A67", sz: 17 }), { after: 30 }) +
             wPara(wRun(page.groups[0].text, { color: "526158", sz: 15 }), { after: 0, line: 220 }),
           col3,
           { fill: "FFFFFF", borders: { all: { val: "single", sz: 6, color: "DFD6C3" } } }
         ) +
           wCell("", gGap, { padLeft: 0, padRight: 0 }) +
           wCell(
-            wPara(wRun(page.groups[1].badge, { bold: true, caps: true, color: "1B4332", sz: 14 }), { after: 30 }) +
-              wPara(wRun(page.groups[1].title, { bold: true, color: "1B4332", sz: 17 }), { after: 30 }) +
+            wPara(wRun(page.groups[1].badge, { bold: true, caps: true, color: "022A67", sz: 14 }), { after: 30 }) +
+              wPara(wRun(page.groups[1].title, { bold: true, color: "022A67", sz: 17 }), { after: 30 }) +
               wPara(wRun(page.groups[1].text, { color: "526158", sz: 15 }), { after: 0, line: 220 }),
             col3,
             { fill: "FFFFFF", borders: { all: { val: "single", sz: 6, color: "DFD6C3" } } }
           ) +
           wCell("", gGap, { padLeft: 0, padRight: 0 }) +
           wCell(
-            wPara(wRun(page.groups[2].badge, { bold: true, caps: true, color: "1B4332", sz: 14 }), { after: 30 }) +
-              wPara(wRun(page.groups[2].title, { bold: true, color: "1B4332", sz: 17 }), { after: 30 }) +
+            wPara(wRun(page.groups[2].badge, { bold: true, caps: true, color: "022A67", sz: 14 }), { after: 30 }) +
+              wPara(wRun(page.groups[2].title, { bold: true, color: "022A67", sz: 17 }), { after: 30 }) +
               wPara(wRun(page.groups[2].text, { color: "526158", sz: 15 }), { after: 0, line: 220 }),
             g3,
             { fill: "FFFFFF", borders: { all: { val: "single", sz: 6, color: "DFD6C3" } } }
@@ -747,7 +747,7 @@ function buildRightBodyXml(page) {
       );
 
       const fHeader = wRow(
-        wCell(wPara(wRun("Gambaran Umum Lapangan", { bold: true, caps: true, color: "1B4332", sz: 16 }), { after: 0 }), w, {
+        wCell(wPara(wRun("Gambaran Umum Lapangan", { bold: true, caps: true, color: "022A67", sz: 16 }), { after: 0 }), w, {
           fill: "F6F1E6"
         })
       );
@@ -755,7 +755,7 @@ function buildRightBodyXml(page) {
         .map((f) =>
           wRow(
             wCell(
-              wPara(wRun(f.label, { bold: true, color: "1B4332", sz: 16 }), { after: 25 }) +
+              wPara(wRun(f.label, { bold: true, color: "022A67", sz: 16 }), { after: 25 }) +
                 wPara(wRunsWithIsi(f.text, { color: "1E2923", sz: 16 }), { after: 0, line: 230 }),
               w,
               { fill: "FFFFFF" }
@@ -803,7 +803,7 @@ function buildRightBodyXml(page) {
           const inner = wTable(
             wRow(
               wCell(
-                wPara(wRun(`${ph.number} • [Tempel Foto di Sini]`, { bold: true, color: "2D6A4F", sz: 16 }), {
+                wPara(wRun(`${ph.number} • [Tempel Foto di Sini]`, { bold: true, color: "0E4391", sz: 16 }), {
                   after: 0,
                   align: "center"
                 }),
@@ -839,7 +839,7 @@ function buildRightBodyXml(page) {
       const thanksBox = wTable(
         wRow(
           wCell(
-            wPara(wRun(page.thanks.title, { font: "Georgia", bold: true, color: "1B4332", sz: 22 }), { after: 60 }) +
+            wPara(wRun(page.thanks.title, { font: "Georgia", bold: true, color: "022A67", sz: 22 }), { after: 60 }) +
               wPara(wRunsWithIsi(page.thanks.body, { color: "1E2923", sz: 17 }), { after: 0, line: 250 }),
             w,
             { fill: "FFFFFF", borders: { all: { val: "single", sz: 6, color: "DFD6C3" } }, padTop: 100, padBot: 100, padLeft: 120, padRight: 120 }
@@ -853,15 +853,15 @@ function buildRightBodyXml(page) {
       const c3 = w - c1 - c2;
       const tHeader =
         wRow(
-          wCell(wPara(wRun("Tim Penyusun Profil Desa Luyubakti 2026", { bold: true, caps: true, color: "1B4332", sz: 16 }), { after: 0 }), w, {
+          wCell(wPara(wRun("Tim Penyusun Profil Desa Luyubakti 2026", { bold: true, caps: true, color: "022A67", sz: 16 }), { after: 0 }), w, {
             gridSpan: 3,
             fill: "F6F1E6"
           })
         ) +
         wRow(
-          wCell(wPara(wRun("Peran / Divisi", { bold: true, color: "1B4332", sz: 16 }), { after: 0 }), c1, { fill: "FAF7EF" }) +
-            wCell(wPara(wRun("Nama", { bold: true, color: "1B4332", sz: 16 }), { after: 0 }), c2, { fill: "FAF7EF" }) +
-            wCell(wPara(wRun("Keterangan", { bold: true, color: "1B4332", sz: 16 }), { after: 0 }), c3, { fill: "FAF7EF" })
+          wCell(wPara(wRun("Peran / Divisi", { bold: true, color: "022A67", sz: 16 }), { after: 0 }), c1, { fill: "FAF7EF" }) +
+            wCell(wPara(wRun("Nama", { bold: true, color: "022A67", sz: 16 }), { after: 0 }), c2, { fill: "FAF7EF" }) +
+            wCell(wPara(wRun("Keterangan", { bold: true, color: "022A67", sz: 16 }), { after: 0 }), c3, { fill: "FAF7EF" })
         );
 
       const tRows = page.team
@@ -948,7 +948,7 @@ function buildSpreadXml(page, index) {
     const spread = wTable(
       wRow(
         wCell(leftCover, halfW, {
-          fill: "163729",
+          fill: "011d4a",
           vAlign: "center",
           padTop: 320,
           padBot: 320,
@@ -962,7 +962,7 @@ function buildSpreadXml(page, index) {
           }
         }) +
           wCell(rightCover, halfW, {
-            fill: "1B4332",
+            fill: "022A67",
             vAlign: "center",
             padTop: 320,
             padBot: 320,
@@ -1029,7 +1029,7 @@ function buildSpreadXml(page, index) {
     const spread = wTable(
       wRow(
         wCell(leftBack, halfW, {
-          fill: "163729",
+          fill: "011d4a",
           vAlign: "center",
           padTop: 320,
           padBot: 320,
@@ -1043,7 +1043,7 @@ function buildSpreadXml(page, index) {
           }
         }) +
           wCell(rightBack, halfW, {
-            fill: "1B4332",
+            fill: "022A67",
             vAlign: "center",
             padTop: 320,
             padBot: 320,
@@ -1074,12 +1074,12 @@ function buildSpreadXml(page, index) {
         { padTop: 0, padBot: 40, padLeft: 0, padRight: 40 }
       ) +
         wCell(
-          wPara(wRun(page.category, { bold: true, caps: true, color: "1B4332", sz: 15 }), {
+          wPara(wRun(page.category, { bold: true, caps: true, color: "022A67", sz: 15 }), {
             after: 0,
             align: "right"
           }),
           RIGHT_INNER_W - Math.round(RIGHT_INNER_W * 0.68),
-          { fill: "E6F0EB", padTop: 40, padBot: 40, padLeft: 80, padRight: 80 }
+          { fill: "E8EEF7", padTop: 40, padBot: 40, padLeft: 80, padRight: 80 }
         )
     ),
     [Math.round(RIGHT_INNER_W * 0.68), RIGHT_INNER_W - Math.round(RIGHT_INNER_W * 0.68)]
@@ -1087,7 +1087,7 @@ function buildSpreadXml(page, index) {
 
   const rightFooter = wPara(
     wRun("Desa Luyubakti • Kec. Puspahiang          ", { color: "75857B", sz: 15 }) +
-      wRun(`Halaman ${pageNumber} dari ${totalPages}`, { bold: true, color: "1B4332", sz: 16 }),
+      wRun(`Halaman ${pageNumber} dari ${totalPages}`, { bold: true, color: "022A67", sz: 16 }),
     { before: 100, after: 0, align: "right" }
   );
 

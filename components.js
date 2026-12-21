@@ -188,9 +188,6 @@ function renderCoverRightHalf(page, ctx) {
         </div>
 
         <div class="cover-footer">
-          <button type="button" class="cover-cta" data-goto-page="1">
-            Buka Buku &rarr;
-          </button>
           <div class="cover-page-num">${formatText(cover.publisher)}</div>
           <div class="cover-page-num">Halaman ${ctx.pageNumber} dari ${ctx.totalPages}</div>
         </div>
@@ -273,22 +270,23 @@ function renderBookIconSvg() {
 }
 
 function renderLogoCrestHtml() {
-  return `<img class="cover-logo-img" src="logo-kkn99.png" alt="Logo KKN 99 Desa Luyubakti Universitas Siliwangi" />`;
+  return `<img class="cover-logo-img" src="logo-kkn99-mark.png" alt="Logo KKN 99 Desa Luyubakti Universitas Siliwangi" />`;
 }
 
 function renderCoverSingle(page, opts = {}) {
   const c = page.cover;
   const isInteractive = Boolean(opts.interactive);
+  const matchScreen = Boolean(opts.matchScreen);
+  const showScreenChrome = isInteractive || matchScreen;
   const wrapperClass = isInteractive
     ? `book-single-cover book-single-cover--front panel-right panel-right--cover ${opts.animClass || ""}`
-    : "panel-right panel-right--cover single-cover";
+    : matchScreen
+      ? "panel-right panel-right--cover single-cover single-cover--match single-cover--front"
+      : "panel-right panel-right--cover single-cover";
 
-  const footerHtml = isInteractive
+  const footerHtml = showScreenChrome
     ? `
       <div class="cover-footer">
-        <button type="button" class="cover-cta" data-goto-page="1">
-          Buka Buku &rarr;
-        </button>
         <div class="cover-page-num">Disusun oleh Tim Penyusun</div>
         <div class="cover-page-num">Halaman ${opts.pageNumber} dari ${opts.totalPages}</div>
       </div>`
@@ -299,7 +297,7 @@ function renderCoverSingle(page, opts = {}) {
 
   return `
     <article class="${wrapperClass}" aria-label="Sampul Depan">
-      ${isInteractive ? '<div class="book-spine-edge" aria-hidden="true"></div>' : ""}
+      ${showScreenChrome ? '<div class="book-spine-edge" aria-hidden="true"></div>' : ""}
       <div class="cover-frame">
         <div class="single-cover-top">
           <div class="cover-eyebrow">Dokumen Profil Desa</div>
@@ -319,14 +317,18 @@ function renderCoverSingle(page, opts = {}) {
 function renderBackCoverSingle(page, opts = {}) {
   const bc = page.backCover;
   const isInteractive = Boolean(opts.interactive);
+  const matchScreen = Boolean(opts.matchScreen);
+  const showScreenChrome = isInteractive || matchScreen;
   const wrapperClass = isInteractive
     ? `book-single-cover book-single-cover--back panel-right panel-right--cover ${opts.animClass || ""}`
-    : "panel-right panel-right--cover single-cover";
+    : matchScreen
+      ? "panel-right panel-right--cover single-cover single-cover--match single-cover--back"
+      : "panel-right panel-right--cover single-cover";
 
-  const footerHtml = isInteractive
+  const footerHtml = showScreenChrome
     ? `
       <div class="cover-footer">
-        <button type="button" class="cover-cta" data-goto-page="0">
+        <button type="button" class="cover-cta" ${isInteractive ? 'data-goto-page="0"' : 'tabindex="-1" aria-hidden="true"'}>
           &larr; Kembali ke Sampul Depan
         </button>
         <div class="cover-page-num">${formatText(bc.note)}</div>
@@ -339,7 +341,7 @@ function renderBackCoverSingle(page, opts = {}) {
 
   return `
     <article class="${wrapperClass}" aria-label="Sampul Belakang">
-      ${isInteractive ? '<div class="book-spine-edge book-spine-edge--right" aria-hidden="true"></div>' : ""}
+      ${showScreenChrome ? '<div class="book-spine-edge book-spine-edge--right" aria-hidden="true"></div>' : ""}
       <div class="cover-frame">
         <div class="single-cover-top">
           <div class="cover-eyebrow">Tentang Buku Ini</div>
