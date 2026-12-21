@@ -1105,11 +1105,10 @@ a:focus-visible {
 .right-body {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-right: 2px;
 }
 
 .right-footer {
@@ -1160,15 +1159,15 @@ body:not(.highlight-isi) .isi-tag {
 /* Daftar Isi (TOC) */
 .toc-list {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 .toc-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 11px;
+  padding: 7px 12px;
   border-radius: 10px;
   border: 1px solid var(--paper-border);
   background: #fff;
@@ -1392,15 +1391,15 @@ body:not(.highlight-isi) .isi-tag {
 }
 
 .history-compact-card {
-  padding: 9px 12px;
+  padding: 7px 11px;
 }
 
 .history-compact-card h3 {
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .timeline--compact {
-  gap: 5px;
+  gap: 4px;
   padding-left: 19px;
 }
 
@@ -1409,7 +1408,7 @@ body:not(.highlight-isi) .isi-tag {
 }
 
 .timeline--compact .timeline-item {
-  padding: 6px 10px;
+  padding: 4.5px 9px;
 }
 
 .timeline--compact .timeline-item::before {
@@ -1441,10 +1440,10 @@ body:not(.highlight-isi) .isi-tag {
   background: #fff;
   border: 1px solid var(--paper-border);
   border-radius: 12px;
-  padding: 16px 18px;
+  padding: 10px 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   box-shadow: 0 2px 8px rgba(27, 67, 50, 0.04);
 }
 
@@ -1733,7 +1732,7 @@ body:not(.highlight-isi) .isi-tag {
 .gallery-grid-2x3 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 9px;
 }
 
 .photo-card {
@@ -1746,7 +1745,7 @@ body:not(.highlight-isi) .isi-tag {
 }
 
 .photo-placeholder {
-  height: 108px;
+  height: 94px;
   background: linear-gradient(135deg, #e7efe9 0%, #f3ecdc 100%);
   border-bottom: 1px solid var(--paper-border);
   display: flex;
