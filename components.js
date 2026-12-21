@@ -135,7 +135,7 @@ function renderLeftPanel(page) {
 
   return `
     <aside class="panel-left ${themeClass}">
-      <div>
+      <div class="left-body">
         <div class="left-eyebrow">${escapeHtml(left.eyebrow || page.category)}</div>
         <h2 class="left-title">${formatText(left.title || "")}</h2>
         <p class="left-summary">${formatText(left.summary || "")}</p>
@@ -234,15 +234,12 @@ function renderBackCoverRightHalf(page, ctx) {
         <div>
           <span class="cover-year-badge">Sampul Belakang</span>
           <div class="cover-crest cover-crest--logo" aria-hidden="true">${renderLogoCrestHtml()}</div>
-          <h2 class="cover-title" style="font-size: 1.85rem;">${escapeHtml(bc.title)}</h2>
+          <h2 class="cover-title cover-title--back">${escapeHtml(bc.title)}</h2>
           <p class="cover-subtitle">${formatText(bc.contact)}</p>
           <div class="cover-location">${formatText(bc.note)}</div>
         </div>
 
         <div class="cover-footer">
-          <button type="button" class="cover-cta" data-goto-page="0">
-            &larr; Kembali ke Sampul Depan
-          </button>
           <div class="cover-page-num">Halaman ${ctx.pageNumber} dari ${ctx.totalPages}</div>
         </div>
       </div>
@@ -328,9 +325,6 @@ function renderBackCoverSingle(page, opts = {}) {
   const footerHtml = showScreenChrome
     ? `
       <div class="cover-footer">
-        <button type="button" class="cover-cta" ${isInteractive ? 'data-goto-page="0"' : 'tabindex="-1" aria-hidden="true"'}>
-          &larr; Kembali ke Sampul Depan
-        </button>
         <div class="cover-page-num">${formatText(bc.note)}</div>
         <div class="cover-page-num">Halaman ${opts.pageNumber} dari ${opts.totalPages}</div>
       </div>`
@@ -608,23 +602,28 @@ function renderGalleryBody(page) {
   return `
     <div class="gallery-grid-2x3">
       ${page.photos
-        .map(
-          (photo) => `
-          <figure class="photo-card" style="margin:0;">
-            <div class="photo-placeholder">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <circle cx="8.5" cy="10.5" r="1.5"></circle>
-                <path d="M21 16l-5-5L5 19"></path>
-              </svg>
-              <span>${escapeHtml(photo.number)} • [isi]</span>
-            </div>
+        .map((photo) => {
+          const mediaHtml = photo.image
+            ? `<div class="photo-media">
+                <img class="photo-img" src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.caption || photo.number || "Foto dokumentasi")}" loading="lazy" />
+              </div>`
+            : `<div class="photo-placeholder">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                  <path d="M21 16l-5-5L5 19"></path>
+                </svg>
+                <span>${escapeHtml(photo.number)} • [isi]</span>
+              </div>`;
+          return `
+          <figure class="photo-card">
+            ${mediaHtml}
             <figcaption class="photo-meta">
               <div class="photo-caption">${formatText(photo.caption)}</div>
               <div class="photo-date">Tanggal: ${formatText(photo.date)}</div>
             </figcaption>
-          </figure>`
-        )
+          </figure>`;
+        })
         .join("")}
     </div>
   `;
@@ -639,27 +638,29 @@ function renderClosingBody(page) {
 
     <div class="data-card">
       <h3>Tim Penyusun Profil Desa Luyubakti 2026</h3>
-      <table class="team-table">
-        <thead>
-          <tr>
-            <th>Peran / Divisi</th>
-            <th>Nama</th>
-            <th>Keterangan</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${page.team
-            .map(
-              (member) => `
-              <tr>
-                <td>${escapeHtml(member.role)}</td>
-                <td>${formatText(member.name)}</td>
-                <td>${formatText(member.unit)}</td>
-              </tr>`
-            )
-            .join("")}
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="team-table">
+          <thead>
+            <tr>
+              <th>Peran / Divisi</th>
+              <th>Nama</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${page.team
+              .map(
+                (member) => `
+                <tr>
+                  <td>${escapeHtml(member.role)}</td>
+                  <td>${formatText(member.name)}</td>
+                  <td>${formatText(member.unit)}</td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
     </div>
   `;
 }

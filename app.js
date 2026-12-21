@@ -1037,9 +1037,9 @@
     });
   }
   viewport.addEventListener("click", (event) => {
-    const mapImg = event.target.closest(".map-img");
-    if (mapImg && userZoom <= 1.05) {
-      openLightbox(mapImg.getAttribute("src"), mapImg.getAttribute("alt") || "Peta Wilayah Desa Luyubakti");
+    const zoomableImg = event.target.closest(".map-img, .photo-img");
+    if (zoomableImg && userZoom <= 1.05) {
+      openLightbox(zoomableImg.getAttribute("src"), zoomableImg.getAttribute("alt") || "Pratinjau gambar");
     }
   });
 
