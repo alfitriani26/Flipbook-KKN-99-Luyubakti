@@ -133,15 +133,27 @@ function renderLeftPanel(page) {
       </div>`
       : "";
 
+  const closingThanksHtml =
+    page.type === "closing" && page.thanks
+      ? `
+      <div class="closing-box closing-box--left">
+        <h3>${escapeHtml(page.thanks.title)}</h3>
+        <p>${formatText(page.thanks.body)}</p>
+      </div>`
+      : "";
+
   return `
     <aside class="panel-left ${themeClass}">
-      <div>
+      <div class="left-content">
         <div class="left-eyebrow">${escapeHtml(left.eyebrow || page.category)}</div>
         <h2 class="left-title">${formatText(left.title || "")}</h2>
         <p class="left-summary">${formatText(left.summary || "")}</p>
         ${bigStatHtml}
         ${highlightsHtml}
+        ${closingThanksHtml}
       </div>
+
+      ${renderPagePhotoSlot(page)}
 
       <div class="left-footer">
         <span>Profil Desa Luyubakti</span>
@@ -602,6 +614,117 @@ function renderUmkmSummaryBody(page) {
   `;
 }
 
+function renderKknGroupBody(page) {
+  const gp = page.groupPhoto || {};
+  const imgSrc = gp.image || "foto-kkn-bersama.jpg";
+  return `
+    <div class="kkn-group-card">
+      <div class="kkn-group-photo">
+        <div class="kkn-photo-placeholder" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <circle cx="8.5" cy="10.5" r="1.5"></circle>
+            <path d="M21 16l-5-5L5 19"></path>
+          </svg>
+          <strong>${escapeHtml(gp.title || "Foto Bersama KKN 99")}</strong>
+          <span>Letakkan berkas <code>${escapeHtml(imgSrc)}</code> di folder proyek</span>
+        </div>
+        <img
+          class="kkn-photo-img"
+          src="${escapeHtml(imgSrc)}"
+          alt="${escapeHtml(gp.title || "Foto Bersama KKN 99 Luyubakti")}"
+          onload="if(this.parentElement){this.parentElement.classList.add('has-photo');}"
+          onerror="this.remove();"
+        />
+      </div>
+
+      <div class="kkn-group-meta">
+        <div class="kkn-group-badges">
+          <span class="info-chip"><strong>Periode:</strong> ${escapeHtml(gp.date || "Desember 2026")}</span>
+          <span class="info-chip"><strong>Lokasi:</strong> ${escapeHtml(gp.location || "Desa Luyubakti")}</span>
+          <span class="info-chip"><strong>Peserta:</strong> 18 Anggota</span>
+        </div>
+        <p class="kkn-group-caption">${formatText(gp.caption || "")}</p>
+      </div>
+    </div>
+
+    <aside class="notes-box">
+      <div class="notes-box-title">Catatan Dokumentasi</div>
+      <p class="notes-box-text">${formatText(gp.note || "")}</p>
+    </aside>
+  `;
+}
+
+function renderKknMemberCard(m) {
+  return `
+    <article class="kkn-member-card kkn-member-card--split">
+      <div class="kkn-member-photo kkn-member-photo--split">
+        <div class="kkn-member-placeholder" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+          <span>Foto ${escapeHtml(m.number)}</span>
+        </div>
+        <img
+          class="kkn-photo-img"
+          src="${escapeHtml(m.photo || "")}"
+          alt="${escapeHtml(m.name || "Anggota KKN " + m.number)}"
+          onload="if(this.parentElement){this.parentElement.classList.add('has-photo');}"
+          onerror="this.remove();"
+        />
+      </div>
+
+      <div class="kkn-member-info kkn-member-info--split">
+        <div class="kkn-member-head kkn-member-head--split">
+          <span class="kkn-member-num kkn-member-num--split">${escapeHtml(m.number)}</span>
+          <strong class="kkn-member-name kkn-member-name--split">${formatText(m.name)}</strong>
+        </div>
+        <div class="kkn-member-row kkn-member-row--split"><span>Jabatan</span><b>${formatText(m.role)}</b></div>
+        <div class="kkn-member-row kkn-member-row--split"><span>Jurusan</span><b>${formatText(m.major)}</b></div>
+        <div class="kkn-member-row kkn-member-row--split"><span>Asal</span><b>${formatText(m.origin)}</b></div>
+        <div class="kkn-member-msg kkn-member-msg--split"><span>Pesan &amp; Kesan:</span> ${formatText(m.message)}</div>
+      </div>
+    </article>`;
+}
+
+function renderKknMembersLeftHalf(page) {
+  const members = (page.members || []).slice(0, 3);
+  const firstNum = members[0]?.number || "";
+  const lastNum = members[members.length - 1]?.number || "";
+  const rangeLabel = firstNum && lastNum ? `Anggota ${firstNum}–${lastNum}` : "";
+  const title = page.left?.title || "Tim KKN 99 Luyubakti";
+
+  return `
+    <aside class="panel-left panel-left--kkn-split" aria-label="${escapeHtml(title)}">
+      <header class="right-top kkn-split-header">
+        <span class="kkn-split-title">${escapeHtml(title)}</span>
+        ${rangeLabel ? `<span class="kkn-split-range">${escapeHtml(rangeLabel)}</span>` : ""}
+      </header>
+
+      <div class="right-body kkn-split-body">
+        <div class="kkn-members-grid kkn-members-grid--split">
+          ${members.map(renderKknMemberCard).join("")}
+        </div>
+      </div>
+
+      <footer class="right-footer kkn-split-footer">
+        <span>Profil Desa Luyubakti</span>
+        <span>Edisi 2026</span>
+      </footer>
+    </aside>
+  `;
+}
+
+function renderKknMembersBody(page) {
+  const members = (page.members || []).slice(3, 6);
+  return `
+    <div class="kkn-members-grid kkn-members-grid--split">
+      ${members.map(renderKknMemberCard).join("")}
+    </div>
+  `;
+}
+
 function renderGalleryBody(page) {
   return `
     <div class="gallery-grid-2x3">
@@ -630,14 +753,9 @@ function renderGalleryBody(page) {
 
 function renderClosingBody(page) {
   return `
-    <div class="closing-box">
-      <h3>${escapeHtml(page.thanks.title)}</h3>
-      <p>${formatText(page.thanks.body)}</p>
-    </div>
-
-    <div class="data-card">
+    <div class="data-card closing-team-card">
       <h3>Tim Penyusun Profil Desa Luyubakti 2026</h3>
-      <table class="team-table">
+      <table class="team-table team-table--full">
         <thead>
           <tr>
             <th>Peran / Divisi</th>
@@ -694,11 +812,92 @@ function renderRightBody(page, ctx) {
       return renderUmkmSummaryBody(page);
     case "gallery":
       return renderGalleryBody(page);
+    case "kkn-group":
+      return renderKknGroupBody(page);
+    case "kkn-members":
+      return renderKknMembersBody(page);
     case "closing":
       return renderClosingBody(page);
     default:
       return "";
   }
+}
+
+const PAGE_PHOTO_SLOTS = {
+  "profil-umum": { file: "foto-halaman-05.jpg", caption: "Dokumentasi wilayah & aktivitas warga Desa Luyubakti" },
+  "sejarah": { file: "foto-halaman-06.jpg", caption: "Jejak sejarah & tokoh pendiri Desa Luyubakti" },
+  "sejarah-2": { file: "foto-halaman-07.jpg", caption: "Dokumentasi kepemimpinan Desa Luyubakti" },
+  "pendidikan-paud": { file: "foto-halaman-08.jpg", caption: "PAUD Nurul Iman" },
+  "pendidikan-tk": { file: "foto-halaman-09.jpg", caption: "TK As-Salam & RA Desa Luyubakti" },
+  "pendidikan-sdn-cilangkap": { file: "foto-halaman-10.jpg", caption: "SDN Cilangkap" },
+  "pendidikan-sdn-mulyasari": { file: "foto-halaman-11.jpg", caption: "SDN Mulyasari" },
+  "pendidikan-sdn-bunisari": { file: "foto-halaman-12.jpg", caption: "SDN Bunisari" },
+  "pendidikan-smp-asshiddiqiyah": { file: "foto-halaman-13.jpg", caption: "SMP As-Shiddiqiyah" },
+  "pendidikan-mts-alhidayah": { file: "foto-halaman-14.jpg", caption: "MTsS Al Hidayah Sindanglengo" },
+  "pendidikan-sma-alhidayah": { file: "foto-halaman-15.jpg", caption: "SMAS Al Hidayah Puspahiang" },
+  "kesehatan-puskesmas": { file: "foto-halaman-16.jpg", caption: "Puskesmas Puspahiang" },
+  "kesehatan-pustu": { file: "foto-halaman-17.jpg", caption: "Puskesmas Pembantu (Pustu) Luyubakti" },
+  "kesehatan-posyandu": [
+    { file: "foto-halaman-18-1.jpg", caption: "Cilangkap I" },
+    { file: "foto-halaman-18-2.jpg", caption: "Cilangkap II" },
+    { file: "foto-halaman-18-3.jpg", caption: "Dangdeur" },
+    { file: "foto-halaman-18-4.jpg", caption: "Cicanir" },
+    { file: "foto-halaman-18-5.jpg", caption: "Bunisari" },
+    { file: "foto-halaman-18-6.jpg", caption: "Cikuya Girang" }
+  ],
+  "kesehatan-polindes": { file: "foto-halaman-19.jpg", caption: "Layanan kesehatan Desa Luyubakti" },
+  "umkm-kelompok-1a": [
+    { file: "foto-halaman-21-1.jpg", caption: "Pengolahan picung" },
+    { file: "foto-halaman-21-2.jpg", caption: "Pengolahan kayu" }
+  ],
+  "umkm-kelompok-1b": { file: "foto-halaman-22.jpg", caption: "Peternakan ayam pejantan" },
+  "umkm-kelompok-2a-1": [
+    { file: "foto-halaman-23-1.jpg", caption: "Keripik Warta Jaya" },
+    { file: "foto-halaman-23-2.jpg", caption: "Keripik & Sale Bu Eti (C3)" }
+  ],
+  "umkm-kelompok-2a-2": { file: "foto-halaman-24.jpg", caption: "Camilan Aci (Moring) & Sale Ibu Suryatin" },
+  "umkm-kelompok-2b-1": { file: "foto-halaman-25.jpg", caption: "Opak Ibu Rodiyah" },
+  "umkm-kelompok-2b-2": { file: "foto-halaman-26.jpg", caption: "Opak Ibu Suryani" },
+  "fasilitas-kantor": { file: "foto-halaman-28.jpg", caption: "Kantor Desa Luyubakti" },
+  "fasilitas-masjid": { file: "foto-halaman-29.jpg", caption: "Masjid & sarana ibadah Desa Luyubakti" },
+  "fasilitas-lapangan": { file: "foto-halaman-30.jpg", caption: "Lapang Sepak Bola Desa Luyubakti" },
+  "fasilitas-pasar": { file: "foto-halaman-31.jpg", caption: "Balai Pertemuan & fasilitas umum desa" },
+  "dokumentasi": { file: "foto-halaman-32.jpg", caption: "Galeri Foto Desa Luyubakti" }
+};
+
+function renderSinglePhotoFigure(slot) {
+  return `
+    <figure class="page-photo-slot">
+      <div class="page-photo-frame">
+        <div class="page-photo-placeholder" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <circle cx="8.5" cy="10.5" r="1.5"></circle>
+            <path d="M21 16l-5-5L5 19"></path>
+          </svg>
+          <code>${escapeHtml(slot.file)}</code>
+        </div>
+        <img
+          class="page-photo-img"
+          src="${escapeHtml(slot.file)}"
+          alt="${escapeHtml(slot.caption)}"
+          onload="if(this.parentElement){this.parentElement.classList.add('has-photo');}"
+          onerror="this.remove();"
+        />
+      </div>
+      <figcaption class="page-photo-caption">${escapeHtml(slot.caption)}</figcaption>
+    </figure>
+  `;
+}
+
+function renderPagePhotoSlot(page) {
+  const slot = PAGE_PHOTO_SLOTS[page.id];
+  if (!slot) return "";
+  if (Array.isArray(slot)) {
+    const gridClass = slot.length > 2 ? "page-photo-grid-6" : "page-photo-duo";
+    return `<div class="${gridClass}">${slot.map(renderSinglePhotoFigure).join("")}</div>`;
+  }
+  return renderSinglePhotoFigure(slot);
 }
 
 function renderRightPanel(page, ctx) {
@@ -740,6 +939,9 @@ function renderLeftHalf(page) {
   }
   if (page.type === "map") {
     return renderMapLeftHalf(page);
+  }
+  if (page.type === "kkn-members") {
+    return renderKknMembersLeftHalf(page);
   }
   return renderLeftPanel(page);
 }

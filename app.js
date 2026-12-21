@@ -419,6 +419,47 @@
     }, FLIP_DURATION + 120);
   }
 
+  function renderMobileFlip(fromIndex, toIndex, direction) {
+    cancelActiveFlip();
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      renderStatic();
+      return;
+    }
+
+    const oldPage = pages[fromIndex];
+    const newPage = pages[toIndex];
+    const basePage = direction === "next" ? newPage : oldPage;
+    const baseIndex = direction === "next" ? toIndex : fromIndex;
+    const sheetPage = direction === "next" ? oldPage : newPage;
+    const sheetIndex = direction === "next" ? fromIndex : toIndex;
+
+    // Scroll gently back to top of book when navigating on narrow screens
+    if (window.scrollY > 40) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    viewport.classList.toggle("book-viewport--single", isSingleCoverType(newPage));
+    viewport.innerHTML = `
+      <div class="mobile-flip-stage">
+        <div class="mobile-flip-base mobile-flip-base--${direction}">
+          ${renderBookPage(basePage, buildCtx(baseIndex))}
+        </div>
+        <div class="mobile-flip-sheet mobile-flip-sheet--${direction}" aria-hidden="true">
+          ${renderBookPage(sheetPage, buildCtx(sheetIndex))}
+        </div>
+      </div>
+    `;
+
+    updateChrome(toIndex);
+
+    flipTimer = setTimeout(() => {
+      cancelActiveFlip();
+      viewport.classList.toggle("book-viewport--single", isSingleCoverType(newPage));
+      viewport.innerHTML = renderBookPage(newPage, buildCtx(toIndex));
+    }, 580);
+  }
+
   function goToPage(index) {
     const clamped = Math.max(0, Math.min(totalPages - 1, index));
     if (clamped === currentPage && viewport.innerHTML.trim() !== "") return;
@@ -429,8 +470,10 @@
 
     const isInitial = viewport.innerHTML.trim() === "";
     const isStackedMobile = window.matchMedia("(max-width: 960px)").matches;
-    if (isInitial || isStackedMobile) {
+    if (isInitial) {
       renderStatic();
+    } else if (isStackedMobile) {
+      renderMobileFlip(prevIndex, currentPage, lastDirection);
     } else {
       renderBookFlip(prevIndex, currentPage, lastDirection);
     }

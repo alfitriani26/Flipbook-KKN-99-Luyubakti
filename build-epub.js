@@ -779,6 +779,31 @@ function renderBodyXhtml(page, pageIndex) {
       return `<table class="gallery-table">${rows.join("")}</table>`;
     }
 
+    case "kkn-group": {
+      const gp = page.groupPhoto || {};
+      return `
+        <div class="data-card">
+          <div class="photo-placeholder">${escapeXml(gp.title || "Foto Bersama KKN 99")} • [${escapeXml(gp.image || "foto-kkn-bersama.jpg")}]</div>
+          <p class="profile-description">${formatText(gp.caption || "")}</p>
+          <p class="photo-date">${escapeXml(gp.date || "Desember 2026")} • ${escapeXml(gp.location || "Desa Luyubakti")}</p>
+        </div>
+        <div class="notes-box"><div class="notes-box-title">Catatan Dokumentasi</div><div>${formatText(gp.note || "")}</div></div>
+      `;
+    }
+
+    case "kkn-members": {
+      return (page.members || [])
+        .map(
+          (m) => `
+          <div class="data-card">
+            <h3>${escapeXml(m.number)}. ${formatText(m.name)}</h3>
+            <p class="profile-description"><strong>Jabatan:</strong> ${formatText(m.role)} • <strong>Jurusan:</strong> ${formatText(m.major)} • <strong>Asal:</strong> ${formatText(m.origin)}</p>
+            <p class="photo-date"><strong>Pesan &amp; Kesan:</strong> ${formatText(m.message)}</p>
+          </div>`
+        )
+        .join("");
+    }
+
     case "closing":
       return `
         <div class="data-card">

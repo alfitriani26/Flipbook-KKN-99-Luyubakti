@@ -17,48 +17,48 @@ const FLIPBOOK_DATA = {
       number: "01",
       title: "Profil Umum Desa",
       description: "Letak geografis, batas wilayah, luas, jumlah penduduk, dan pembagian dusun/RW/RT.",
-      status: "Sebagian [isi]"
+      status: "Data Tersedia"
     },
     {
       id: "sejarah",
       number: "02",
       title: "Sejarah Desa",
-      description: "Asal-usul pemekaran, perubahan nama desa, dan garis waktu daftar kepala desa.",
+      description: "Asal-usul pemekaran, makna nama, tokoh pendiri, dan garis waktu kepala desa.",
       status: "Data Tersedia"
     },
     {
       id: "pendidikan",
       number: "03",
       title: "Lembaga Pendidikan",
-      description: "Profil PAUD, TK, SD, SMP, MTs, dan SMA di wilayah Desa Luyubakti.",
+      description: "Profil PAUD, TK/RA, MDT, SD, SMP, MTs, dan SMA di wilayah Desa Luyubakti.",
       status: "Data Tersedia"
     },
     {
       id: "kesehatan",
       number: "04",
       title: "Lembaga Kesehatan",
-      description: "Layanan Puskesmas, Pustu, Posyandu, dan Polindes beserta jadwal layanan.",
-      status: "Template [isi]"
+      description: "Layanan Puskesmas, Pustu, 6 Posyandu, dan keterangan Polindes.",
+      status: "Sebagian [isi]"
     },
     {
       id: "umkm",
       number: "05",
       title: "UMKM Desa Luyubakti",
-      description: "Ringkasan temuan serta profil 10 UMKM hasil pendataan lapangan.",
+      description: "Ringkasan temuan, potensi BUMDes, serta profil 10 UMKM hasil pendataan lapangan.",
       status: "Data Tersedia"
     },
     {
       id: "fasilitas",
       number: "06",
       title: "Fasilitas Desa",
-      description: "Kantor desa, masjid, lapangan, pasar, dan sarana umum milik desa.",
-      status: "Template [isi]"
+      description: "Kantor desa, 11 DKM masjid & 23 mushola, 2 lapangan, serta sarana umum desa.",
+      status: "Data Tersedia"
     },
     {
       id: "dokumentasi",
       number: "07",
       title: "Dokumentasi",
-      description: "Galeri foto kegiatan masyarakat, lembaga pendidikan, dan UMKM desa.",
+      description: "Galeri foto kegiatan desa serta profil 18 peserta KKN 99 Luyubakti (Desember 2026).",
       status: "Template [isi]"
     },
     {
@@ -110,7 +110,7 @@ const FLIPBOOK_DATA = {
           { label: "Penerbit", value: "Pemerintah Desa Luyubakti" },
           { label: "Tahun Terbit", value: "2026" },
           { label: "Cetakan Ke-", value: "[isi]" },
-          { label: "Kontak", value: "[isi]" }
+          { label: "Kontak", value: "luyubakti@gmail.com" }
         ]
       },
       preface: {
@@ -123,7 +123,7 @@ const FLIPBOOK_DATA = {
         ],
         place: "Luyubakti, [isi] 2026",
         role: "Kepala Desa Luyubakti",
-        name: "[isi]"
+        name: "Muksin, S.Sos"
       }
     },
 
@@ -158,13 +158,13 @@ const FLIPBOOK_DATA = {
         eyebrow: "Panduan Pembaca",
         title: "Daftar Isi",
         summary:
-          "Pilih salah satu bab di halaman kanan untuk langsung membuka halaman terkait. Materi yang sudah terisi saat ini meliputi Profil Umum Desa, Sejarah Desa, Lembaga Pendidikan, dan 10 UMKM Desa Luyubakti, sementara bagian lainnya disiapkan sebagai template bertanda [isi].",
+          "Pilih salah satu bab di halaman kanan untuk langsung membuka halaman terkait. Seluruh bab utama kini telah dilengkapi data dari Sekretaris Desa, sekolah, serta wawancara 10 UMKM Desa Luyubakti.",
         highlightsTitle: "Status Kelengkapan Data",
         highlights: [
-          { label: "Profil Umum & Sejarah", value: "Data Terisi (+ Jarak/mdpl [isi])" },
-          { label: "Lembaga Pendidikan", value: "6 Sekolah Terdata (+ PAUD/TK [isi])" },
-          { label: "Pendataan UMKM", value: "10 Usaha Terwawancara" },
-          { label: "Bab Lainnya", value: "Siap Diisi ([isi])" }
+          { label: "Profil Umum & Sejarah", value: "Data Terisi Lengkap" },
+          { label: "Pendidikan & MDT", value: "PAUD, TK/RA, 6 MDT & 6 Sekolah" },
+          { label: "Kesehatan & Fasilitas", value: "Data Terisi (+ Jadwal [isi])" },
+          { label: "UMKM & Potensi", value: "10 UMKM, BUMDes & APBDes 2026" }
         ]
       }
     },
@@ -190,16 +190,16 @@ const FLIPBOOK_DATA = {
       data: {
         geography: [
           { label: "Kecamatan / Kab.", value: "Puspahiang / Tasikmalaya" },
-          { label: "Provinsi & Kode Pos", value: "Jawa Barat • 46472" },
-          { label: "Letak / Topografi", value: "[isi] km ke kecamatan • [isi] mdpl" },
+          { label: "Jarak Kec. / Kab.", value: "7 Km / 21 Km" },
+          { label: "Ketinggian", value: "443 mdpl" },
           { label: "Luas Wilayah", value: "± 690,47 Ha" },
-          { label: "Penggunaan Lahan", value: "Sawah, kebun, manggis, permukiman" }
+          { label: "Lahan Utama", value: "Tegal/Ladang 494,92 • Sawah 128,45 Ha" }
         ],
         boundaries: [
-          { label: "Sebelah Utara", value: "Desa Cimanggu" },
-          { label: "Sebelah Timur", value: "Desa Sukanagara" },
-          { label: "Sebelah Selatan", value: "Desa Muncang" },
-          { label: "Sebelah Barat", value: "Desa Pusparahayu & Desa Puspajaya" }
+          { label: "Sebelah Utara", value: "Desa Cimanggu (Puspahiang)" },
+          { label: "Sebelah Timur", value: "Desa Sukanagara (Tanjungjaya)" },
+          { label: "Sebelah Selatan", value: "Desa Muncang (Sodonghilir)" },
+          { label: "Sebelah Barat", value: "Pusparahayu & Puspajaya" }
         ],
         demographics: [
           { label: "Total Penduduk", value: "3.451 Jiwa" },
@@ -228,31 +228,31 @@ const FLIPBOOK_DATA = {
         eyebrow: "Bab 02 • Sejarah Desa",
         title: "Jejak Sejarah Desa Luyubakti",
         summary:
-          "Desa Luyubakti berdiri pada tahun 1980 dengan nama awal Desa Layabakti (Kecamatan Salawu) sebagai hasil pemekaran dari Desa Cimanggu, kemudian berganti nama menjadi Desa Luyubakti pada masa kepemimpinan Bapak Damiji (1999–2004).",
-        highlightsTitle: "Ringkasan Historis",
+          "Desa Luyubakti berdiri tahun 1980 (awal bernama Desa Layabakti, Kec. Salawu) hasil pemekaran Desa Cimanggu. Nama Luyubakti berasal dari 'Saluyu dina Babakti' (sejalan dalam berbakti / sauyunan).",
+        highlightsTitle: "Tokoh Pendiri & Ringkasan",
         highlights: [
-          { label: "Tahun Pemekaran", value: "1980 (dari Desa Cimanggu)" },
-          { label: "Nama Awal Desa", value: "Desa Layabakti (Kec. Salawu)" },
-          { label: "Perubahan Nama", value: "Desa Luyubakti (1999–2004)" },
-          { label: "Kecamatan Baru", value: "Kec. Puspahiang (Tahun 2002)" },
-          { label: "Kades Pertama", value: "Bpk. Muksin (Alm)" }
+          { label: "Tahun Pemekaran", value: "1980 (Desa Layabakti)" },
+          { label: "Makna Nama", value: "Saluyu dina Babakti" },
+          { label: "Tokoh Pendiri", value: "Drs. E. Kosasih (alm), Cahya (alm)" },
+          { label: "Para Punduh", value: "Mahpud, Dori, Enon, Ramdon (alm)" },
+          { label: "Kecamatan Baru", value: "Kec. Puspahiang (2002)" }
         ]
       },
       story: {
-        originTitle: "Asal-Usul Pemekaran (1980)",
+        originTitle: "Asal-Usul & Makna Nama",
         originText:
-          "Pada tahun 1980, Desa Luyubakti (saat itu bernama Desa Layabakti, Kec. Salawu, Kab. Tasikmalaya) berdiri atas pemekaran dari Desa Cimanggu.",
-        foundersTitle: "Perubahan Nama & Kecamatan",
+          "Pemekaran Desa Cimanggu (1980) bernama awal Desa Layabakti. Pada masa Bpk. Damiji (2002), diganti menjadi Luyubakti ('Saluyu dina Babakti' = sejalan dalam berbakti / sauyunan).",
+        foundersTitle: "Tokoh Pendiri Desa",
         foundersText:
-          "Pada masa Bapak Damiji (1999–2004), Desa Layabakti berganti nama menjadi Desa Luyubakti. Pada 2002, Kamantren Puspahiang resmi menjadi Kecamatan Puspahiang."
+          "Bpk. Drs. E. Kosasih (alm), Bpk. Cahya (alm), Bpk. Punduh Mahpud (alm), Bpk. Punduh Dori (alm), Bpk. Punduh Enon (alm), dan Bpk. Punduh Ramdon (alm)."
       },
       timelineTitle: "Garis Waktu Kepala Desa (1980–2004)",
       timeline: [
         {
-          period: "1980 – 1992 (2 Periode)",
+          period: "1980–1983 (Pjs) & 1984–1992",
           name: "Bpk. Muksin (Alm)",
           note:
-            "Penjabat Sementara hasil pemekaran lalu Kepala Desa Definitif pertama. Merintis Kantor Kepala Desa, aparatur & lembaga desa, membangun Jl. Cikuyagirang menuju Puspajaya, SDN Mulyasari, dll."
+            "Pjs hasil pemekaran (1980–1983) lalu Kepala Desa Definitif pertama (1984–1992). Merintis Kantor Desa, aparatur, Jl. Cikuyagirang menuju Puspajaya, SDN Mulyasari, dll."
         },
         {
           period: "1993",
@@ -344,7 +344,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 5a. LEMBAGA PENDIDIKAN — PAUD / KOBER [isi]
+    // 5a. LEMBAGA PENDIDIKAN — PAUD / KOBER
     {
       id: "pendidikan-paud",
       type: "profiles",
@@ -353,75 +353,78 @@ const FLIPBOOK_DATA = {
       subLabel: "Bab 03 • Pendidikan Anak Usia Dini (Bagian 1 dari 2)",
       left: {
         eyebrow: "Bab 03 • Lembaga Pendidikan",
-        title: "PAUD / Kober [isi]",
+        title: "PAUD Nurul Iman & MDT",
         summary:
-          "Layanan pendidikan anak usia dini di Desa Luyubakti. Data PAUD/Kober belum terhimpun secara rinci sehingga disediakan templat profil bertanda [isi].",
-        highlightsTitle: "Rekap Lembaga Terdata",
+          "Layanan pendidikan anak usia dini di Desa Luyubakti serta enam Madrasah Diniyah Takmiliyah (MDT) yang aktif membina pendidikan keagamaan anak.",
+        highlightsTitle: "Daftar 6 MDT Terdata",
         highlights: [
-          { label: "PAUD / Kober", value: "Menunggu pendataan [isi]" },
-          { label: "SD Negeri", value: "3 Sekolah Terdata" },
-          { label: "SMP / MTs / SMA", value: "3 Sekolah Terdata" }
+          { label: "MDT Al-Barokah", value: "Tika (0822 1757 1958)" },
+          { label: "MDT Al-Ikhlas", value: "Yayan Indraguna (08128208 2812)" },
+          { label: "MDT Al-Ihya", value: "Aj. Rasili (0853 2295 8765)" },
+          { label: "MDT Nurul Iman Cicanir", value: "Cecep, S.Pd (0822 4055 4145)" },
+          { label: "MDT Miftahul Huda", value: "Ibu Kokom (0852 2150 7870)" },
+          { label: "MDT As-Shiddiqiyah", value: "Ust. Yana Suryana (0821 1928 5739)" }
         ]
       },
       profiles: [
         {
           number: "01",
-          name: "PAUD / Kober [isi]",
+          name: "PAUD Nurul Iman",
           shortInfo: [
             { label: "Jenjang", value: "PAUD / Kober" },
-            { label: "Status", value: "[isi]" },
+            { label: "Pengelola", value: "Ibu Reti" },
             { label: "Peserta Didik", value: "[isi] anak" }
           ],
           description:
-            "[isi] Deskripsi singkat lembaga PAUD/Kober di Desa Luyubakti, jumlah pendidik, jadwal belajar, serta fasilitas bermain dan belajar anak usia dini.",
+            "Lembaga Pendidikan Anak Usia Dini (PAUD) Nurul Iman yang melayani pembelajaran dasar dan pengenalan karakter anak usia dini di Desa Luyubakti.",
           contactBox: [
-            { label: "Alamat", value: "Kp. [isi], Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya", full: true },
+            { label: "Alamat", value: "Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya", full: true },
             { label: "NPSN", value: "[isi]" },
-            { label: "Nomor Telepon", value: "[isi]" },
+            { label: "Nomor Telepon", value: "0852 2300 0832 (Ibu Reti)" },
             { label: "Email", value: "[isi]" }
           ],
-          notes: "Lengkapi data PAUD/Kober yang beroperasi di setiap dusun Desa Luyubakti [isi]."
+          notes: "Enam MDT aktif di desa juga tercatat pada panel ringkasan di sebelah kiri."
         }
       ]
     },
 
-    // 5b. LEMBAGA PENDIDIKAN — TAMAN KANAK-KANAK (TK) [isi]
+    // 5b. LEMBAGA PENDIDIKAN — TK / RA
     {
       id: "pendidikan-tk",
       type: "profiles",
       chapterId: "pendidikan",
       category: "Pendidikan",
-      subLabel: "Bab 03 • Taman Kanak-Kanak (Bagian 2 dari 2)",
+      subLabel: "Bab 03 • Taman Kanak-Kanak & RA (Bagian 2 dari 2)",
       left: {
         eyebrow: "Bab 03 • Lembaga Pendidikan",
-        title: "Taman Kanak-Kanak (TK) [isi]",
+        title: "TK & Raudhatul Athfal (RA)",
         summary:
-          "Layanan pendidikan Taman Kanak-Kanak / Raudhatul Athfal (TK/RA) sebelum memasuki jenjang Sekolah Dasar. Data dapat diisi pada kolom bertanda [isi].",
-        highlightsTitle: "Kelengkapan Data",
+          "Terdapat empat layanan TK/RA terdata di Desa Luyubakti sebagai pendidikan prasekolah sebelum memasuki jenjang Sekolah Dasar.",
+        highlightsTitle: "Daftar TK / RA Terdata",
         highlights: [
-          { label: "Jenjang", value: "TK / RA" },
-          { label: "Jumlah Lembaga", value: "[isi]" },
-          { label: "Status Data", value: "Menunggu pendataan [isi]" }
+          { label: "TK As-Salam", value: "Ibu Taryati (0823 2058 4449)" },
+          { label: "RA Taman Harapan", value: "Ibu Dewi ([isi])" },
+          { label: "RA Nurul Huda", value: "Ibu Kokom (0852 2150 7870)" },
+          { label: "RA Nurul Iman", value: "Kontak via Punduh Hendra [isi]" }
         ]
       },
       profiles: [
         {
           number: "02",
-          name: "Taman Kanak-Kanak (TK) [isi]",
+          name: "TK As-Salam & 3 RA Desa Luyubakti",
           shortInfo: [
             { label: "Jenjang", value: "TK / RA" },
-            { label: "Status", value: "[isi]" },
-            { label: "Peserta Didik", value: "[isi] anak" }
+            { label: "Jumlah Lembaga", value: "4 Unit (1 TK, 3 RA)" }
           ],
           description:
-            "[isi] Deskripsi singkat TK/RA di wilayah Desa Luyubakti, tahun berdiri, pimpinan/kepala sekolah, serta jumlah guru dan rombongan belajar.",
+            "Terdiri atas TK As-Salam (pengelola Ibu Taryati), RA Taman Harapan (Ibu Dewi), RA Nurul Huda (Ibu Kokom), dan RA Nurul Iman (koordinasi Punduh Hendra).",
           contactBox: [
-            { label: "Alamat", value: "Kp. [isi], Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya", full: true },
-            { label: "NPSN", value: "[isi]" },
-            { label: "Nomor Telepon", value: "[isi]" },
-            { label: "Email", value: "[isi]" }
+            { label: "TK As-Salam", value: "0823 2058 4449 (Ibu Taryati)" },
+            { label: "RA Nurul Huda", value: "0852 2150 7870 (Ibu Kokom)" },
+            { label: "RA Taman Harapan", value: "Ibu Dewi — HP [isi]" },
+            { label: "RA Nurul Iman", value: "Tanya Punduh Hendra [isi]" }
           ],
-          notes: "Tambahkan nama TK atau RA apabila terdapat lebih dari satu lembaga di desa [isi]."
+          notes: "Alamat rinci per kampung, NPSN, dan jumlah peserta didik TK/RA dapat dilengkapi [isi]."
         }
       ]
     },
@@ -714,35 +717,35 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "kesehatan",
       category: "Kesehatan",
-      subLabel: "Bab 04 • Fasilitas Kesehatan Rujukan (Placeholder)",
+      subLabel: "Bab 04 • Fasilitas Kesehatan Rujukan",
       left: {
         eyebrow: "Bab 04 • Lembaga Kesehatan",
-        title: "Puskesmas",
+        title: "Puskesmas Puspahiang",
         summary:
-          "Pelayanan kesehatan tingkat pertama bagi warga Desa Luyubakti melalui Puskesmas induk kecamatan. Seluruh isian masih berupa templat bertanda [isi].",
+          "Pelayanan kesehatan tingkat pertama bagi warga Desa Luyubakti dilayani melalui Puskesmas induk kecamatan, yaitu Puskesmas Puspahiang.",
         highlightsTitle: "Informasi Layanan",
         highlights: [
-          { label: "Jenis Fasilitas", value: "Puskesmas" },
-          { label: "Wilayah Kerja", value: "Kec. Puspahiang [isi]" },
-          { label: "Status Data", value: "Menunggu pendataan [isi]" }
+          { label: "Puskesmas Rujukan", value: "Puskesmas Puspahiang" },
+          { label: "Kapasitas Layanan", value: "Puskesmas Rawat Inap" },
+          { label: "Nomor Telepon", value: "0265 2550118" }
         ]
       },
       profiles: [
         {
           number: "01",
-          name: "Puskesmas [isi]",
+          name: "Puskesmas Puspahiang",
           shortInfo: [
-            { label: "Jenis", value: "Puskesmas" },
-            { label: "Layanan", value: "Poli Umum, KIA, Imunisasi, Gawat Darurat [isi]" }
+            { label: "Jenis", value: "Puskesmas Rawat Inap" },
+            { label: "Layanan", value: "Layanan Dasar, KIA, Gizi" }
           ],
           description:
-            "[isi] Deskripsi singkat Puskesmas yang melayani warga Desa Luyubakti, cakupan layanan rawat jalan, persalinan, maupun program kesehatan masyarakat.",
+            "Puskesmas (Pusat Kesehatan Masyarakat) adalah fasilitas pelayanan kesehatan tingkat pertama milik pemerintah di tingkat kecamatan yang mengutamakan upaya promotif dan preventif. Dipimpin oleh seorang Kepala Puskesmas yang bertanggung jawab kepada Dinas Kesehatan Kabupaten/Kota.",
           contactBox: [
-            { label: "Alamat", value: "Jl. [isi], Kec. Puspahiang, Kab. Tasikmalaya", full: true },
-            { label: "Nomor Telepon", value: "[isi]" },
+            { label: "Alamat", value: "Jl. Raya Puspahiang No. 7, Kecamatan Puspahiang, Kabupaten Tasikmalaya", full: true },
+            { label: "Nomor Telepon", value: "0265 2550118" },
             { label: "Jam Layanan", value: "Senin–Sabtu, pukul [isi] – [isi] WIB" }
           ],
-          notes: "Lengkapi nama Puskesmas rujukan serta jadwal layanan UGD 24 jam jika tersedia [isi]."
+          notes: "Layanan utama meliputi Layanan Dasar, KIA, dan Gizi dengan kapasitas Puskesmas Rawat Inap."
         }
       ]
     },
@@ -753,35 +756,35 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "kesehatan",
       category: "Kesehatan",
-      subLabel: "Bab 04 • Puskesmas Pembantu (Placeholder)",
+      subLabel: "Bab 04 • Puskesmas Pembantu",
       left: {
         eyebrow: "Bab 04 • Lembaga Kesehatan",
         title: "Puskesmas Pembantu (Pustu)",
         summary:
-          "Unit pelayanan kesehatan pembantu di tingkat desa yang mendekatkan pemeriksaan dasar bagi masyarakat Desa Luyubakti.",
+          "Unit pelayanan kesehatan pembantu di tingkat desa yang berlokasi di Kp. Legokkapol RT 006/002 untuk memudahkan akses pemeriksaan dasar warga.",
         highlightsTitle: "Informasi Layanan",
         highlights: [
-          { label: "Jenis Fasilitas", value: "Pustu" },
-          { label: "Lokasi", value: "Desa Luyubakti [isi]" },
-          { label: "Status Data", value: "Menunggu pendataan [isi]" }
+          { label: "Lokasi", value: "Kp. Legokkapol RT 006/002" },
+          { label: "Petugas", value: "Matri Risman Suryadarma, A.Mk" },
+          { label: "Jadwal Buka", value: "Tiap hari" }
         ]
       },
       profiles: [
         {
           number: "02",
-          name: "Puskesmas Pembantu (Pustu) [isi]",
+          name: "Puskesmas Pembantu (Pustu) Luyubakti",
           shortInfo: [
             { label: "Jenis", value: "Pustu" },
-            { label: "Layanan", value: "Pemeriksaan Dasar, Konsultasi Ibu & Anak [isi]" }
+            { label: "Petugas", value: "Matri Risman Suryadarma, A.Mk" }
           ],
           description:
-            "[isi] Deskripsi singkat Pustu yang berada di Desa Luyubakti, tenaga kesehatan penanggung jawab (bidan/perawat), dan jenis pelayanan harian.",
+            "Berada di pusat desa dekat Kantor Desa Luyubakti, tepatnya di Dusun Legok Kapol. Melayani pemeriksaan kesehatan dasar dan konsultasi warga Desa Luyubakti setiap hari di bawah penanganan petugas Matri Risman Suryadarma, A.Mk.",
           contactBox: [
-            { label: "Alamat", value: "Kp. [isi], Desa Luyubakti, Kec. Puspahiang", full: true },
+            { label: "Alamat", value: "Kp. Legokkapol RT 006/002, Desa Luyubakti, Kec. Puspahiang", full: true },
             { label: "Nomor Telepon", value: "[isi]" },
-            { label: "Jam Layanan", value: "Senin–Jumat, pukul [isi] – [isi] WIB" }
+            { label: "Jam Layanan", value: "Buka tiap hari (pukul [isi] WIB)" }
           ],
-          notes: "Konfirmasi apakah Pustu aktif setiap hari kerja atau pada jadwal tertentu [isi]."
+          notes: "Nomor telepon layanan dan jam buka rinci harian dapat ditambahkan bila diperlukan [isi]."
         }
       ]
     },
@@ -790,37 +793,49 @@ const FLIPBOOK_DATA = {
     {
       id: "kesehatan-posyandu",
       type: "profiles",
+      compactCards: true,
       chapterId: "kesehatan",
       category: "Kesehatan",
-      subLabel: "Bab 04 • Layanan Kesehatan Berbasis Masyarakat (Placeholder)",
+      subLabel: "Bab 04 • Layanan Kesehatan Berbasis Masyarakat",
       left: {
         eyebrow: "Bab 04 • Lembaga Kesehatan",
-        title: "Posyandu Desa Luyubakti",
+        title: "6 Posyandu Desa Luyubakti",
         summary:
-          "Layanan pemantauan tumbuh kembang balita, imunisasi, dan kesehatan lansia yang digerakkan oleh kader di tiap dusun atau RW.",
-        highlightsTitle: "Unit Layanan Desa",
+          "Layanan pemantauan tumbuh kembang balita, imunisasi, dan kesehatan warga yang digerakkan kader di enam titik Posyandu di seluruh dusun.",
+        highlightsTitle: "Ketua Kader per Unit",
         highlights: [
-          { label: "Jumlah Posyandu", value: "[isi] Unit per Dusun/RW" },
-          { label: "Kader Aktif", value: "[isi] Kader" },
-          { label: "Jadwal Rutin", value: "Bulanan ([isi])" }
+          { label: "Posyandu Mulyasari I", value: "Suminar" },
+          { label: "Posyandu Mulyasari II", value: "Oom" },
+          { label: "Posyandu Karangsari", value: "Titing Surtini" },
+          { label: "Posyandu Bunisari", value: "Dadah" },
+          { label: "Posyandu Cilangkap I", value: "Herpina" },
+          { label: "Posyandu Cilangkap II", value: "Maryati" }
         ]
       },
       profiles: [
         {
           number: "03",
-          name: "Posyandu [isi]",
+          name: "Posyandu Desa Luyubakti",
           shortInfo: [
-            { label: "Jenis", value: "Posyandu" },
-            { label: "Layanan", value: "Penimbangan Balita, Imunisasi, PMT, Lansia [isi]" }
+            { label: "Jumlah Unit", value: "6 Unit SK / 7 Titik Lapangan" },
+            { label: "Kader", value: "5 orang per Posyandu" }
           ],
           description:
-            "[isi] Daftar Posyandu di Desa Luyubakti (misalnya Posyandu Melati, Mawar, dll.), jumlah kader aktif, dan cakupan layanan per dusun/RW.",
-          contactBox: [
-            { label: "Alamat", value: "Kp./Dusun [isi], Desa Luyubakti, Kec. Puspahiang", full: true },
-            { label: "Nomor Telepon", value: "[isi] (Ketua Kader)" },
-            { label: "Jam Layanan", value: "Setiap tanggal [isi] / bulan, pukul [isi] – [isi] WIB" }
+            "Tersebar di lima dusun Desa Luyubakti dengan 5 kader di tiap unit. Jadwal rutin bulanan berdasarkan pendataan lapangan:",
+          facts: [
+            { label: "Cilangkap I (dekat MDT Miftahul Huda)", value: "Dusun Cilangkap • Tgl 7 • 08.00–10.00" },
+            { label: "Cilangkap II (kawasan SDN Cilangkap)", value: "Dusun Cilangkap • Tgl 15 • 10.00–11.00" },
+            { label: "Posyandu Dangdeur", value: "Dusun Karangsari • Tgl 10 • 08.00–10.00" },
+            { label: "Posyandu Cicanir", value: "Dusun Mulyasari • Tgl 10 • 10.00–11.00" },
+            { label: "Posyandu Bunisari", value: "Dusun Bunisari • Tgl 5 • 08.00–10.00" },
+            { label: "Cikuya Girang & Legok Kapol", value: "Mulyasari (Tgl 17, 10–11) • Karangsari (Tgl 12, 10–11)" }
           ],
-          notes: "Jika terdapat beberapa Posyandu, tambahkan halaman atau daftar masing-masing unit [isi]."
+          contactBox: [
+            { label: "Cakupan Wilayah", value: "5 Dusun Desa Luyubakti, Kec. Puspahiang", full: true },
+            { label: "Layanan", value: "Penimbangan Balita, Imunisasi, PMT, Lansia" },
+            { label: "Jumlah Kader", value: "5 orang / unit Posyandu" }
+          ],
+          notes: "Catatan: Foto Posyandu Cikuya Girang & Legok Kapol belum tersedia [isi]. Konfirmasi perbedaan jumlah unit SK (6) dan titik lapangan (7) ke Bidan Desa [isi]."
         }
       ]
     },
@@ -831,35 +846,35 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "kesehatan",
       category: "Kesehatan",
-      subLabel: "Bab 04 • Pondok Bersalin Desa (Placeholder)",
+      subLabel: "Bab 04 • Keterangan Pondok Bersalin Desa",
       left: {
         eyebrow: "Bab 04 • Lembaga Kesehatan",
         title: "Polindes Desa Luyubakti",
         summary:
-          "Pelayanan kebidanan desa, pemeriksaan kehamilan, serta konsultasi kesehatan ibu dan anak oleh bidan desa.",
-        highlightsTitle: "Unit Layanan Desa",
+          "Berdasarkan konfirmasi Sekretaris Desa, saat ini belum terdapat fasilitas Polindes (Pondok Bersalin Desa) di wilayah Desa Luyubakti.",
+        highlightsTitle: "Status Fasilitas",
         highlights: [
           { label: "Jenis Fasilitas", value: "Polindes" },
-          { label: "Bidan Desa", value: "[isi]" },
-          { label: "Status Data", value: "Menunggu pendataan [isi]" }
+          { label: "Keberadaan", value: "Tidak Ada" },
+          { label: "Rujukan", value: "Pustu / Puskesmas Puspahiang" }
         ]
       },
       profiles: [
         {
           number: "04",
-          name: "Polindes / Pondok Bersalin Desa [isi]",
+          name: "Polindes / Pondok Bersalin Desa",
           shortInfo: [
             { label: "Jenis", value: "Polindes" },
-            { label: "Layanan", value: "Kebidanan, Pemeriksaan Kehamilan, KB [isi]" }
+            { label: "Status", value: "Tidak Ada di Desa Luyubakti" }
           ],
           description:
-            "[isi] Deskripsi singkat Polindes Desa Luyubakti beserta nama bidan desa yang bertugas dan fasilitas pemeriksaan ibu dan anak.",
+            "Saat ini Desa Luyubakti tidak memiliki fasilitas Polindes. Pelayanan kebidanan dan pemeriksaan kesehatan warga diarahkan melalui Pustu Luyubakti dan Puskesmas Puspahiang.",
           contactBox: [
-            { label: "Alamat", value: "Kp. [isi], Desa Luyubakti, Kec. Puspahiang", full: true },
-            { label: "Nomor Telepon", value: "[isi] (Bidan Desa)" },
-            { label: "Jam Layanan", value: "[isi] (jadwal buka & siaga)" }
+            { label: "Alternatif Layanan", value: "Pustu Kp. Legokkapol RT 006/002 & Puskesmas Puspahiang", full: true },
+            { label: "Nomor Telepon", value: "—" },
+            { label: "Jam Layanan", value: "Mengikuti jadwal Pustu / Puskesmas" }
           ],
-          notes: "Cantumkan nomor kontak darurat bidan desa bila diperbolehkan untuk publikasi [isi]."
+          notes: "Data terkonfirmasi langsung oleh Sekretaris Desa Luyubakti."
         }
       ]
     },
@@ -876,11 +891,13 @@ const FLIPBOOK_DATA = {
         title: "Peta UMKM Desa Luyubakti",
         summary:
           "UMKM di Desa Luyubakti ada sekitar 125 UMKM yang terdata di desa. Dari jumlah tersebut, sepuluh UMKM telah diwawancarai dan terbagi ke dalam tiga kelompok skala usaha.",
-        highlightsTitle: "Temuan Utama Lapangan",
+        highlightsTitle: "Temuan Utama & BUMDes",
         highlights: [
           { label: "UMKM Terdata di Desa", value: "Sekitar 125 UMKM" },
-          { label: "UMKM Terwawancara", value: "10 UMKM" },
-          { label: "Harga Camilan Lokal", value: "±Rp700 – Rp1.000/bks" }
+          { label: "BUMDes Anugrah", value: "BRI Link, Mollen, Sapi, Dagang" },
+          { label: "Potensi Pertanian", value: "Padi, Manggis, Picung" },
+          { label: "APBDes 2026", value: "Rp 1.055.760.972,-" },
+          { label: "Dana Desa 2026", value: "Rp 338.273.000,-" }
         ]
       },
       groups: [
@@ -1274,34 +1291,35 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "fasilitas",
       category: "Fasilitas Desa",
-      subLabel: "Bab 06 • Pemerintahan Desa (Placeholder)",
+      subLabel: "Bab 06 • Pemerintahan Desa",
       left: {
         eyebrow: "Bab 06 • Fasilitas Desa",
         title: "Kantor Desa Luyubakti",
         summary:
-          "Pusat pelayanan administrasi kependudukan, pemerintahan desa, dan ruang musyawarah warga Desa Luyubakti.",
-        highlightsTitle: "Inventarisasi Sarana",
+          "Pusat pelayanan administrasi kependudukan, pemerintahan desa, dan ruang musyawarah warga yang berlokasi di Kp. Legokkapol RT 006/002.",
+        highlightsTitle: "Struktur Inti & Jadwal",
         highlights: [
-          { label: "Jenis Sarana", value: "Kantor Pemerintahan" },
-          { label: "Pengelola", value: "Pemerintah Desa Luyubakti" },
-          { label: "Status Data", value: "Menunggu pendataan [isi]" }
+          { label: "Kepala Desa", value: "Muksin, S.Sos" },
+          { label: "Sekretaris Desa", value: "Daryanto, S.Kom" },
+          { label: "Senin – Kamis", value: "07.30 – 15.30 WIB" },
+          { label: "Jum'at", value: "07.30 – 16.00 WIB" }
         ]
       },
       profiles: [
         {
           number: "01",
-          name: "Kantor Desa Luyubakti [isi]",
+          name: "Kantor Desa Luyubakti",
           shortInfo: [
             { label: "Fungsi", value: "Pusat Pemerintahan & Layanan Administrasi Warga" },
-            { label: "Kondisi", value: "[isi] (Baik / Perlu Perbaikan)" }
+            { label: "Status", value: "Aktif" }
           ],
           description:
-            "[isi] Deskripsi singkat bangunan Kantor Desa Luyubakti, ruang pelayanan masyarakat, aula rapat desa, serta jam operasional pelayanan surat-menyurat warga.",
+            "Melayani administrasi kependudukan dan pemerintahan desa. Perangkat inti meliputi Kaur Keuangan (Wini Sukandani, A.Md), Kaur TU & Umum (Abdullah Starsky, ST), Kaur Perencanaan (Tatang), Kasi Pemerintahan (Yayan Indraguna), Kasi Pelayanan (Cecep Apip Munawar, SP), Kasi Kesejahteraan (Rudi Gunawan), serta Staf Desa (Daryana).",
           contactBox: [
-            { label: "Alamat", value: "Jl. [isi], Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya 46472" },
-            { label: "Pengelola", value: "Pemerintah Desa Luyubakti ([isi] Sekdes / Kepala Desa)" }
+            { label: "Alamat", value: "Kp. Legokkapol RT 006/002, Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya 46472" },
+            { label: "Kontak Resmi", value: "luyubakti@gmail.com • www.luyubakti.desa.id" }
           ],
-          notes: "Tambahkan nomor kontak resmi pelayanan desa dan jadwal piket perangkat desa [isi]."
+          notes: "Jam layanan: Senin–Kamis pukul 07.30–15.30 WIB • Jum'at pukul 07.30–16.00 WIB."
         }
       ]
     },
@@ -1312,34 +1330,36 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "fasilitas",
       category: "Fasilitas Desa",
-      subLabel: "Bab 06 • Sarana Ibadah (Placeholder)",
+      subLabel: "Bab 06 • Sarana Ibadah",
       left: {
         eyebrow: "Bab 06 • Fasilitas Desa",
         title: "Masjid & Sarana Ibadah",
         summary:
-          "Inventarisasi masjid jami dan mushola di wilayah Desa Luyubakti yang menjadi pusat ibadah dan kegiatan keagamaan warga.",
-        highlightsTitle: "Inventarisasi Sarana",
+          "Desa Luyubakti memiliki 11 DKM masjid yang tersebar di seluruh lima dusun serta 23 mushola untuk kegiatan ibadah dan pengajian warga.",
+        highlightsTitle: "Rekap Sarana Ibadah",
         highlights: [
-          { label: "Sarana Ibadah", value: "Masjid Jami & Mushola [isi]" },
-          { label: "Pengelola", value: "DKM Masjid [isi]" },
-          { label: "Status Data", value: "Menunggu pendataan [isi]" }
+          { label: "Masjid / DKM", value: "11 DKM Terdata" },
+          { label: "Mushola", value: "23 Buah (via Kawil)" },
+          { label: "Mulyasari", value: "3 DKM (Al-Barokah, Al-Huda, Nurul Iman)" },
+          { label: "Karangsari", value: "3 DKM (Al-Ittihad, As-Salam, Al-Ikhlas)" },
+          { label: "Bunisari & Cilangkap", value: "3 DKM Bunisari • 2 DKM Cilangkap" }
         ]
       },
       profiles: [
         {
           number: "02",
-          name: "Masjid Besar / Masjid Jami [isi]",
+          name: "11 DKM Masjid & 23 Mushola",
           shortInfo: [
             { label: "Fungsi", value: "Pusat Ibadah, Pengajian & Kegiatan Keagamaan" },
-            { label: "Kondisi", value: "[isi] (Baik / Aktif)" }
+            { label: "Total", value: "11 Masjid DKM • 23 Mushola" }
           ],
           description:
-            "[isi] Deskripsi masjid utama desa serta jumlah total masjid dan mushola yang tersebar di seluruh kampung/dusun Desa Luyubakti.",
+            "Mulyasari: Al-Barokah (Cikuyagirang, Endang), Al-Huda (Citipung, Endang), Nurul Iman (Cicanir, Ruhiat). Karangsari: Al-Ittihad (Cikuya, Rohman), As-Salam (Legokkapol, Endi), Al-Ikhlas (Cukcrukan, Ahid). Bunisari: Nurul Huda (Nangkabeurit, Samsu), Al-Hidayah (Citiwu, Yaya), Nurul Huda (Cibengang, Soleh). Cilangkap I: Miftahul Huda (Yogi). Cilangkap II: Nurul Iman (Enjang Kusmana).",
           contactBox: [
-            { label: "Alamat", value: "Kp. [isi], Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya" },
-            { label: "Pengelola", value: "DKM Masjid [isi] (Ketua: [isi])" }
+            { label: "Cakupan", value: "5 Dusun Desa Luyubakti, Kec. Puspahiang" },
+            { label: "Mushola (23 Buah)", value: "Koordinasi via Kepala Wilayah (Kawil) masing-masing" }
           ],
-          notes: "Lengkapi daftar seluruh masjid jami di tiap dusun beserta kapasitas jamaahnya [isi]."
+          notes: "Seluruh nama DKM dan Ketua DKM terkonfirmasi oleh Sekretaris Desa Luyubakti."
         }
       ]
     },
@@ -1350,72 +1370,72 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "fasilitas",
       category: "Fasilitas Desa",
-      subLabel: "Bab 06 • Sarana Olahraga & Ruang Terbuka (Placeholder)",
+      subLabel: "Bab 06 • Sarana Olahraga & Ruang Terbuka",
       left: {
         eyebrow: "Bab 06 • Fasilitas Desa",
         title: "Lapangan Desa",
         summary:
           "Ruang terbuka publik untuk kegiatan olahraga, upacara peringatan hari besar, serta acara kemasyarakatan warga Desa Luyubakti.",
-        highlightsTitle: "Fasilitas Pendukung",
+        highlightsTitle: "Lokasi Lapangan",
         highlights: [
-          { label: "Jenis Sarana", value: "Lapangan Olahraga / Serbaguna" },
-          { label: "Pengelola", value: "Pemdes / Karang Taruna [isi]" },
-          { label: "Status Data", value: "Menunggu pendataan [isi]" }
+          { label: "Lapang Sepak Bola", value: "2 Buah" },
+          { label: "Lokasi 1", value: "Kp. Cimedang" },
+          { label: "Lokasi 2", value: "Kp. Cilangkap" }
         ]
       },
       profiles: [
         {
           number: "03",
-          name: "Lapangan Desa [isi]",
+          name: "Lapang Sepak Bola Desa (2 Unit)",
           shortInfo: [
             { label: "Fungsi", value: "Kegiatan Olahraga, Upacara & Acara Kemasyarakatan" },
-            { label: "Kondisi", value: "[isi] (Rumput / Terawat / Perlu Perawatan)" }
+            { label: "Jumlah", value: "2 Lapang Sepak Bola" }
           ],
           description:
-            "[isi] Deskripsi lapangan olahraga desa (sepak bola/voli/serbaguna), ukuran area, serta pemanfaatannya oleh pemuda, karang taruna, dan sekolah.",
+            "Desa Luyubakti memiliki dua lapang sepak bola yang berlokasi di Kampung Cimedang dan Kampung Cilangkap untuk mendukung kegiatan olahraga dan kemasyarakatan.",
           contactBox: [
-            { label: "Alamat", value: "Kp. [isi], Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya" },
+            { label: "Alamat", value: "Kp. Cimedang & Kp. Cilangkap, Desa Luyubakti" },
             { label: "Pengelola", value: "Pemerintah Desa / Karang Taruna [isi]" }
           ],
-          notes: "Cantumkan fasilitas penunjang seperti tribun, penerangan, atau lapangan voli dusun [isi]."
+          notes: "Kondisi rinci lapangan dan fasilitas penunjang dapat dilengkapi kemudian [isi]."
         }
       ]
     },
 
-    // 26b. FASILITAS DESA — PASAR DESA
+    // 26b. FASILITAS DESA — PASAR & FASILITAS UMUM
     {
       id: "fasilitas-pasar",
       type: "profiles",
       chapterId: "fasilitas",
       category: "Fasilitas Desa",
-      subLabel: "Bab 06 • Ekonomi & Fasilitas Umum Lainnya (Placeholder)",
+      subLabel: "Bab 06 • Ekonomi & Fasilitas Umum Lainnya",
       left: {
         eyebrow: "Bab 06 • Fasilitas Desa",
         title: "Pasar & Fasilitas Umum",
         summary:
-          "Sarana perdagangan warga, hasil kebun, serta prasarana umum penunjang aktivitas ekonomi masyarakat Desa Luyubakti.",
-        highlightsTitle: "Fasilitas Pendukung",
+          "Desa Luyubakti tidak memiliki pasar desa permanen, namun ditunjang Balai Pertemuan, Poskamling di setiap RT, serta sarana air bersih di setiap RT.",
+        highlightsTitle: "Fasilitas Umum Desa",
         highlights: [
-          { label: "Ekonomi", value: "Pasar / Kios Desa [isi]" },
-          { label: "Pengelola", value: "BUMDes / Pengurus Pasar [isi]" },
-          { label: "Lainnya", value: "Balai Desa / Poskamling [isi]" }
+          { label: "Pasar Desa", value: "Tidak Ada" },
+          { label: "Balai Pertemuan", value: "Ada (samping Kantor Desa)" },
+          { label: "Poskamling & Air Bersih", value: "Ada di setiap RT (22 RT)" }
         ]
       },
       profiles: [
         {
           number: "04",
-          name: "Pasar Desa / Sentra Dagang [isi]",
+          name: "Sarana Umum Desa Luyubakti",
           shortInfo: [
-            { label: "Fungsi", value: "Pusat Transaksi Pangan, Hasil Kebun & Kebutuhan Harian" },
-            { label: "Kondisi", value: "[isi]" }
+            { label: "Pasar Desa", value: "Tidak Ada" },
+            { label: "Balai Pertemuan", value: "Samping Kantor Desa" }
           ],
           description:
-            "[isi] Deskripsi pasar desa atau titik transaksi ekonomi warga (termasuk jadwal hari pasaran jika ada, jumlah lapak/kios, serta akses jalan).",
+            "Fasilitas umum yang tersedia meliputi Balai Pertemuan di samping Kantor Desa, Poskamling di seluruh 22 RT, serta sarana air bersih yang menjangkau tiap RT.",
           contactBox: [
-            { label: "Alamat", value: "Kp. [isi], Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya" },
-            { label: "Pengelola", value: "BUMDes / Pengurus Pasar Desa [isi]" }
+            { label: "Balai Pertemuan", value: "Samping Kantor Desa (Kp. Legokkapol RT 006/002)" },
+            { label: "Poskamling & Air Bersih", value: "Tersebar di setiap RT (22 RT)" }
           ],
-          notes: "Tambahkan profil fasilitas lain seperti Balai Pertemuan, Pos Kamling, atau Sarana Air Bersih [isi]."
+          notes: "Ketersediaan fasilitas terkonfirmasi oleh Sekretaris Desa Luyubakti."
         }
       ]
     },
@@ -1473,6 +1493,124 @@ const FLIPBOOK_DATA = {
       ]
     },
 
+    // 27b. DOKUMENTASI PESERTA KKN 99 LUYUBAKTI — FOTO UTAMA (BERSAMA)
+    {
+      id: "kkn-foto-bersama",
+      type: "kkn-group",
+      chapterId: "dokumentasi",
+      category: "KKN 99 Luyubakti",
+      subLabel: "Bab 07 • Dokumentasi Peserta KKN 99 (Desember 2026)",
+      left: {
+        theme: "forest",
+        eyebrow: "KKN 99 • Universitas Siliwangi",
+        title: "Peserta KKN 99 Desa Luyubakti",
+        summary:
+          "Dokumentasi kebersamaan 18 mahasiswa Kuliah Kerja Nyata (KKN) Kelompok 99 Universitas Siliwangi di Desa Luyubakti, Kecamatan Puspahiang, pada Desember 2026.",
+        highlightsTitle: "Ringkasan Tim",
+        highlights: [
+          { label: "Kelompok", value: "KKN 99 Desa Luyubakti" },
+          { label: "Perguruan Tinggi", value: "Universitas Siliwangi" },
+          { label: "Jumlah Anggota", value: "18 Orang" },
+          { label: "Periode", value: "Desember 2026" }
+        ]
+      },
+      groupPhoto: {
+        image: "foto-kkn-bersama.jpg",
+        title: "Foto Bersama Peserta KKN 99 Luyubakti",
+        caption: "[isi] Foto bersama seluruh 18 anggota KKN 99 Universitas Siliwangi di Desa Luyubakti, Kecamatan Puspahiang, Kabupaten Tasikmalaya.",
+        date: "Desember 2026",
+        location: "Desa Luyubakti, Kec. Puspahiang",
+        note: "Letakkan berkas foto-kkn-bersama.jpg di folder yang sama dengan index.html agar foto utama tampil otomatis. Halaman berikutnya memuat profil 18 anggota (3 halaman × 6 anggota)."
+      }
+    },
+
+    // 27c. ANGGOTA KKN 99 (BAGIAN 1/3) — 01–06
+    {
+      id: "kkn-anggota-1",
+      type: "kkn-members",
+      chapterId: "dokumentasi",
+      category: "KKN 99 Luyubakti",
+      subLabel: "Bab 07 • Profil Anggota KKN 99 (Bagian 1 dari 3 • 01–06)",
+      left: {
+        theme: "forest",
+        eyebrow: "Anggota 01–06 • Desember 2026",
+        title: "Tim KKN 99 Luyubakti",
+        summary:
+          "Profil enam anggota pertama KKN 99 Universitas Siliwangi meliputi foto, nama, jabatan, jurusan, asal daerah, serta pesan dan kesan selama mengabdi di Desa Luyubakti.",
+        bigStat: {
+          label: "Halaman Anggota",
+          value: "01–06",
+          caption: "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
+        }
+      },
+      members: [
+        { number: "01", photo: "foto-kkn-01.jpg", name: "[isi] Nama Anggota 01", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "02", photo: "foto-kkn-02.jpg", name: "[isi] Nama Anggota 02", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "03", photo: "foto-kkn-03.jpg", name: "[isi] Nama Anggota 03", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "04", photo: "foto-kkn-04.jpg", name: "[isi] Nama Anggota 04", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "05", photo: "foto-kkn-05.jpg", name: "[isi] Nama Anggota 05", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "06", photo: "foto-kkn-06.jpg", name: "[isi] Nama Anggota 06", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" }
+      ]
+    },
+
+    // 27d. ANGGOTA KKN 99 (BAGIAN 2/3) — 07–12
+    {
+      id: "kkn-anggota-2",
+      type: "kkn-members",
+      chapterId: "dokumentasi",
+      category: "KKN 99 Luyubakti",
+      subLabel: "Bab 07 • Profil Anggota KKN 99 (Bagian 2 dari 3 • 07–12)",
+      left: {
+        theme: "forest",
+        eyebrow: "Anggota 07–12 • Desember 2026",
+        title: "Tim KKN 99 Luyubakti",
+        summary:
+          "Profil enam anggota berikutnya (07–12) dari KKN 99 Universitas Siliwangi selama kegiatan pengabdian masyarakat di Desa Luyubakti.",
+        bigStat: {
+          label: "Halaman Anggota",
+          value: "07–12",
+          caption: "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
+        }
+      },
+      members: [
+        { number: "07", photo: "foto-kkn-07.jpg", name: "[isi] Nama Anggota 07", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "08", photo: "foto-kkn-08.jpg", name: "[isi] Nama Anggota 08", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "09", photo: "foto-kkn-09.jpg", name: "[isi] Nama Anggota 09", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "10", photo: "foto-kkn-10.jpg", name: "[isi] Nama Anggota 10", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "11", photo: "foto-kkn-11.jpg", name: "[isi] Nama Anggota 11", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "12", photo: "foto-kkn-12.jpg", name: "[isi] Nama Anggota 12", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" }
+      ]
+    },
+
+    // 27e. ANGGOTA KKN 99 (BAGIAN 3/3) — 13–18
+    {
+      id: "kkn-anggota-3",
+      type: "kkn-members",
+      chapterId: "dokumentasi",
+      category: "KKN 99 Luyubakti",
+      subLabel: "Bab 07 • Profil Anggota KKN 99 (Bagian 3 dari 3 • 13–18)",
+      left: {
+        theme: "forest",
+        eyebrow: "Anggota 13–18 • Desember 2026",
+        title: "Tim KKN 99 Luyubakti",
+        summary:
+          "Profil enam anggota terakhir (13–18) dari KKN 99 Universitas Siliwangi. Untuk mengganti foto, letakkan berkas foto-kkn-01.jpg hingga foto-kkn-18.jpg di folder proyek.",
+        bigStat: {
+          label: "Halaman Anggota",
+          value: "13–18",
+          caption: "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
+        }
+      },
+      members: [
+        { number: "13", photo: "foto-kkn-13.jpg", name: "[isi] Nama Anggota 13", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "14", photo: "foto-kkn-14.jpg", name: "[isi] Nama Anggota 14", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "15", photo: "foto-kkn-15.jpg", name: "[isi] Nama Anggota 15", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "16", photo: "foto-kkn-16.jpg", name: "[isi] Nama Anggota 16", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "17", photo: "foto-kkn-17.jpg", name: "[isi] Nama Anggota 17", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" },
+        { number: "18", photo: "foto-kkn-18.jpg", name: "[isi] Nama Anggota 18", role: "[isi] Jabatan", major: "[isi] Jurusan", origin: "[isi] Asal", message: "[isi] Pesan & kesan" }
+      ]
+    },
+
     // 28. PENUTUP
     {
       id: "penutup",
@@ -1498,11 +1636,12 @@ const FLIPBOOK_DATA = {
           "Kami menyampaikan terima kasih sebesar-besarnya kepada Kepala Desa beserta seluruh Perangkat Desa Luyubakti, pimpinan dan operator sekolah (SDN Cilangkap, SDN Mulyasari, SDN Bunisari, SMP As-Shiddiqiyah, MTsS Al Hidayah Sindanglengo, dan SMAS Al Hidayah Puspahiang), para pelaku UMKM yang telah bersedia diwawancarai, tokoh masyarakat, serta seluruh warga Desa Luyubakti. [isi] Tambahkan ucapan khusus atau pesan penutup dari tim penyusun."
       },
       team: [
-        { role: "Penanggung Jawab / Pembimbing", name: "[isi] Nama Lengkap", unit: "Pemerintah Desa / DPL [isi]" },
-        { role: "Koordinator Penyusun", name: "[isi] Nama Lengkap", unit: "Tim Penyusun / KKN [isi]" },
-        { role: "Tim Pendataan Pendidikan & Fasilitas", name: "[isi] Nama Anggota", unit: "Divisi Pendidikan & Sosial [isi]" },
-        { role: "Tim Pendataan & Wawancara UMKM", name: "[isi] Nama Anggota", unit: "Divisi Ekonomi Kreatif [isi]" },
-        { role: "Desain Flipbook & Dokumentasi", name: "[isi] Nama Anggota", unit: "Divisi Media & Publikasi [isi]" }
+        { role: "Penanggung Jawab / Pembimbing", name: "[isi] Nama Lengkap", unit: "Pemerintah Desa / DPL KKN 99 [isi]" },
+        { role: "Koordinator Penyusun", name: "[isi] Nama Lengkap", unit: "Tim KKN 99 Luyubakti [isi]" },
+        { role: "Tim Pendataan Pendidikan & Fasilitas", name: "[isi] Nama Anggota", unit: "Divisi Pendidikan & Sosial • KKN 99 [isi]" },
+        { role: "Tim Pendataan Lembaga Kesehatan", name: "[isi] Nama Anggota", unit: "Divisi Kesehatan • KKN 99 [isi]" },
+        { role: "Tim Pendataan & Wawancara UMKM", name: "[isi] Nama Anggota", unit: "Divisi Ekonomi Kreatif • KKN 99 [isi]" },
+        { role: "Desain Flipbook & Dokumentasi", name: "[isi] Nama Anggota", unit: "Divisi Media & Publikasi • KKN 99 [isi]" }
       ]
     },
 
@@ -1518,8 +1657,8 @@ const FLIPBOOK_DATA = {
         year: "2026",
         blurb:
           "Buku Profil Desa Luyubakti Tahun 2026 menyajikan gambaran umum wilayah, jejak sejarah, data lembaga pendidikan, fasilitas kesehatan, profil UMKM warga, sarana desa, serta dokumentasi kegiatan masyarakat di Kecamatan Puspahiang, Kabupaten Tasikmalaya.",
-        address: "Kantor Desa Luyubakti • Kec. Puspahiang, Kab. Tasikmalaya, Jawa Barat 46472",
-        contact: "Email: [isi] • Telepon: [isi] • Website/Medsos: [isi]",
+        address: "Kantor Desa Luyubakti • Kp. Legokkapol RT 006/002, Kec. Puspahiang, Kab. Tasikmalaya 46472",
+        contact: "Email: luyubakti@gmail.com • Website: www.luyubakti.desa.id • Telepon: [isi]",
         note: "Edisi Tahun 2026 • Dokumen Informasi Potensi Desa"
       }
     }

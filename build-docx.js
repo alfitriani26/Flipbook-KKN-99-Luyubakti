@@ -835,6 +835,70 @@ function buildRightBodyXml(page) {
       return wTable(rows.join(""), [half, gap, half]);
     }
 
+    case "kkn-group": {
+      const gp = page.groupPhoto || {};
+      const box = wTable(
+        wRow(
+          wCell(
+            wPara(wRun(`${gp.title || "Foto Bersama KKN 99"} • [Tempel Foto ${gp.image || "foto-kkn-bersama.jpg"}]`, { bold: true, color: "2D6A4F", sz: 18 }), {
+              align: "center",
+              before: 900,
+              after: 900
+            }),
+            w,
+            { fill: "EBF1EC", padTop: 80, padBot: 80, padLeft: 100, padRight: 100 }
+          )
+        ) +
+          wRow(
+            wCell(
+              wPara(wRunsWithIsi(gp.caption || "", { color: "1E2923", sz: 17 }), { after: 40 }) +
+                wPara(wRun(`Periode: ${gp.date || "Desember 2026"} • Lokasi: ${gp.location || "Desa Luyubakti"}`, { color: "526158", sz: 15 }), { after: 0 }),
+              w,
+              { fill: "FFFFFF", padTop: 80, padBot: 80, padLeft: 100, padRight: 100 }
+            )
+          ),
+        [w],
+        { borders: true, borderSz: 6, borderColor: "DFD6C3" }
+      );
+      const note = gp.note
+        ? wPara("", { after: 70 }) +
+          wTable(
+            wRow(
+              wCell(
+                wPara(wRun("Catatan Dokumentasi", { bold: true, color: "B7791F", sz: 16 }), { after: 20 }) +
+                  wPara(wRunsWithIsi(gp.note, { color: "526158", sz: 15 }), { after: 0 }),
+                w,
+                { fill: "FDF8EC", borders: { all: { val: "single", sz: 6, color: "EBD49A" } }, padTop: 70, padBot: 70, padLeft: 100, padRight: 100 }
+              )
+            ),
+            [w]
+          )
+        : "";
+      return box + note;
+    }
+
+    case "kkn-members": {
+      const mRows = (page.members || [])
+        .map((m) =>
+          wRow(
+            wCell(
+              wPara(wRun(`Foto ${m.number}`, { bold: true, color: "2D6A4F", sz: 14 }), { align: "center", before: 140, after: 140 }),
+              1100,
+              { fill: "EBF1EC", borders: { all: { val: "single", sz: 4, color: "DFD6C3" } }, padTop: 40, padBot: 40, padLeft: 40, padRight: 40 }
+            ) +
+              wCell(
+                wPara(wRunsWithIsi(`${m.number}. ${m.name}`, { bold: true, color: "1B4332", sz: 16 }), { after: 15 }) +
+                  wPara(wRunsWithIsi(`Jabatan: ${m.role} • Jurusan: ${m.major}`, { color: "1E2923", sz: 14 }), { after: 10 }) +
+                  wPara(wRunsWithIsi(`Asal: ${m.origin} • Pesan & Kesan: ${m.message}`, { color: "526158", sz: 14 }), { after: 0 }),
+                w - 1100,
+                { fill: "FFFFFF", borders: { all: { val: "single", sz: 4, color: "DFD6C3" } }, padTop: 55, padBot: 55, padLeft: 90, padRight: 80 }
+              )
+          )
+        )
+        .join("");
+      return wTable(mRows, [1100, w - 1100], { borders: true, borderSz: 6, borderColor: "DFD6C3" });
+    }
+
     case "closing": {
       const thanksBox = wTable(
         wRow(
