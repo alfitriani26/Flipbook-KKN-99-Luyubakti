@@ -142,10 +142,17 @@ function renderLeftPanel(page) {
       </div>`
       : "";
 
-  const ghostMatch = String(left.eyebrow || "").match(/(\d{2})/);
-  const ghostNum =
-    (page.profiles && page.profiles.length === 1 && page.profiles[0].number) ||
-    (ghostMatch ? ghostMatch[1] : "");
+  const CHAPTER_GHOST_NUM = {
+    "profil-umum": "01",
+    "sejarah": "02",
+    "pendidikan": "03",
+    "kesehatan": "04",
+    "umkm": "05",
+    "fasilitas": "06",
+    "dokumentasi": "07",
+    "penutup": "08"
+  };
+  const ghostNum = CHAPTER_GHOST_NUM[page.chapterId] || "";
   const ghostHtml = ghostNum
     ? `<span class="left-ghost-num" aria-hidden="true">${escapeHtml(ghostNum)}</span>`
     : "";
@@ -337,7 +344,7 @@ function renderCoverSingle(page, opts = {}) {
           <div class="csr-cover-rule"></div>
           <p class="csr-cover-subtitle">${formatText(c.subtitle)}</p>
           <p class="csr-cover-note">
-            Disusun bersama Pemerintah Desa Luyubakti dan Tim KKN 99 Universitas Siliwangi — mengusung semangat <em>Saluyu dina Babakti</em>.
+            Disusun bersama Pemerintah Desa Luyubakti dan Tim KKN 99 Universitas Siliwangi, mengusung semangat <em>Saluyu dina Babakti</em>.
           </p>
         </div>
 
@@ -905,12 +912,40 @@ const PAGE_PHOTO_SLOTS = {
   "dokumentasi": { file: "foto-halaman-32.jpg", caption: "Galeri Foto Desa Luyubakti" }
 };
 
-function renderSinglePhotoFigure(slot) {
+const PAGE_PHOTO_STYLES = {
+  "profil-umum": "photo-style--bleed",
+  "fasilitas-kantor": "photo-style--bleed",
+  "fasilitas-lapangan": "photo-style--bleed",
+  "fasilitas-pasar": "photo-style--bleed",
+  "sejarah": "photo-style--arch",
+  "sejarah-2": "photo-style--arch",
+  "kesehatan-pustu": "photo-style--arch",
+  "fasilitas-masjid": "photo-style--arch",
+  "pendidikan-paud": "photo-style--offset",
+  "pendidikan-tk": "photo-style--offset",
+  "pendidikan-sdn-cilangkap": "photo-style--offset",
+  "pendidikan-sdn-mulyasari": "photo-style--offset",
+  "pendidikan-sdn-bunisari": "photo-style--offset",
+  "pendidikan-smp-asshiddiqiyah": "photo-style--offset",
+  "pendidikan-mts-alhidayah": "photo-style--offset",
+  "pendidikan-sma-alhidayah": "photo-style--offset",
+  "umkm-kelompok-1a": "photo-style--stagger",
+  "umkm-kelompok-2a-1": "photo-style--stagger",
+  "kesehatan-puskesmas": "photo-style--print",
+  "kesehatan-polindes": "photo-style--print",
+  "umkm-kelompok-1b": "photo-style--print",
+  "umkm-kelompok-2a-2": "photo-style--print",
+  "umkm-kelompok-2b-1": "photo-style--print",
+  "umkm-kelompok-2b-2": "photo-style--print",
+  "dokumentasi": "photo-style--print"
+};
+
+function renderSinglePhotoFigure(slot, extraClass = "") {
   return `
-    <figure class="page-photo-slot">
+    <figure class="page-photo-slot ${extraClass}">
       <div class="page-photo-frame">
         <div class="page-photo-placeholder" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="5" width="18" height="14" rx="2"></rect>
             <circle cx="8.5" cy="10.5" r="1.5"></circle>
             <path d="M21 16l-5-5L5 19"></path>
@@ -933,11 +968,12 @@ function renderSinglePhotoFigure(slot) {
 function renderPagePhotoSlot(page) {
   const slot = PAGE_PHOTO_SLOTS[page.id];
   if (!slot) return "";
+  const styleClass = PAGE_PHOTO_STYLES[page.id] || "";
   if (Array.isArray(slot)) {
-    const gridClass = slot.length > 2 ? "page-photo-grid-6" : "page-photo-duo";
-    return `<div class="${gridClass}">${slot.map(renderSinglePhotoFigure).join("")}</div>`;
+    const gridClass = slot.length > 2 ? "page-photo-grid-6" : `page-photo-duo ${styleClass}`;
+    return `<div class="${gridClass}">${slot.map((s) => renderSinglePhotoFigure(s)).join("")}</div>`;
   }
-  return renderSinglePhotoFigure(slot);
+  return renderSinglePhotoFigure(slot, styleClass);
 }
 
 function renderRightPanel(page, ctx) {

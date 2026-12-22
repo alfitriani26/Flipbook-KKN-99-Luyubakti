@@ -92,7 +92,7 @@
             ? "Sampul Buku"
             : page.type === "back-cover"
               ? "Sampul Belakang"
-              : `${page.category} — ${page.left?.title || page.id}`;
+              : `${page.category}: ${page.left?.title || page.id}`;
         return `<option value="${index}">Hal. ${index + 1}: ${escapeHtml(label)}</option>`;
       })
       .join("");
@@ -606,7 +606,7 @@
   }
 
   // Gestur 2-jari (pinch-to-zoom), pan 1-jari saat zoom, double-tap, dan swipe halaman
-  // Hanya area buku di dalam .stage yang berubah — header & footer tetap utuh 100%
+  // Hanya area buku di dalam .stage yang berubah (header & footer tetap utuh 100%)
   let touchStartX = 0;
   let touchStartY = 0;
   let touchTracking = false;
@@ -962,7 +962,7 @@
         ? "Sampul Buku"
         : page.type === "back-cover"
           ? "Sampul Belakang"
-          : `${page.category || "Halaman"} — ${page.left?.title || page.id}`,
+          : `${page.category || "Halaman"}: ${page.left?.title || page.id}`,
     text: extractPageText(page)
   }));
 

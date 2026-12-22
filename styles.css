@@ -3223,6 +3223,10 @@ body:not(.highlight-isi) .isi-tag {
   .print-sheet .nomor-badge,
   .print-sheet .team-table th,
   .print-sheet .group-card-badge,
+  .print-sheet .photo-style--bleed {
+    margin-left: -11mm !important;
+    margin-right: -11mm !important;
+  }
   .print-sheet .toc-edge-stripe {
     background: #0f2d59 !important;
     color: #ffffff !important;
@@ -3563,6 +3567,10 @@ body:not(.highlight-isi) .isi-tag {
   .print-sheet .panel-right--toc {
     padding-right: 20mm !important;
   }
+  .print-sheet .photo-style--bleed {
+    margin-left: -11mm !important;
+    margin-right: -11mm !important;
+  }
   .print-sheet .toc-edge-stripe {
     width: 14mm !important;
   }
@@ -3691,6 +3699,233 @@ body:not(.highlight-isi) .isi-tag {
 }
 .panel-left--dark .left-highlights--solid .left-highlights-list strong {
   color: #0f2d59 !important;
+}
+
+/* Fix dark left panel eyebrow color per theme (no blue on brown terracotta!) */
+.panel-left--terracotta .left-eyebrow {
+  color: #f4d3b0 !important;
+  border-bottom-color: rgba(244, 211, 176, 0.35) !important;
+}
+
+.panel-left--terracotta .left-ghost-num {
+  color: #f4d3b0 !important;
+  opacity: 0.12 !important;
+}
+
+.panel-left--terracotta .big-stat-card {
+  border-top-color: #f4d3b0 !important;
+}
+
+.panel-left--terracotta .big-stat-value,
+.panel-left--terracotta .big-stat-label {
+  color: #f9e6d0 !important;
+}
+
+/* Fix TOC hover: keep hairline rule only, no harsh box border */
+.toc-item:hover {
+  border-color: transparent !important;
+  border-bottom-color: #0f2d59 !important;
+  background: #f2f6fb !important;
+  box-shadow: none !important;
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   5 DISTINCT EDITORIAL PHOTO FRAME STYLES
+   1. --bleed   : Full edge-to-edge strip + overlay caption
+   2. --arch    : Architectural arch-top portrait/landscape
+   3. --offset  : Photo layered above offset navy block
+   4. --stagger : Dynamic staggered 2-photo magazine duo
+   5. --print   : Editorial white-framed print snapshot
+   ========================================================= */
+
+/* Refined Blueprint Pattern on Empty Placeholders */
+.page-photo-frame {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(15, 45, 89, 0.03) 0,
+      rgba(15, 45, 89, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    linear-gradient(145deg, #e9f0f8 0%, #f4f7fc 100%);
+}
+
+.panel-left--dark .page-photo-frame {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.05) 0,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    rgba(255, 255, 255, 0.06);
+}
+
+/* Style 1: FULL-BLEED HERO STRIP (profil-umum, fasilitas-kantor/lapangan/pasar) */
+.photo-style--bleed {
+  margin: 14px -26px 12px !important;
+  position: relative;
+}
+
+.photo-style--bleed .page-photo-frame {
+  border-radius: 0;
+}
+
+.photo-style--bleed .page-photo-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 12px;
+  background: rgba(7, 25, 54, 0.88) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 5px 11px !important;
+  font-size: 0.66rem !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  z-index: 4;
+}
+
+.photo-style--bleed .page-photo-caption::before {
+  background: #5c91db !important;
+}
+
+/* Style 2: ARCHITECTURAL ARCH-TOP (sejarah, kesehatan-pustu, fasilitas-masjid) */
+.photo-style--arch {
+  margin: 14px 18px 10px !important;
+  align-items: center;
+}
+
+.photo-style--arch .page-photo-frame {
+  width: 100%;
+  border-radius: 160px 160px 0 0 !important;
+  border: 1px solid #cfd9e8 !important;
+  border-bottom: 2px solid #0f2d59 !important;
+}
+
+.photo-style--arch .page-photo-caption {
+  width: 100%;
+  justify-content: center;
+  border-top: none !important;
+  padding-top: 7px !important;
+}
+
+.photo-style--arch .page-photo-caption::before {
+  display: none;
+}
+
+/* Style 3: OFFSET GEOMETRIC NAVY BLOCK (all Pendidikan pages) */
+.photo-style--offset {
+  margin: 14px 10px 14px 0 !important;
+  position: relative;
+}
+
+.photo-style--offset .page-photo-frame {
+  position: relative;
+  z-index: 2;
+  border: 1px solid #cfd9e8;
+}
+
+.photo-style--offset::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: -10px;
+  bottom: 18px;
+  background: linear-gradient(135deg, #0f2d59 0%, #1e4f96 100%);
+  z-index: 1;
+}
+
+.photo-style--offset .page-photo-caption {
+  position: relative;
+  z-index: 2;
+  border-top: none !important;
+  padding-top: 14px !important;
+}
+
+/* Style 4: STAGGERED MAGAZINE DUO (UMKM 2-photo spreads) */
+.photo-style--stagger {
+  gap: 14px !important;
+  padding: 6px 0 12px !important;
+}
+
+.photo-style--stagger .page-photo-slot:first-child {
+  transform: translateY(-6px);
+}
+
+.photo-style--stagger .page-photo-slot:last-child {
+  transform: translateY(10px);
+}
+
+.photo-style--stagger .page-photo-frame {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Style 5: EDITORIAL WHITE-FRAMED SNAPSHOT PRINT (UMKM single, Puskesmas, Polindes, Dokumentasi) */
+.photo-style--print {
+  margin: 12px 12px 14px !important;
+  padding: 8px 8px 2px !important;
+  background: #ffffff !important;
+  border: 1px solid #d5dfec !important;
+  box-shadow: 0 10px 24px rgba(7, 25, 54, 0.12) !important;
+  transform: rotate(-1.2deg);
+  transition: transform 0.22s ease;
+}
+
+.photo-style--print:hover {
+  transform: rotate(0deg);
+}
+
+.panel-left--dark .photo-style--print {
+  background: #f8fafd !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+.panel-left--dark .photo-style--print .page-photo-caption {
+  color: #132033 !important;
+  border-top-color: #d5dfec !important;
+}
+
+.panel-left--dark .photo-style--print .page-photo-placeholder {
+  color: #1e4f96 !important;
+}
+
+.panel-left--dark .photo-style--print .page-photo-placeholder code {
+  background: #ffffff !important;
+  color: #0f2d59 !important;
+  border-color: #cfd9e8 !important;
+}
+
+.photo-style--print .page-photo-caption {
+  padding: 7px 2px 6px !important;
+  border-top: none !important;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.photo-style--print .page-photo-caption::before {
+  display: none;
+}
+
+/* Reset print styles cleanly on mobile stacked layout */
+@media screen and (max-width: 640px) {
+  .photo-style--bleed {
+    margin: 12px -14px 8px !important;
+  }
+  .photo-style--arch,
+  .photo-style--offset,
+  .photo-style--print {
+    margin: 12px 4px 8px !important;
+    transform: none !important;
+  }
+  .photo-style--stagger .page-photo-slot:first-child,
+  .photo-style--stagger .page-photo-slot:last-child {
+    transform: none !important;
+  }
 }
 
 /* Mobile tweaks for new CSR cover */

@@ -344,7 +344,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 5a. LEMBAGA PENDIDIKAN — PAUD / KOBER
+    // 5a. LEMBAGA PENDIDIKAN - PAUD / KOBER
     {
       id: "pendidikan-paud",
       type: "profiles",
@@ -388,7 +388,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 5b. LEMBAGA PENDIDIKAN — TK / RA
+    // 5b. LEMBAGA PENDIDIKAN - TK / RA
     {
       id: "pendidikan-tk",
       type: "profiles",
@@ -421,7 +421,7 @@ const FLIPBOOK_DATA = {
           contactBox: [
             { label: "TK As-Salam", value: "0823 2058 4449 (Ibu Taryati)" },
             { label: "RA Nurul Huda", value: "0852 2150 7870 (Ibu Kokom)" },
-            { label: "RA Taman Harapan", value: "Ibu Dewi — HP [isi]" },
+            { label: "RA Taman Harapan", value: "Ibu Dewi (HP [isi])" },
             { label: "RA Nurul Iman", value: "Tanya Punduh Hendra [isi]" }
           ],
           notes: "Alamat rinci per kampung, NPSN, dan jumlah peserta didik TK/RA dapat dilengkapi [isi]."
@@ -429,7 +429,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 6. PENDIDIKAN — SDN CILANGKAP
+    // 6. PENDIDIKAN - SDN CILANGKAP
     {
       id: "pendidikan-sdn-cilangkap",
       type: "profiles",
@@ -468,7 +468,7 @@ const FLIPBOOK_DATA = {
           contactBox: [
             { label: "Alamat", value: "Jl. Raya Cilangkap, Luyubakti (sekitar area Pusparahayu), Kec. Puspahiang, Kab. Tasikmalaya, Jawa Barat 46472", full: true },
             { label: "NPSN", value: "20210643" },
-            { label: "Nomor Telepon", value: "—" },
+            { label: "Nomor Telepon", value: "-" },
             { label: "Email", value: "sdncilangkappuspahiang@gmail.com" }
           ],
           notes: "Nomor telepon resmi sekolah belum tersedia."
@@ -476,7 +476,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 7. PENDIDIKAN — SDN MULYASARI
+    // 7. PENDIDIKAN - SDN MULYASARI
     {
       id: "pendidikan-sdn-mulyasari",
       type: "profiles",
@@ -523,7 +523,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 8. PENDIDIKAN — SDN BUNISARI
+    // 8. PENDIDIKAN - SDN BUNISARI
     {
       id: "pendidikan-sdn-bunisari",
       type: "profiles",
@@ -562,7 +562,7 @@ const FLIPBOOK_DATA = {
           contactBox: [
             { label: "Alamat", value: "Kp. Bunisari, Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya, Jawa Barat", full: true },
             { label: "NPSN", value: "20210519" },
-            { label: "Nomor Telepon", value: "—" },
+            { label: "Nomor Telepon", value: "-" },
             { label: "Email", value: "bunisari.021@gmail.com" }
           ],
           notes: "Kepala Sekolah: Undang Abdul Latif • Luas lahan 1.734 m². Nomor telepon sekolah belum tersedia."
@@ -570,7 +570,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 9. PENDIDIKAN — SMP AS-SHIDDIQIYAH
+    // 9. PENDIDIKAN - SMP AS-SHIDDIQIYAH
     {
       id: "pendidikan-smp-asshiddiqiyah",
       type: "profiles",
@@ -617,7 +617,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 10. PENDIDIKAN — MTS AL HIDAYAH SINDANGLENGO
+    // 10. PENDIDIKAN - MTS AL HIDAYAH SINDANGLENGO
     {
       id: "pendidikan-mts-alhidayah",
       type: "profiles",
@@ -664,7 +664,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 11. PENDIDIKAN — SMAS AL HIDAYAH PUSPAHIANG
+    // 11. PENDIDIKAN - SMAS AL HIDAYAH PUSPAHIANG
     {
       id: "pendidikan-sma-alhidayah",
       type: "profiles",
@@ -711,7 +711,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 12a. LEMBAGA KESEHATAN — PUSKESMAS
+    // 12a. LEMBAGA KESEHATAN - PUSKESMAS
     {
       id: "kesehatan-puskesmas",
       type: "profiles",
@@ -750,7 +750,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 12b. LEMBAGA KESEHATAN — PUSTU
+    // 12b. LEMBAGA KESEHATAN - PUSTU
     {
       id: "kesehatan-pustu",
       type: "profiles",
@@ -789,7 +789,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 13a. LEMBAGA KESEHATAN — POSYANDU
+    // 13a. LEMBAGA KESEHATAN - POSYANDU
     {
       id: "kesehatan-posyandu",
       type: "profiles",
@@ -840,7 +840,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 13b. LEMBAGA KESEHATAN — POLINDES
+    // 13b. LEMBAGA KESEHATAN - POLINDES
     {
       id: "kesehatan-polindes",
       type: "profiles",
@@ -871,7 +871,7 @@ const FLIPBOOK_DATA = {
             "Saat ini Desa Luyubakti tidak memiliki fasilitas Polindes. Pelayanan kebidanan dan pemeriksaan kesehatan warga diarahkan melalui Pustu Luyubakti dan Puskesmas Puspahiang.",
           contactBox: [
             { label: "Alternatif Layanan", value: "Pustu Kp. Legokkapol RT 006/002 & Puskesmas Puspahiang", full: true },
-            { label: "Nomor Telepon", value: "—" },
+            { label: "Nomor Telepon", value: "-" },
             { label: "Jam Layanan", value: "Mengikuti jadwal Pustu / Puskesmas" }
           ],
           notes: "Data terkonfirmasi langsung oleh Sekretaris Desa Luyubakti."
@@ -879,7 +879,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 14. UMKM — RINGKASAN PENDATAAN 10 UMKM
+    // 14. UMKM - RINGKASAN PENDATAAN 10 UMKM
     {
       id: "umkm-ringkasan",
       type: "umkm-summary",
@@ -935,7 +935,7 @@ const FLIPBOOK_DATA = {
         "UMKM di Desa Luyubakti ada sekitar 125 UMKM yang terdata di desa. Halaman-halaman berikutnya menampilkan profil lengkap 10 UMKM hasil wawancara lapangan."
     },
 
-    // 15a. UMKM KELOMPOK 01/03 (BAGIAN 1/2) — PROFIL 01–02
+    // 15a. UMKM KELOMPOK 01/03 (BAGIAN 1/2) - PROFIL 01–02
     {
       id: "umkm-kelompok-1a",
       type: "profiles",
@@ -995,7 +995,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 15b. UMKM KELOMPOK 01/03 (BAGIAN 2/2) — PROFIL 03
+    // 15b. UMKM KELOMPOK 01/03 (BAGIAN 2/2) - PROFIL 03
     {
       id: "umkm-kelompok-1b",
       type: "profiles",
@@ -1030,14 +1030,14 @@ const FLIPBOOK_DATA = {
           contactTitle: "Kontak & Lokasi",
           contactBox: [
             { label: "Alamat", value: "H38J+HH4 Luyubakti, Kabupaten Tasikmalaya, Jawa Barat" },
-            { label: "Nomor HP", value: "—" }
+            { label: "Nomor HP", value: "-" }
           ],
           notes: "Kendala: penyakit (flu) saat hujan & pergantian cuaca. Verifikasi harga/kg & kapasitas kandang [isi]."
         }
       ]
     },
 
-    // 16a. UMKM KELOMPOK 02/03 BAGIAN I (HAL. 1/2) — PROFIL 04–05
+    // 16a. UMKM KELOMPOK 02/03 BAGIAN I (HAL. 1/2) - PROFIL 04–05
     {
       id: "umkm-kelompok-2a-1",
       type: "profiles",
@@ -1080,7 +1080,7 @@ const FLIPBOOK_DATA = {
         },
         {
           number: "05",
-          name: "Keripik dan Sale Bu Eti — C3 (Cemal Cemil Cikuya)",
+          name: "Keripik dan Sale Bu Eti (C3: Cemal Cemil Cikuya)",
           shortInfo: [
             { label: "Merek", value: "C3 (Cemal Cemil Cikuya)" },
             { label: "Berdiri", value: "Sejak 2018" },
@@ -1099,7 +1099,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 16b. UMKM KELOMPOK 02/03 BAGIAN I (HAL. 2/2) — PROFIL 06
+    // 16b. UMKM KELOMPOK 02/03 BAGIAN I (HAL. 2/2) - PROFIL 06
     {
       id: "umkm-kelompok-2a-2",
       type: "profiles",
@@ -1141,7 +1141,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 17a. UMKM KELOMPOK 02/03 BAGIAN II (HAL. 1/2) — PROFIL 07
+    // 17a. UMKM KELOMPOK 02/03 BAGIAN II (HAL. 1/2) - PROFIL 07
     {
       id: "umkm-kelompok-2b-1",
       type: "profiles",
@@ -1175,14 +1175,14 @@ const FLIPBOOK_DATA = {
           contactTitle: "Kontak & Lokasi",
           contactBox: [
             { label: "Alamat", value: "H3FF+PMF Luyubakti, Kabupaten Tasikmalaya, Jawa Barat" },
-            { label: "Nomor HP", value: "—" }
+            { label: "Nomor HP", value: "-" }
           ],
           notes: "Tenaga terbatas, volume kecil, produksi menunggu pesanan."
         }
       ]
     },
 
-    // 17b. UMKM KELOMPOK 02/03 BAGIAN II (HAL. 2/2) — PROFIL 08 + REGENERASI
+    // 17b. UMKM KELOMPOK 02/03 BAGIAN II (HAL. 2/2) - PROFIL 08 + REGENERASI
     {
       id: "umkm-kelompok-2b-2",
       type: "profiles",
@@ -1227,7 +1227,7 @@ const FLIPBOOK_DATA = {
       }
     },
 
-    // 18. UMKM KELOMPOK 03/03 (HAL. 06/08) — PROFIL 09–10
+    // 18. UMKM KELOMPOK 03/03 (HAL. 06/08) - PROFIL 09–10
     {
       id: "umkm-kelompok-3",
       type: "profiles",
@@ -1262,7 +1262,7 @@ const FLIPBOOK_DATA = {
           contactTitle: "Kontak & Lokasi",
           contactBox: [
             { label: "Alamat", value: "H34F+6H4 Pusparahayu, Kabupaten Tasikmalaya, Jawa Barat" },
-            { label: "Nomor HP", value: "—" }
+            { label: "Nomor HP", value: "-" }
           ],
           notes: "Kendala usaha belum ditanyakan pada wawancara awal; nama pemilik & rincian jasa [isi]."
         },
@@ -1285,7 +1285,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 25a. FASILITAS DESA — KANTOR DESA
+    // 25a. FASILITAS DESA - KANTOR DESA
     {
       id: "fasilitas-kantor",
       type: "profiles",
@@ -1324,7 +1324,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 25b. FASILITAS DESA — MASJID
+    // 25b. FASILITAS DESA - MASJID
     {
       id: "fasilitas-masjid",
       type: "profiles",
@@ -1364,7 +1364,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 26a. FASILITAS DESA — LAPANGAN DESA
+    // 26a. FASILITAS DESA - LAPANGAN DESA
     {
       id: "fasilitas-lapangan",
       type: "profiles",
@@ -1402,7 +1402,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 26b. FASILITAS DESA — PASAR & FASILITAS UMUM
+    // 26b. FASILITAS DESA - PASAR & FASILITAS UMUM
     {
       id: "fasilitas-pasar",
       type: "profiles",
@@ -1440,7 +1440,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 27. DOKUMENTASI — GALERI 2x3
+    // 27. DOKUMENTASI - GALERI 2x3
     {
       id: "dokumentasi",
       type: "gallery",
@@ -1493,7 +1493,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 27b. DOKUMENTASI PESERTA KKN 99 LUYUBAKTI — FOTO UTAMA (BERSAMA)
+    // 27b. DOKUMENTASI PESERTA KKN 99 LUYUBAKTI - FOTO UTAMA (BERSAMA)
     {
       id: "kkn-foto-bersama",
       type: "kkn-group",
@@ -1524,7 +1524,7 @@ const FLIPBOOK_DATA = {
       }
     },
 
-    // 27c. ANGGOTA KKN 99 (BAGIAN 1/3) — 01–06
+    // 27c. ANGGOTA KKN 99 (BAGIAN 1/3) - 01–06
     {
       id: "kkn-anggota-1",
       type: "kkn-members",
@@ -1553,7 +1553,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 27d. ANGGOTA KKN 99 (BAGIAN 2/3) — 07–12
+    // 27d. ANGGOTA KKN 99 (BAGIAN 2/3) - 07–12
     {
       id: "kkn-anggota-2",
       type: "kkn-members",
@@ -1582,7 +1582,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 27e. ANGGOTA KKN 99 (BAGIAN 3/3) — 13–18
+    // 27e. ANGGOTA KKN 99 (BAGIAN 3/3) - 13–18
     {
       id: "kkn-anggota-3",
       type: "kkn-members",
