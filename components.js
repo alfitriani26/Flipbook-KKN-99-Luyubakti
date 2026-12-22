@@ -142,8 +142,17 @@ function renderLeftPanel(page) {
       </div>`
       : "";
 
+  const ghostMatch = String(left.eyebrow || "").match(/(\d{2})/);
+  const ghostNum =
+    (page.profiles && page.profiles.length === 1 && page.profiles[0].number) ||
+    (ghostMatch ? ghostMatch[1] : "");
+  const ghostHtml = ghostNum
+    ? `<span class="left-ghost-num" aria-hidden="true">${escapeHtml(ghostNum)}</span>`
+    : "";
+
   return `
     <aside class="panel-left ${themeClass}">
+      ${ghostHtml}
       <div class="left-content">
         <div class="left-eyebrow">${escapeHtml(left.eyebrow || page.category)}</div>
         <h2 class="left-title">${formatText(left.title || "")}</h2>
@@ -305,19 +314,37 @@ function renderCoverSingle(page, opts = {}) {
       </div>`;
 
   return `
-    <article class="${wrapperClass}" aria-label="Sampul Depan">
+    <article class="${wrapperClass} csr-cover-article" aria-label="Sampul Depan">
       ${showScreenChrome ? '<div class="book-spine-edge" aria-hidden="true"></div>' : ""}
-      <div class="cover-frame">
-        <div class="single-cover-top">
-          <div class="cover-eyebrow">Dokumen Profil Desa</div>
-          <div class="cover-crest cover-crest--logo" aria-hidden="true">${renderLogoCrestHtml()}</div>
-          <span class="cover-year-badge">Tahun ${escapeHtml(c.year)}</span>
-          <h1 class="cover-title">${escapeHtml(c.title)}</h1>
-          <p class="cover-subtitle">${formatText(c.subtitle)}</p>
-          <div class="cover-location">${escapeHtml(c.location)}</div>
+      <div class="csr-cover-wrap">
+        <div class="csr-cover-top">
+          <div class="csr-cover-brand">
+            <div class="cover-crest cover-crest--logo csr-cover-logo" aria-hidden="true">${renderLogoCrestHtml()}</div>
+            <div class="csr-cover-brand-txt">
+              <strong>Desa Luyubakti</strong>
+              <small>Kec. Puspahiang • Kab. Tasikmalaya</small>
+            </div>
+          </div>
+          <span class="csr-cover-tag">Edisi Resmi</span>
         </div>
 
-        ${footerHtml}
+        <div class="csr-cover-hero">
+          <div class="csr-cover-kicker">Monografi &amp; Potensi Wilayah</div>
+          <h1 class="csr-cover-title">
+            ${escapeHtml(c.title)}
+            <span class="csr-cover-year">${escapeHtml(c.year)}</span>
+          </h1>
+          <div class="csr-cover-rule"></div>
+          <p class="csr-cover-subtitle">${formatText(c.subtitle)}</p>
+          <p class="csr-cover-note">
+            Disusun bersama Pemerintah Desa Luyubakti dan Tim KKN 99 Universitas Siliwangi — mengusung semangat <em>Saluyu dina Babakti</em>.
+          </p>
+        </div>
+
+        <div class="csr-cover-bottom">
+          <span>${escapeHtml(c.location)}</span>
+          <span>${showScreenChrome ? `Halaman ${opts.pageNumber} dari ${opts.totalPages}` : "KKN 99 UNSIL"}</span>
+        </div>
       </div>
     </article>
   `;
@@ -346,19 +373,31 @@ function renderBackCoverSingle(page, opts = {}) {
       </div>`;
 
   return `
-    <article class="${wrapperClass}" aria-label="Sampul Belakang">
+    <article class="${wrapperClass} csr-cover-article csr-back-article" aria-label="Sampul Belakang">
       ${showScreenChrome ? '<div class="book-spine-edge book-spine-edge--right" aria-hidden="true"></div>' : ""}
-      <div class="cover-frame">
-        <div class="single-cover-top">
-          <div class="cover-eyebrow">Tentang Buku Ini</div>
-          <div class="cover-crest cover-crest--logo" aria-hidden="true">${renderLogoCrestHtml()}</div>
-          <h2 class="cover-title single-back-title">${escapeHtml(bc.title)} (${escapeHtml(bc.year)})</h2>
-          <p class="cover-subtitle single-back-blurb">${formatText(bc.blurb)}</p>
-          <div class="cover-location">${formatText(bc.address)}</div>
-          <p class="single-back-contact">${formatText(bc.contact)}</p>
+      <div class="csr-cover-wrap">
+        <div class="csr-back-top">
+          <div class="cover-crest cover-crest--logo csr-back-logo" aria-hidden="true">${renderLogoCrestHtml()}</div>
+          <div class="csr-cover-kicker">Tentang Dokumen Ini</div>
+          <h2 class="csr-back-title">${escapeHtml(bc.title)} <span>(${escapeHtml(bc.year)})</span></h2>
+          <p class="csr-back-blurb">${formatText(bc.blurb)}</p>
         </div>
 
-        ${footerHtml}
+        <div class="csr-back-contacts">
+          <div class="csr-bc-item">
+            <span>Alamat Kantor Desa</span>
+            <strong>${formatText(bc.address)}</strong>
+          </div>
+          <div class="csr-bc-item">
+            <span>Kontak Resmi</span>
+            <strong>${formatText(bc.contact)}</strong>
+          </div>
+        </div>
+
+        <div class="csr-cover-bottom">
+          <span>${formatText(bc.note)}</span>
+          <span>${showScreenChrome ? `Halaman ${opts.pageNumber} dari ${opts.totalPages}` : `Edisi ${escapeHtml(bc.year)}`}</span>
+        </div>
       </div>
     </article>
   `;
@@ -912,8 +951,11 @@ function renderRightPanel(page, ctx) {
     return renderMapRightHalf(page, ctx);
   }
 
+  const rightExtraClass = page.type === "toc" ? "panel-right--toc" : "";
+  const tocEdgeHtml = page.type === "toc" ? `<div class="toc-edge-stripe" aria-hidden="true"></div>` : "";
   return `
-    <section class="panel-right">
+    <section class="panel-right ${rightExtraClass}">
+      ${tocEdgeHtml}
       <header class="right-top">
         <span class="right-sublabel">${escapeHtml(page.subLabel || page.category)}</span>
         <span class="category-badge">${escapeHtml(page.category)}</span>
