@@ -2886,24 +2886,24 @@ body:not(.highlight-isi) .isi-tag {
 
   .topbar-actions {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     width: 100%;
   }
 
-  .topbar-actions #btn-toc {
+  .topbar-actions .tool-btn {
+    width: 100%;
     justify-content: center;
+    padding: 7px 8px;
+    font-size: 0.78rem;
   }
 
-  .topbar-actions .page-select {
+  .topbar-actions .page-select,
+  .topbar-actions #btn-download-pdf {
+    grid-column: 1 / -1;
     width: 100%;
     max-width: none;
     min-width: 0;
-  }
-
-  .topbar-actions #btn-highlight-isi,
-  .topbar-actions #btn-download-pdf {
-    justify-content: center;
   }
 }
 
@@ -3501,7 +3501,10 @@ body:not(.highlight-isi) .isi-tag {
 }
 
 .book-scale-wrap > .book-viewport {
-  transform-origin: center center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
 }
 
 .photo-card {
@@ -3809,19 +3812,45 @@ body:not(.highlight-isi) .isi-tag {
 
 .progress-track {
   flex: 1;
+  width: 100%;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
 
 @media screen and (max-width: 960px) {
+  .book-scale-wrap {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .book-scale-wrap > .book-viewport {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
   .zoom-toolbar {
+    display: none;
+  }
+  .nav-arrow {
     display: none;
   }
   .mobile-nav-btn {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .progress-info {
     flex: 1;
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
+    min-width: 0;
   }
 }
 
@@ -3835,5 +3864,10 @@ body:not(.highlight-isi) .isi-tag {
   .book-scale-wrap {
     transform: none !important;
     width: auto !important;
+    height: auto !important;
+  }
+  .book-scale-wrap > .book-viewport {
+    position: static !important;
+    transform: none !important;
   }
 }

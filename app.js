@@ -199,6 +199,11 @@
 
   function applyZoomTransform(isPanning = false) {
     if (!scaleWrap || !viewport) return;
+    if (window.matchMedia("(max-width: 960px)").matches) {
+      viewport.style.transform = "none";
+      scaleWrap.classList.remove("is-zoomed", "is-panning");
+      return;
+    }
     clampPan();
     const zoomed = userZoom > 1.02;
     const wrapW = BOOK_SPREAD_W * baseScale;
@@ -234,6 +239,16 @@
 
   function updateBookScale(isSingle = isSingleCoverType(pages[currentPage])) {
     if (!scaleWrap || !viewport) return;
+    if (window.matchMedia("(max-width: 960px)").matches) {
+      viewport.classList.toggle("book-viewport--single", isSingle);
+      viewport.style.width = "";
+      viewport.style.height = "";
+      viewport.style.transform = "none";
+      scaleWrap.style.width = "100%";
+      scaleWrap.style.height = "auto";
+      scaleWrap.classList.remove("is-zoomed", "is-panning");
+      return;
+    }
     const isPhone = window.matchMedia("(max-width: 640px)").matches;
     const stageW = stageContainer ? stageContainer.clientWidth : window.innerWidth;
     const sideReserve = isPhone ? 16 : 136;
