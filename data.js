@@ -1633,7 +1633,10 @@ const FLIPBOOK_DATA = {
       thanks: {
         title: "Ucapan Terima Kasih",
         body:
-          "Kami menyampaikan terima kasih sebesar-besarnya kepada Kepala Desa beserta seluruh Perangkat Desa Luyubakti, pimpinan dan operator sekolah (SDN Cilangkap, SDN Mulyasari, SDN Bunisari, SMP As-Shiddiqiyah, MTsS Al Hidayah Sindanglengo, dan SMAS Al Hidayah Puspahiang), para pelaku UMKM yang telah bersedia diwawancarai, tokoh masyarakat, serta seluruh warga Desa Luyubakti. [isi] Tambahkan ucapan khusus atau pesan penutup dari tim penyusun."
+          "Kami menyampaikan terima kasih sebesar-besarnya kepada Kepala Desa beserta seluruh Perangkat Desa Luyubakti, pimpinan dan operator sekolah (SDN Cilangkap, SDN Mulyasari, SDN Bunisari, SMP As-Shiddiqiyah, MTsS Al Hidayah Sindanglengo, dan SMAS Al Hidayah Puspahiang), para pelaku UMKM yang telah bersedia diwawancarai, tokoh masyarakat, serta seluruh warga Desa Luyubakti.",
+        kordesLabel: "Pesan Koordinator Desa (Kordes) KKN 99 Luyubakti",
+        kordesBody:
+          "Profil Desa ini bukan sekadar kumpulan data, melainkan wujud terima kasih dan penghargaan kami atas kesempatan belajar dan mengabdi di Desa Luyubakti. Kami berharap buku ini bermanfaat sebagai rujukan pembangunan dan pengenalan potensi desa ke depan. Mohon maaf atas segala kekurangan dalam penyusunannya. Terima kasih atas sambutan hangat dan pelajaran berharga yang tidak akan kami lupakan."
       },
       team: [
         { role: "Penanggung Jawab / Pembimbing", name: "[isi] Nama Lengkap", unit: "Pemerintah Desa / DPL KKN 99 [isi]" },

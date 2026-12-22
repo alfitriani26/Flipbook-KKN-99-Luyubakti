@@ -3672,6 +3672,30 @@ body:not(.highlight-isi) .isi-tag {
   padding: 10px 0 0 !important;
 }
 
+.closing-kordes {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #cfd9e8;
+}
+
+.closing-kordes-label {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1e4f96;
+  margin-bottom: 4px;
+}
+
+.closing-kordes-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.77rem !important;
+  line-height: 1.56 !important;
+  color: #24354c !important;
+}
+
 .csr-cover-note {
   border-left: none !important;
   border-top: 1px solid rgba(92, 145, 219, 0.5) !important;

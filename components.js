@@ -139,6 +139,14 @@ function renderLeftPanel(page) {
       <div class="closing-box closing-box--left">
         <h3>${escapeHtml(page.thanks.title)}</h3>
         <p>${formatText(page.thanks.body)}</p>
+        ${
+          page.thanks.kordesBody
+            ? `<div class="closing-kordes">
+                <div class="closing-kordes-label">${escapeHtml(page.thanks.kordesLabel || "Pesan Kordes KKN 99 Luyubakti")}</div>
+                <p class="closing-kordes-text">${formatText(page.thanks.kordesBody)}</p>
+              </div>`
+            : ""
+        }
       </div>`
       : "";
 
