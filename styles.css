@@ -3568,6 +3568,131 @@ body:not(.highlight-isi) .isi-tag {
   }
 }
 
+/* =========================================================
+   ANTI-SLOP PRINT EDITORIAL REFINEMENT
+   - Strips boxy pill chips (.info-chip) -> clean inline metadata
+   - Strips thick AI left-border stripes -> crisp top/bottom hairline rules
+   - Quiet open-paper footnotes & contact blocks (true printed book!)
+   ========================================================= */
+
+/* 1. Inline Typographic Metadata (Replaces Boxy Pill Badges) */
+.profile-short-info,
+.kkn-meta-chips {
+  gap: 3px 0 !important;
+  row-gap: 2px !important;
+  margin-top: 5px !important;
+}
+
+.info-chip {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 10px 0 0 !important;
+  margin-right: 10px !important;
+  font-size: 0.74rem !important;
+  line-height: 1.4 !important;
+  color: #46566d !important;
+  position: relative;
+}
+
+.info-chip:not(:last-child)::after {
+  content: "•";
+  position: absolute;
+  right: -1px;
+  top: 0;
+  color: #9ab0ce;
+  font-weight: 700;
+}
+
+.info-chip strong {
+  color: #0f2d59 !important;
+  font-weight: 700 !important;
+}
+
+/* 2. Remove ALL Thick Left-Border Callout Stripes -> Pure Hairline Print Rules */
+.contact-box {
+  background: #f5f8fc !important;
+  border: none !important;
+  border-top: 1.5px solid #0f2d59 !important;
+  border-bottom: 1px solid #d5dfec !important;
+  border-radius: 0 !important;
+  padding: 10px 12px !important;
+}
+
+.notes-box {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #cfd9e8 !important;
+  border-radius: 0 !important;
+  padding: 8px 0 2px !important;
+}
+
+.notes-box-title {
+  font-size: 0.65rem !important;
+  letter-spacing: 0.12em !important;
+  color: #1e4f96 !important;
+  margin-bottom: 2px !important;
+}
+
+.notes-box-text {
+  font-size: 0.77rem !important;
+  color: #46566d !important;
+  font-style: italic;
+}
+
+.story-card {
+  background: transparent !important;
+  border: none !important;
+  border-top: 2px solid #0f2d59 !important;
+  border-radius: 0 !important;
+  padding: 8px 0 4px !important;
+}
+
+.big-stat-card {
+  border-left: none !important;
+  border-top: 3px solid #5c91db !important;
+}
+
+.panel-left--dark .big-stat-card {
+  border-left: none !important;
+  border-top: 3px solid #5c91db !important;
+}
+
+.closing-box--left {
+  border-left: none !important;
+  border-top: 2px solid #0f2d59 !important;
+  padding: 10px 0 0 !important;
+}
+
+.csr-cover-note {
+  border-left: none !important;
+  border-top: 1px solid rgba(92, 145, 219, 0.5) !important;
+  padding: 10px 0 0 !important;
+}
+
+/* Fix dark left panel list text contrast (e.g. Hal. 33 KKN & UMKM) */
+.panel-left--dark .left-highlights:not(.left-highlights--solid) .left-highlights-title {
+  color: #8cb9f5 !important;
+}
+.panel-left--dark .left-highlights:not(.left-highlights--solid) .left-highlights-list li {
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+.panel-left--dark .left-highlights:not(.left-highlights--solid) .left-highlights-list span {
+  color: rgba(255, 255, 255, 0.74) !important;
+}
+.panel-left--dark .left-highlights:not(.left-highlights--solid) .left-highlights-list strong {
+  color: #ffffff !important;
+}
+.panel-left--dark .left-highlights--solid .left-highlights-title {
+  color: #1e4f96 !important;
+}
+.panel-left--dark .left-highlights--solid .left-highlights-list span {
+  color: #46566d !important;
+}
+.panel-left--dark .left-highlights--solid .left-highlights-list strong {
+  color: #0f2d59 !important;
+}
+
 /* Mobile tweaks for new CSR cover */
 @media screen and (max-width: 640px) {
   .csr-cover-wrap {
