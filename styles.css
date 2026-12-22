@@ -3222,13 +3222,368 @@ body:not(.highlight-isi) .isi-tag {
   .print-sheet .category-badge,
   .print-sheet .nomor-badge,
   .print-sheet .team-table th,
-  .print-sheet .group-card-badge {
+  .print-sheet .group-card-badge,
+  .print-sheet .toc-edge-stripe {
     background: #0f2d59 !important;
     color: #ffffff !important;
   }
   .print-sheet .toc-num {
     background: transparent !important;
     color: #0f2d59 !important;
+  }
+}
+
+/* =========================================================
+   GRAPHIC-EBOOK CSR REPORT SIGNATURE UPGRADE (ALL 38 PAGES)
+   Exact visual match to ebook-p01..p10:
+   - Bold Plus Jakarta Sans 800 display headings
+   - Left-aligned navy cover + giant steel-blue 2026
+   - Minimalist left-aligned back cover
+   - Ghost oversized chapter/profile numerals on left panels
+   - Vertical edge-bleed deep-navy stripe on TOC right page
+   - Bold full-bleed left photo blocks
+   ========================================================= */
+
+/* 1. Typography: Bold modern sans-serif display like ebook */
+.left-title,
+.right-section-title,
+.profile-name,
+.preface-title,
+.big-stat-value,
+.nomor-badge {
+  font-family: var(--font-sans) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.left-title {
+  font-size: clamp(1.5rem, 2vw, 1.85rem) !important;
+  line-height: 1.08 !important;
+}
+
+.right-section-title {
+  font-size: 1.28rem !important;
+  color: #0f2d59 !important;
+}
+
+.profile-name {
+  font-size: 1.12rem !important;
+  color: #0f2d59 !important;
+}
+
+.panel-left {
+  position: relative;
+  overflow: hidden;
+}
+
+.left-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2. Oversized Ghost Chapter / Profile Numeral */
+.left-ghost-num {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  font-family: var(--font-sans);
+  font-size: 7.4rem;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: #0f2d59;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.panel-left--dark .left-ghost-num {
+  color: #8cb9f5;
+  opacity: 0.11;
+}
+
+/* 3. Bold Left-Aligned Cover & Back Cover (exact ebook-p01 / p10) */
+.csr-cover-article {
+  display: flex !important;
+  padding: 0 !important;
+}
+
+.csr-cover-wrap {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 40px 44px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  color: #ffffff;
+}
+
+.book-single-cover--back .csr-cover-wrap,
+.single-cover--back .csr-cover-wrap {
+  padding-right: 48px;
+}
+
+.csr-cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.csr-cover-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.csr-cover-logo.cover-crest--logo {
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+.csr-cover-brand-txt strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.csr-cover-brand-txt small {
+  display: block;
+  font-size: 0.68rem;
+  color: #c7daf5;
+  margin-top: 2px;
+}
+
+.csr-cover-tag {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c7daf5;
+  border-bottom: 1.5px solid rgba(199, 218, 245, 0.45);
+  padding-bottom: 3px;
+  white-space: nowrap;
+}
+
+.csr-cover-hero {
+  margin: auto 0;
+  padding: 16px 0;
+}
+
+.csr-cover-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5c91db;
+  margin-bottom: 12px;
+}
+
+.csr-cover-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.35rem, 3.6vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.csr-cover-year {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(3.3rem, 5.2vw, 4.35rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: #5c91db;
+}
+
+.csr-cover-rule {
+  width: 56px;
+  height: 3px;
+  background: #5c91db;
+  margin: 22px 0 16px;
+}
+
+.csr-cover-subtitle {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.csr-cover-note {
+  margin: 22px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid #5c91db;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #c7daf5;
+  max-width: 36ch;
+}
+
+.csr-cover-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.csr-back-logo.cover-crest--logo {
+  width: 72px !important;
+  height: 72px !important;
+  margin: 0 0 22px !important;
+}
+
+.csr-back-title {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.95rem, 2.9vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.csr-back-title span {
+  color: #5c91db;
+}
+
+.csr-back-blurb {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 40ch;
+}
+
+.csr-back-contacts {
+  margin-top: auto;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.csr-bc-item > span {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5c91db;
+  margin-bottom: 3px;
+}
+
+.csr-bc-item strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+/* 4. TOC Vertical Deep-Navy Edge-Bleed Stripe (exact ebook-p02) */
+.panel-right--toc {
+  position: relative;
+  padding-right: 76px !important;
+}
+
+.toc-edge-stripe {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 52px;
+  background: linear-gradient(180deg, #0b244d 0%, #071936 100%);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.toc-edge-stripe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -35deg,
+    rgba(92, 145, 219, 0.14) 0,
+    rgba(92, 145, 219, 0.14) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+}
+
+/* 5. Left-Panel Photo Slot — Bold Flush Edge Presentation */
+.page-photo-slot {
+  position: relative;
+  z-index: 2;
+}
+
+.page-photo-duo,
+.page-photo-grid-6 {
+  position: relative;
+  z-index: 2;
+}
+
+.page-photo-img {
+  filter: saturate(1.04) contrast(1.02);
+}
+
+/* Print exact single-cover padding */
+@media print {
+  .single-cover.csr-cover-article {
+    padding: 0 !important;
+  }
+  .print-sheet .csr-cover-wrap {
+    padding: 13mm 12mm 11mm !important;
+  }
+  .print-sheet .panel-right--toc {
+    padding-right: 20mm !important;
+  }
+  .print-sheet .toc-edge-stripe {
+    width: 14mm !important;
+  }
+}
+
+/* Mobile tweaks for new CSR cover */
+@media screen and (max-width: 640px) {
+  .csr-cover-wrap {
+    padding: 26px 22px 22px;
+  }
+  .csr-cover-title {
+    font-size: 2rem;
+  }
+  .csr-cover-year {
+    font-size: 2.9rem;
+  }
+  .panel-right--toc {
+    padding-right: 18px !important;
+  }
+  .toc-edge-stripe {
+    display: none;
   }
 }
 
