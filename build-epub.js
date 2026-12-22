@@ -86,9 +86,9 @@ body {
   display: inline-block;
   padding: 2pt 8pt;
   border-radius: 99pt;
-  background-color: #e6f0eb;
+  background-color: #e8eef7;
   border: 1pt solid #9ec4b0;
-  color: #1b4332;
+  color: #022a67;
   font-family: sans-serif;
   font-size: 7.5pt;
   font-weight: bold;
@@ -97,21 +97,21 @@ body {
 .left-summary-box {
   background-color: #f3ede0;
   border: 1pt solid #dfd6c3;
-  border-left: 4pt solid #1b4332;
+  border-left: 4pt solid #022a67;
   border-radius: 5pt;
   padding: 10pt 12pt;
   margin-bottom: 12pt;
 }
 .left-summary-box--forest {
-  background-color: #163729;
+  background-color: #011d4a;
   color: #f6f2e8;
-  border-color: #0e241b;
+  border-color: #011536;
   border-left-color: #d69e2e;
 }
 .left-summary-box--terracotta {
-  background-color: #6b352a;
+  background-color: #174077;
   color: #faf4ec;
-  border-color: #47211a;
+  border-color: #0a2040;
   border-left-color: #e6c477;
 }
 .left-summary-box--slate {
@@ -126,7 +126,7 @@ body {
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #2d6a4f;
+  color: #0e4391;
   margin: 0 0 4pt 0;
 }
 .is-dark .eyebrow {
@@ -135,7 +135,7 @@ body {
 .page-title {
   font-size: 16pt;
   line-height: 1.22;
-  color: #1b4332;
+  color: #022a67;
   margin: 0 0 6pt 0;
 }
 .is-dark .page-title {
@@ -155,7 +155,7 @@ body {
   margin-top: 9pt;
   padding: 8pt 10pt;
   border-radius: 5pt;
-  background-color: #1b4332;
+  background-color: #022a67;
   color: #ffffff;
 }
 .is-dark .big-stat-card {
@@ -194,7 +194,7 @@ body {
   font-size: 7.5pt;
   font-weight: bold;
   text-transform: uppercase;
-  color: #1b4332;
+  color: #022a67;
   margin: 0 0 5pt 0;
 }
 table.kv-table {
@@ -210,7 +210,7 @@ table.kv-table td, table.kv-table th {
 }
 table.kv-table th {
   background-color: #f6f1e6;
-  color: #1b4332;
+  color: #022a67;
   text-align: left;
   font-size: 8pt;
 }
@@ -242,7 +242,7 @@ table.kv-table th {
 }
 /* Cover */
 .cover-box {
-  background-color: #163729;
+  background-color: #011d4a;
   color: #f8f5ec;
   border: 2pt solid #d69e2e;
   border-radius: 8pt;
@@ -305,7 +305,7 @@ table.kv-table th {
 }
 .toc-num {
   display: inline-block;
-  background-color: #1b4332;
+  background-color: #022a67;
   color: #ffffff;
   font-family: sans-serif;
   font-weight: bold;
@@ -322,7 +322,7 @@ table.kv-table th {
   font-family: sans-serif;
   font-weight: bold;
   font-size: 9.5pt;
-  color: #1b4332;
+  color: #022a67;
   display: block;
 }
 .toc-desc {
@@ -339,7 +339,7 @@ table.kv-table th {
   font-family: sans-serif;
   font-size: 8pt;
   font-weight: bold;
-  color: #2d6a4f;
+  color: #0e4391;
 }
 /* Cards & Reusable Profile */
 .data-card {
@@ -353,7 +353,7 @@ table.kv-table th {
   font-family: sans-serif;
   font-size: 9pt;
   text-transform: uppercase;
-  color: #1b4332;
+  color: #022a67;
   margin: 0 0 6pt 0;
 }
 .profile-card {
@@ -380,7 +380,7 @@ table.kv-table th {
   text-align: center;
   padding: 4pt 4pt;
   border-radius: 5pt;
-  background-color: #1b4332;
+  background-color: #022a67;
   color: #ffffff;
   font-weight: bold;
   font-size: 10pt;
@@ -393,7 +393,7 @@ table.kv-table th {
 .profile-name {
   margin: 0 0 4pt 0;
   font-size: 11.5pt;
-  color: #1b4332;
+  color: #022a67;
 }
 .info-chip {
   display: inline-block;
@@ -428,7 +428,7 @@ table.kv-table th {
   color: #75857b;
 }
 .contact-box {
-  background-color: #e6f0eb;
+  background-color: #e8eef7;
   border: 1pt solid #b9d6c6;
   border-radius: 5pt;
   padding: 7pt 9pt;
@@ -440,7 +440,7 @@ table.kv-table th {
   font-size: 7.5pt;
   font-weight: bold;
   text-transform: uppercase;
-  color: #1b4332;
+  color: #022a67;
   margin: 0 0 4pt 0;
 }
 .contact-row {
@@ -450,7 +450,7 @@ table.kv-table th {
   font-size: 7pt;
   font-weight: bold;
   text-transform: uppercase;
-  color: #2d6a4f;
+  color: #0e4391;
   display: block;
 }
 .notes-box {
@@ -480,7 +480,7 @@ table.kv-table th {
 }
 /* Timeline */
 .timeline-item {
-  border-left: 2pt solid #2d6a4f;
+  border-left: 2pt solid #0e4391;
   padding: 3pt 0 6pt 9pt;
   margin-bottom: 6pt;
 }
@@ -524,7 +524,7 @@ td.photo-cell {
   font-family: sans-serif;
   font-size: 8pt;
   font-weight: bold;
-  color: #2d6a4f;
+  color: #0e4391;
 }
 .photo-meta {
   padding: 6pt 8pt;
@@ -563,7 +563,7 @@ td.photo-cell {
   display: inline-block;
   background-color: #f6f1e6;
   border: 1pt solid #dfd6c3;
-  color: #1b4332;
+  color: #022a67;
   font-weight: bold;
   padding: 2pt 8pt;
   border-radius: 99pt;
@@ -990,9 +990,9 @@ function buildTocNcx() {
 function buildCoverSvg() {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1100" viewBox="0 0 800 1100">
-  <rect width="800" height="1100" fill="#163729" />
+  <rect width="800" height="1100" fill="#011d4a" />
   <rect x="36" y="36" width="728" height="1028" rx="18" fill="none" stroke="#d69e2e" stroke-width="4" />
-  <rect x="275" y="130" width="250" height="44" rx="22" fill="#2d6a4f" stroke="#e6c477" stroke-width="2" />
+  <rect x="275" y="130" width="250" height="44" rx="22" fill="#0e4391" stroke="#e6c477" stroke-width="2" />
   <text x="400" y="159" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#f6e0a5">EDISI TAHUN 2026</text>
   <text x="400" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="58" font-weight="bold" fill="#fffcf4">Profil Desa</text>
   <text x="400" y="495" text-anchor="middle" font-family="Georgia, serif" font-size="62" font-weight="bold" fill="#e6c477">Luyubakti</text>

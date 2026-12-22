@@ -200,9 +200,6 @@ function renderCoverRightHalf(page, ctx) {
         </div>
 
         <div class="cover-footer">
-          <button type="button" class="cover-cta" data-goto-page="1">
-            Buka Buku &rarr;
-          </button>
           <div class="cover-page-num">${formatText(cover.publisher)}</div>
           <div class="cover-page-num">Halaman ${ctx.pageNumber} dari ${ctx.totalPages}</div>
         </div>
@@ -249,15 +246,12 @@ function renderBackCoverRightHalf(page, ctx) {
         <div>
           <span class="cover-year-badge">Sampul Belakang</span>
           <div class="cover-crest cover-crest--logo" aria-hidden="true">${renderLogoCrestHtml()}</div>
-          <h2 class="cover-title" style="font-size: 1.85rem;">${escapeHtml(bc.title)}</h2>
+          <h2 class="cover-title cover-title--back">${escapeHtml(bc.title)}</h2>
           <p class="cover-subtitle">${formatText(bc.contact)}</p>
           <div class="cover-location">${formatText(bc.note)}</div>
         </div>
 
         <div class="cover-footer">
-          <button type="button" class="cover-cta" data-goto-page="0">
-            &larr; Kembali ke Sampul Depan
-          </button>
           <div class="cover-page-num">Halaman ${ctx.pageNumber} dari ${ctx.totalPages}</div>
         </div>
       </div>
@@ -285,22 +279,23 @@ function renderBookIconSvg() {
 }
 
 function renderLogoCrestHtml() {
-  return `<img class="cover-logo-img" src="logo-kkn99.png" alt="Logo KKN 99 Desa Luyubakti Universitas Siliwangi" />`;
+  return `<img class="cover-logo-img" src="logo-kkn99-mark.png" alt="Logo KKN 99 Desa Luyubakti Universitas Siliwangi" />`;
 }
 
 function renderCoverSingle(page, opts = {}) {
   const c = page.cover;
   const isInteractive = Boolean(opts.interactive);
+  const matchScreen = Boolean(opts.matchScreen);
+  const showScreenChrome = isInteractive || matchScreen;
   const wrapperClass = isInteractive
     ? `book-single-cover book-single-cover--front panel-right panel-right--cover ${opts.animClass || ""}`
-    : "panel-right panel-right--cover single-cover";
+    : matchScreen
+      ? "panel-right panel-right--cover single-cover single-cover--match single-cover--front"
+      : "panel-right panel-right--cover single-cover";
 
-  const footerHtml = isInteractive
+  const footerHtml = showScreenChrome
     ? `
       <div class="cover-footer">
-        <button type="button" class="cover-cta" data-goto-page="1">
-          Buka Buku &rarr;
-        </button>
         <div class="cover-page-num">Disusun oleh Tim Penyusun</div>
         <div class="cover-page-num">Halaman ${opts.pageNumber} dari ${opts.totalPages}</div>
       </div>`
@@ -311,7 +306,7 @@ function renderCoverSingle(page, opts = {}) {
 
   return `
     <article class="${wrapperClass}" aria-label="Sampul Depan">
-      ${isInteractive ? '<div class="book-spine-edge" aria-hidden="true"></div>' : ""}
+      ${showScreenChrome ? '<div class="book-spine-edge" aria-hidden="true"></div>' : ""}
       <div class="cover-frame">
         <div class="single-cover-top">
           <div class="cover-eyebrow">Dokumen Profil Desa</div>
@@ -331,16 +326,17 @@ function renderCoverSingle(page, opts = {}) {
 function renderBackCoverSingle(page, opts = {}) {
   const bc = page.backCover;
   const isInteractive = Boolean(opts.interactive);
+  const matchScreen = Boolean(opts.matchScreen);
+  const showScreenChrome = isInteractive || matchScreen;
   const wrapperClass = isInteractive
     ? `book-single-cover book-single-cover--back panel-right panel-right--cover ${opts.animClass || ""}`
-    : "panel-right panel-right--cover single-cover";
+    : matchScreen
+      ? "panel-right panel-right--cover single-cover single-cover--match single-cover--back"
+      : "panel-right panel-right--cover single-cover";
 
-  const footerHtml = isInteractive
+  const footerHtml = showScreenChrome
     ? `
       <div class="cover-footer">
-        <button type="button" class="cover-cta" data-goto-page="0">
-          &larr; Kembali ke Sampul Depan
-        </button>
         <div class="cover-page-num">${formatText(bc.note)}</div>
         <div class="cover-page-num">Halaman ${opts.pageNumber} dari ${opts.totalPages}</div>
       </div>`
@@ -351,7 +347,7 @@ function renderBackCoverSingle(page, opts = {}) {
 
   return `
     <article class="${wrapperClass}" aria-label="Sampul Belakang">
-      ${isInteractive ? '<div class="book-spine-edge book-spine-edge--right" aria-hidden="true"></div>' : ""}
+      ${showScreenChrome ? '<div class="book-spine-edge book-spine-edge--right" aria-hidden="true"></div>' : ""}
       <div class="cover-frame">
         <div class="single-cover-top">
           <div class="cover-eyebrow">Tentang Buku Ini</div>
@@ -729,23 +725,28 @@ function renderGalleryBody(page) {
   return `
     <div class="gallery-grid-2x3">
       ${page.photos
-        .map(
-          (photo) => `
-          <figure class="photo-card" style="margin:0;">
-            <div class="photo-placeholder">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <circle cx="8.5" cy="10.5" r="1.5"></circle>
-                <path d="M21 16l-5-5L5 19"></path>
-              </svg>
-              <span>${escapeHtml(photo.number)} • [isi]</span>
-            </div>
+        .map((photo) => {
+          const mediaHtml = photo.image
+            ? `<div class="photo-media">
+                <img class="photo-img" src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.caption || photo.number || "Foto dokumentasi")}" loading="lazy" />
+              </div>`
+            : `<div class="photo-placeholder">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                  <path d="M21 16l-5-5L5 19"></path>
+                </svg>
+                <span>${escapeHtml(photo.number)} • [isi]</span>
+              </div>`;
+          return `
+          <figure class="photo-card">
+            ${mediaHtml}
             <figcaption class="photo-meta">
               <div class="photo-caption">${formatText(photo.caption)}</div>
               <div class="photo-date">Tanggal: ${formatText(photo.date)}</div>
             </figcaption>
-          </figure>`
-        )
+          </figure>`;
+        })
         .join("")}
     </div>
   `;

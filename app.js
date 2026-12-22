@@ -14,11 +14,31 @@
     }
   });
 
+  const scaleWrap = document.getElementById("book-scale-wrap");
   const viewport = document.getElementById("book-viewport");
+  const stageContainer = document.querySelector(".stage");
+  const btnZoomOut = document.getElementById("btn-zoom-out");
+  const btnZoomIn = document.getElementById("btn-zoom-in");
+  const btnResetZoom = document.getElementById("btn-reset-zoom");
+  const zoomLevelLabel = document.getElementById("zoom-level-label");
   const btnCover = document.getElementById("btn-cover");
   const btnToc = document.getElementById("btn-toc");
+  const btnSearch = document.getElementById("btn-search");
+  const btnShareLink = document.getElementById("btn-share-link");
+  const shareLinkLabel = document.getElementById("share-link-label");
+  const searchDialog = document.getElementById("search-dialog");
+  const btnCloseSearch = document.getElementById("btn-close-search");
+  const searchInput = document.getElementById("search-input");
+  const searchMeta = document.getElementById("search-meta");
+  const searchResults = document.getElementById("search-results");
+  const lightboxDialog = document.getElementById("lightbox-dialog");
+  const btnCloseLightbox = document.getElementById("btn-close-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
   const btnPrev = document.getElementById("btn-prev");
   const btnNext = document.getElementById("btn-next");
+  const btnMobilePrev = document.getElementById("btn-mobile-prev");
+  const btnMobileNext = document.getElementById("btn-mobile-next");
   const pageSelect = document.getElementById("page-select");
   const chapterPills = document.getElementById("chapter-pills");
   const progressFill = document.getElementById("progress-fill");
@@ -28,14 +48,25 @@
   const btnDownloadPdf = document.getElementById("btn-download-pdf");
   const printBook = document.getElementById("print-book");
 
-  const PAPER_SLICES = 14;
-  const FLIP_DURATION = 860;
+  const FLIP_DURATION = 680;
+  const BOOK_SPREAD_W = 1140;
+  const BOOK_COVER_W = 570;
+  const BOOK_H = 720;
 
   let currentPage = 0;
   let lastDirection = "next";
   let highlightIsi = true;
   let flipTimer = null;
   let flipRaf = null;
+
+  // Interactive book-only zoom state (header & footer stay fixed at 100%)
+  const MIN_ZOOM = 1;
+  const MAX_ZOOM = 3.5;
+  let baseScale = 1;
+  let baseBookW = BOOK_SPREAD_W;
+  let userZoom = 1;
+  let panX = 0;
+  let panY = 0;
 
   function buildCtx(index, animClass = "") {
     return {
@@ -114,16 +145,21 @@
     const page = pages[index];
     btnPrev.disabled = index === 0;
     btnNext.disabled = index === totalPages - 1;
+    if (btnMobilePrev) btnMobilePrev.disabled = index === 0;
+    if (btnMobileNext) btnMobileNext.disabled = index === totalPages - 1;
     pageSelect.value = String(index);
 
     const progressRatio = totalPages > 1 ? (index + 1) / totalPages : 1;
     progressFill.style.transform = `scaleX(${progressRatio})`;
     bottomIndicator.textContent = `Halaman ${index + 1} dari ${totalPages}`;
 
-    // Sorot pill bab aktif
+    // Sorot pill bab aktif & pastikan terlihat di layar mobile
     document.querySelectorAll(".chapter-pill").forEach((pill) => {
       const isActive = pill.getAttribute("data-chapter-id") === page.chapterId;
       pill.classList.toggle("chapter-pill--active", isActive);
+      if (isActive && window.matchMedia("(max-width: 960px)").matches) {
+        pill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
     });
 
     updateHash(index);
@@ -144,157 +180,164 @@
     }
   }
 
-  function renderStatic() {
+  function clampPan() {
+    if (!scaleWrap) return;
+    if (userZoom <= 1.001) {
+      panX = 0;
+      panY = 0;
+      return;
+    }
+    const baseW = scaleWrap.offsetWidth || 0;
+    const baseH = scaleWrap.offsetHeight || 0;
+    const stageW = stageContainer ? stageContainer.clientWidth : window.innerWidth;
+    const stageH = stageContainer ? stageContainer.clientHeight : window.innerHeight;
+    const maxX = Math.max(0, (baseW * userZoom - Math.min(stageW, baseW)) / 2 + 24);
+    const maxY = Math.max(0, (baseH * userZoom - Math.min(stageH, baseH)) / 2 + 24);
+    panX = Math.max(-maxX, Math.min(maxX, panX));
+    panY = Math.max(-maxY, Math.min(maxY, panY));
+  }
+
+  function applyZoomTransform(isPanning = false) {
+    if (!scaleWrap || !viewport) return;
+    clampPan();
+    const zoomed = userZoom > 1.02;
+    const wrapW = BOOK_SPREAD_W * baseScale;
+    const baseW = baseBookW * baseScale;
+    const baseH = BOOK_H * baseScale;
+    const centerShift = (wrapW - baseW) / 2;
+    const offsetX = (baseW * (userZoom - 1)) / 2;
+    const offsetY = (baseH * (userZoom - 1)) / 2;
+    const effectiveScale = baseScale * userZoom;
+
+    // Single combined scale() on #book-viewport keeps text & vector graphics razor-sharp
+    // Constant scaleWrap width prevents nav arrows & stage from jumping when opening/closing cover
+    viewport.style.transform = `translate3d(${(centerShift + panX - offsetX).toFixed(1)}px, ${(panY - offsetY).toFixed(1)}px, 0) scale(${effectiveScale.toFixed(4)})`;
+    scaleWrap.classList.toggle("is-zoomed", zoomed);
+    scaleWrap.classList.toggle("is-panning", isPanning && zoomed);
+    if (btnZoomOut) {
+      btnZoomOut.disabled = userZoom <= MIN_ZOOM + 0.01;
+    }
+    if (btnZoomIn) {
+      btnZoomIn.disabled = userZoom >= MAX_ZOOM - 0.01;
+    }
+    if (zoomLevelLabel) {
+      zoomLevelLabel.textContent = `${Math.round(userZoom * 100)}%`;
+    }
+  }
+
+  function resetZoom() {
+    userZoom = 1;
+    panX = 0;
+    panY = 0;
+    applyZoomTransform(false);
+  }
+
+  function updateBookScale(isSingle = isSingleCoverType(pages[currentPage])) {
+    if (!scaleWrap || !viewport) return;
+    const isPhone = window.matchMedia("(max-width: 640px)").matches;
+    const stageW = stageContainer ? stageContainer.clientWidth : window.innerWidth;
+    const sideReserve = isPhone ? 16 : 136;
+    const availW = Math.max(240, stageW - sideReserve);
+    baseScale = Math.max(0.24, Math.min(1, availW / BOOK_SPREAD_W));
+    baseBookW = isSingle ? BOOK_COVER_W : BOOK_SPREAD_W;
+
+    viewport.classList.toggle("book-viewport--single", isSingle);
+    viewport.style.width = `${baseBookW}px`;
+    viewport.style.height = `${BOOK_H}px`;
+    // Always reserve full spread width so opening/closing cover never shakes the layout or arrows
+    scaleWrap.style.width = `${Math.round(BOOK_SPREAD_W * baseScale)}px`;
+    scaleWrap.style.height = `${Math.round(BOOK_H * baseScale)}px`;
+    applyZoomTransform(false);
+  }
+
+  function renderStatic(animClass = "") {
     cancelActiveFlip();
     const page = pages[currentPage];
-    viewport.classList.toggle("book-viewport--single", isSingleCoverType(page));
-    viewport.innerHTML = renderBookPage(page, buildCtx(currentPage));
+    updateBookScale(isSingleCoverType(page));
+    viewport.innerHTML = renderBookPage(page, buildCtx(currentPage, animClass));
     updateChrome(currentPage);
   }
 
-  function buildPaperLeafChain(leafFrontHtml, leafBackHtml, direction, count = PAPER_SLICES) {
-    let innerHtml = "";
-    for (let i = count - 1; i >= 0; i--) {
-      const frontIdx = direction === "next" ? i : count - 1 - i;
-      const backIdx = direction === "next" ? count - 1 - i : i;
-      const rootClass = i === 0 ? " paper-joint--root" : "";
-      const outerClass = i === count - 1 ? " paper-joint--outer" : "";
-
-      innerHtml = `
-        <div class="paper-joint${rootClass}${outerClass}" data-joint="${i}">
-          <div class="paper-strip">
-            <div class="paper-face paper-face--front">
-              <div class="paper-slice" style="--slice-idx: ${frontIdx}">${leafFrontHtml}</div>
-              <div class="paper-shade" data-shade-front="${i}"></div>
-            </div>
-            <div class="paper-face paper-face--back">
-              <div class="paper-slice" style="--slice-idx: ${backIdx}">${leafBackHtml}</div>
-              <div class="paper-shade" data-shade-back="${i}"></div>
-            </div>
-          </div>
-          ${innerHtml}
-        </div>
-      `;
-    }
-    return innerHtml;
+  function easePaperTurn(t) {
+    // Smooth natural paper inertia: gentle lift, swift sweep, soft settle
+    return t < 0.5
+      ? 4 * t * t * t
+      : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
-  function shadeRgba(net) {
-    if (net >= 0) {
-      return `rgba(255, 252, 244, ${Math.min(0.22, net).toFixed(3)})`;
-    }
-    return `rgba(15, 28, 20, ${Math.min(0.3, -net).toFixed(3)})`;
-  }
-
-  function applyPaperPose(t, joints, shadesFront, shadesBack, leafEl, underShadow, castShadow, direction, flexScale) {
+  function applyPaperPose(
+    t,
+    stageEl,
+    leafEl,
+    shadeFront,
+    shadeBack,
+    edgeFront,
+    edgeBack,
+    underShadow,
+    castShadow,
+    direction,
+    stageFromX,
+    stageToX,
+    isCoverFlip
+  ) {
     const sign = direction === "next" ? -1 : 1;
-    const count = joints.length;
-    const stepNorm = 7 / Math.max(1, count - 1);
-    const spineRatio = Math.pow(Math.sin(0.5 * Math.PI * t), 2.3);
-    const theta0 = sign * 180 * spineRatio;
+    const eased = easePaperTurn(t);
+    const arc = Math.sin(Math.PI * t);
+    const angle = sign * 180 * eased;
+
+    // Sync cover slide with the exact same easing curve as the rotating leaf
+    if (stageEl && stageFromX !== stageToX) {
+      const sx = stageFromX + (stageToX - stageFromX) * eased;
+      stageEl.style.transform = `translate3d(${sx.toFixed(3)}%, 0, 0)`;
+    }
 
     if (leafEl) {
-      const liftZ = Math.sin(Math.PI * t) * 7;
-      const tiltZ = sign * Math.sin(Math.PI * t) * 1.15 * flexScale;
-      leafEl.style.transform = `translateZ(${liftZ.toFixed(2)}px) rotateZ(${tiltZ.toFixed(3)}deg)`;
+      // Keep hard cover opening/closing rock-solid on its hinge (no wobble/earthquake)
+      const liftZ = isCoverFlip ? 0 : arc * 18;
+      const tiltZ = isCoverFlip ? 0 : sign * arc * 0.55;
+      leafEl.style.transform = `translate3d(0, 0, ${liftZ.toFixed(2)}px) rotateY(${angle.toFixed(3)}deg) rotateZ(${tiltZ.toFixed(3)}deg)`;
     }
 
-    let cum = theta0;
-    const cumAngles = new Array(count);
-    cumAngles[0] = cum;
-
-    if (joints[0]) {
-      joints[0].style.transform = `rotateY(${theta0.toFixed(3)}deg)`;
-    }
-
-    for (let i = 1; i < count; i++) {
-      const u = i / (count - 1);
-      const peelEnd = 0.48 + 0.17 * u;
-      const peelPhase = t < peelEnd ? Math.pow(Math.sin(Math.PI * (t / peelEnd)), 1.3) : 0;
-
-      const billowStart = 0.12 + 0.17 * u;
-      const billowPhase =
-        t > billowStart
-          ? Math.pow(Math.sin(Math.PI * ((t - billowStart) / (1 - billowStart))), 1.2)
-          : 0;
-
-      const weight = 0.4 + 0.9 * u;
-      const rawDelta = (-14.5 * peelPhase + 14.2 * billowPhase) * weight * stepNorm * flexScale;
-      const proposed = cum + sign * rawDelta;
-      const clampedSigned = Math.max(0, Math.min(180, proposed * sign));
-      const clamped = clampedSigned * sign;
-      const actualDelta = clamped - cum;
-
-      cum = clamped;
-      cumAngles[i] = cum;
-
-      if (joints[i]) {
-        joints[i].style.transform = `rotateY(${actualDelta.toFixed(3)}deg)`;
+    // Dynamic curved-paper lighting & shading sweep
+    const absDeg = Math.abs(angle);
+    if (shadeFront) {
+      if (absDeg <= 92) {
+        const shadeStrength = Math.sin((absDeg / 90) * Math.PI) * 0.2;
+        const darkCrease = Math.max(0, (absDeg - 40) / 50) * 0.28;
+        const gradDir = direction === "next" ? "90deg" : "270deg";
+        const alpha = Math.min(0.32, shadeStrength * 0.35 + darkCrease);
+        const sheen = Math.max(0, Math.sin((absDeg / 90) * Math.PI) * 0.14);
+        shadeFront.style.opacity = "1";
+        shadeFront.style.background = `linear-gradient(${gradDir}, rgba(2, 24, 58, ${(alpha * 0.45).toFixed(3)}) 0%, rgba(255, 252, 244, ${sheen.toFixed(3)}) 48%, rgba(2, 24, 58, ${alpha.toFixed(3)}) 100%)`;
+      } else {
+        shadeFront.style.opacity = "0";
       }
     }
 
-    // Continuous node-interpolated shading across joints (zero seam bands)
-    const frontNets = new Array(count + 1).fill(0);
-    const backNets = new Array(count + 1).fill(0);
-    for (let n = 0; n <= count; n++) {
-      const deg =
-        n === 0
-          ? cumAngles[0] * sign
-          : n === count
-            ? cumAngles[count - 1] * sign
-            : 0.5 * (cumAngles[n - 1] + cumAngles[n]) * sign;
-      const bendOffset =
-        n === 0
-          ? 0
-          : n === count
-            ? (cumAngles[count - 1] - theta0) * sign
-            : (0.5 * (cumAngles[n - 1] + cumAngles[n]) - theta0) * sign;
-
-      if (deg < 92) {
-        const sun = Math.sin((deg / 90) * Math.PI) * 0.16 + Math.max(0, -bendOffset) * 0.002;
-        const dark = Math.max(0, (deg - 55) / 35) * 0.22 + Math.max(0, bendOffset) * 0.0016;
-        frontNets[n] = sun - dark;
-      }
-      if (deg > 88) {
-        const rem = 180 - deg;
-        const sun = Math.sin((rem / 90) * Math.PI) * 0.14 + Math.max(0, bendOffset) * 0.0016;
-        const dark = Math.max(0, (125 - deg) / 37) * 0.22;
-        backNets[n] = sun - dark;
+    if (shadeBack) {
+      if (absDeg >= 88) {
+        const rem = 180 - absDeg;
+        const shadeStrength = Math.sin((rem / 90) * Math.PI) * 0.2;
+        const darkCrease = Math.max(0, (140 - absDeg) / 52) * 0.26;
+        const gradDir = direction === "next" ? "270deg" : "90deg";
+        const alpha = Math.min(0.32, shadeStrength * 0.35 + darkCrease);
+        const sheen = Math.max(0, Math.sin((rem / 90) * Math.PI) * 0.14);
+        shadeBack.style.opacity = "1";
+        shadeBack.style.background = `linear-gradient(${gradDir}, rgba(2, 24, 58, ${(alpha * 0.45).toFixed(3)}) 0%, rgba(255, 252, 244, ${sheen.toFixed(3)}) 48%, rgba(2, 24, 58, ${alpha.toFixed(3)}) 100%)`;
+      } else {
+        shadeBack.style.opacity = "0";
       }
     }
 
-    for (let i = 0; i < count; i++) {
-      const sf = shadesFront[i];
-      if (sf) {
-        const degMid = cumAngles[i] * sign;
-        if (degMid < 94) {
-          const leftCol = shadeRgba(direction === "next" ? frontNets[i] : frontNets[i + 1]);
-          const rightCol = shadeRgba(direction === "next" ? frontNets[i + 1] : frontNets[i]);
-          sf.style.background = `linear-gradient(90deg, ${leftCol}, ${rightCol})`;
-        } else {
-          sf.style.background = "transparent";
-        }
-      }
-
-      const sb = shadesBack[i];
-      if (sb) {
-        const degMid = cumAngles[i] * sign;
-        if (degMid > 86) {
-          const leftCol = shadeRgba(direction === "next" ? backNets[i + 1] : backNets[i]);
-          const rightCol = shadeRgba(direction === "next" ? backNets[i] : backNets[i + 1]);
-          sb.style.background = `linear-gradient(90deg, ${leftCol}, ${rightCol})`;
-        } else {
-          sb.style.background = "transparent";
-        }
-      }
-    }
+    if (edgeFront) edgeFront.style.opacity = (arc * 0.85).toFixed(3);
+    if (edgeBack) edgeBack.style.opacity = (arc * 0.85).toFixed(3);
 
     if (underShadow) {
-      underShadow.style.opacity = (Math.sin(Math.PI * t) * 0.88).toFixed(3);
+      underShadow.style.opacity = (arc * 0.9).toFixed(3);
     }
     if (castShadow) {
-      const settleRamp = t > 0.18 ? Math.sin(Math.PI * ((t - 0.18) / 0.82)) : 0;
-      castShadow.style.opacity = (Math.max(0, settleRamp) * 0.8).toFixed(3);
+      const settleRamp = t > 0.2 ? Math.sin(Math.PI * ((t - 0.2) / 0.8)) : 0;
+      castShadow.style.opacity = (Math.max(0, settleRamp) * 0.82).toFixed(3);
     }
   }
 
@@ -313,18 +356,16 @@
     const isCoverFlip = isOpeningFront || isClosingFront || isClosingBack || isOpeningBack;
 
     // Jumping directly between non-adjacent single covers falls back to crisp static render
-    if (
-      (isSingleCoverType(oldPage) && isSingleCoverType(newPage)) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (isSingleCoverType(oldPage) && isSingleCoverType(newPage)) {
       renderStatic();
       return;
     }
 
-    // Use full spread box during flip so spine aligns smoothly
-    viewport.classList.remove("book-viewport--single");
+    // Use full spread box during flip so spine aligns smoothly at identical scale
+    updateBookScale(false);
 
-    let stageMod = "";
+    let stageFromX = 0;
+    let stageToX = 0;
     let spreadTransparent = false;
     let baseLeft = "";
     let baseRight = "";
@@ -332,32 +373,36 @@
     let leafBack = "";
 
     if (isOpeningFront) {
-      stageMod = "flip-stage--opening";
+      stageFromX = -25;
+      stageToX = 0;
       spreadTransparent = true;
       baseLeft = '<div class="flip-void"></div>';
       baseRight = renderRightPanel(newPage, newCtx);
-      leafFront = renderCoverSingle(oldPage, { interactive: false });
+      leafFront = renderCoverSingle(oldPage, { matchScreen: true, pageNumber: oldCtx.pageNumber, totalPages });
       leafBack = renderLeftHalf(newPage);
     } else if (isClosingFront) {
-      stageMod = "flip-stage--closing";
+      stageFromX = 0;
+      stageToX = -25;
       spreadTransparent = true;
       baseLeft = '<div class="flip-void"></div>';
       baseRight = renderRightPanel(oldPage, oldCtx);
       leafFront = renderLeftHalf(oldPage);
-      leafBack = renderCoverSingle(newPage, { interactive: false });
+      leafBack = renderCoverSingle(newPage, { matchScreen: true, pageNumber: newCtx.pageNumber, totalPages });
     } else if (isClosingBack) {
-      stageMod = "flip-stage--closing-back";
+      stageFromX = 0;
+      stageToX = 25;
       spreadTransparent = true;
       baseLeft = renderLeftHalf(oldPage);
       baseRight = '<div class="flip-void"></div>';
       leafFront = renderRightPanel(oldPage, oldCtx);
-      leafBack = renderBackCoverSingle(newPage, { interactive: false });
+      leafBack = renderBackCoverSingle(newPage, { matchScreen: true, pageNumber: newCtx.pageNumber, totalPages });
     } else if (isOpeningBack) {
-      stageMod = "flip-stage--opening-back";
+      stageFromX = 25;
+      stageToX = 0;
       spreadTransparent = true;
       baseLeft = renderLeftHalf(newPage);
       baseRight = '<div class="flip-void"></div>';
-      leafFront = renderBackCoverSingle(oldPage, { interactive: false });
+      leafFront = renderBackCoverSingle(oldPage, { matchScreen: true, pageNumber: oldCtx.pageNumber, totalPages });
       leafBack = renderRightPanel(newPage, newCtx);
     } else {
       baseLeft = direction === "next" ? renderLeftHalf(oldPage) : renderLeftHalf(newPage);
@@ -366,12 +411,14 @@
       leafBack = direction === "next" ? renderLeftHalf(newPage) : renderRightPanel(newPage, newCtx);
     }
 
-    const baseClass = spreadTransparent ? "book-spread book-spread--base book-spread--transparent" : "book-spread book-spread--base";
+    const baseClass = spreadTransparent
+      ? "book-spread book-spread--base book-spread--transparent"
+      : "book-spread book-spread--base";
     const castSideClass = direction === "next" ? "flip-cast-shadow--left" : "flip-cast-shadow--right";
     const showCastShadow = !isOpeningFront && !isClosingBack;
 
     viewport.innerHTML = `
-      <div class="flip-stage ${stageMod}" style="--paper-slices: ${PAPER_SLICES}">
+      <div class="flip-stage">
         <article class="${baseClass}" aria-label="${escapeHtml(newPage.left?.title || newPage.category)}">
           ${baseLeft}
           ${baseRight}
@@ -379,44 +426,82 @@
         <div class="flip-under-shadow flip-under-shadow--${direction}" aria-hidden="true"></div>
         ${showCastShadow ? `<div class="flip-cast-shadow ${castSideClass}" aria-hidden="true"></div>` : ""}
         <div class="flip-leaf flip-leaf--${direction}" aria-hidden="true">
-          ${buildPaperLeafChain(leafFront, leafBack, direction, PAPER_SLICES)}
+          <div class="flip-face flip-face--front">
+            ${leafFront}
+            <div class="flip-face-shade" data-shade="front"></div>
+            <div class="flip-edge-sheen" data-edge="front"></div>
+          </div>
+          <div class="flip-face flip-face--back">
+            ${leafBack}
+            <div class="flip-face-shade" data-shade="back"></div>
+            <div class="flip-edge-sheen" data-edge="back"></div>
+          </div>
         </div>
       </div>
     `;
 
     updateChrome(toIndex);
 
-    const joints = Array.from(viewport.querySelectorAll(".paper-joint"));
-    const shadesFront = Array.from(viewport.querySelectorAll("[data-shade-front]"));
-    const shadesBack = Array.from(viewport.querySelectorAll("[data-shade-back]"));
+    const stageEl = viewport.querySelector(".flip-stage");
     const leafEl = viewport.querySelector(".flip-leaf");
+    const shadeFront = viewport.querySelector('[data-shade="front"]');
+    const shadeBack = viewport.querySelector('[data-shade="back"]');
+    const edgeFront = viewport.querySelector('[data-edge="front"]');
+    const edgeBack = viewport.querySelector('[data-edge="back"]');
     const underShadow = viewport.querySelector(".flip-under-shadow");
     const castShadow = viewport.querySelector(".flip-cast-shadow");
-    const flexScale = isCoverFlip ? 0.22 : 1.0;
 
-    applyPaperPose(0, joints, shadesFront, shadesBack, leafEl, underShadow, castShadow, direction, flexScale);
+    const finishFlip = () => {
+      cancelActiveFlip();
+      updateBookScale(isSingleCoverType(newPage));
+      viewport.innerHTML = renderBookPage(newPage, buildCtx(toIndex));
+    };
+
+    applyPaperPose(
+      0,
+      stageEl,
+      leafEl,
+      shadeFront,
+      shadeBack,
+      edgeFront,
+      edgeBack,
+      underShadow,
+      castShadow,
+      direction,
+      stageFromX,
+      stageToX,
+      isCoverFlip
+    );
 
     const startTime = performance.now();
     function tick(now) {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / FLIP_DURATION);
-      applyPaperPose(t, joints, shadesFront, shadesBack, leafEl, underShadow, castShadow, direction, flexScale);
+      applyPaperPose(
+        t,
+        stageEl,
+        leafEl,
+        shadeFront,
+        shadeBack,
+        edgeFront,
+        edgeBack,
+        underShadow,
+        castShadow,
+        direction,
+        stageFromX,
+        stageToX,
+        isCoverFlip
+      );
       if (t < 1) {
         flipRaf = requestAnimationFrame(tick);
       } else {
-        flipRaf = null;
-        viewport.classList.toggle("book-viewport--single", isSingleCoverType(newPage));
-        viewport.innerHTML = renderBookPage(newPage, buildCtx(toIndex));
+        finishFlip();
       }
     }
     flipRaf = requestAnimationFrame(tick);
 
     // Fallback safety timer in case tab is backgrounded
-    flipTimer = setTimeout(() => {
-      cancelActiveFlip();
-      viewport.classList.toggle("book-viewport--single", isSingleCoverType(newPage));
-      viewport.innerHTML = renderBookPage(newPage, buildCtx(toIndex));
-    }, FLIP_DURATION + 120);
+    flipTimer = setTimeout(finishFlip, FLIP_DURATION + 140);
   }
 
   function renderMobileFlip(fromIndex, toIndex, direction) {
@@ -484,6 +569,220 @@
   btnToc.addEventListener("click", () => goToPage(chapterStartMap.toc ?? 1));
   btnPrev.addEventListener("click", () => goToPage(currentPage - 1));
   btnNext.addEventListener("click", () => goToPage(currentPage + 1));
+  if (btnMobilePrev) btnMobilePrev.addEventListener("click", () => goToPage(currentPage - 1));
+  if (btnMobileNext) btnMobileNext.addEventListener("click", () => goToPage(currentPage + 1));
+  if (btnResetZoom) btnResetZoom.addEventListener("click", resetZoom);
+  if (btnZoomIn) {
+    btnZoomIn.addEventListener("click", () => {
+      userZoom = Math.min(MAX_ZOOM, Math.round((userZoom + 0.35) * 100) / 100);
+      applyZoomTransform(false);
+    });
+  }
+  if (btnZoomOut) {
+    btnZoomOut.addEventListener("click", () => {
+      const next = Math.max(MIN_ZOOM, Math.round((userZoom - 0.35) * 100) / 100);
+      if (next <= 1.02) {
+        resetZoom();
+      } else {
+        userZoom = next;
+        applyZoomTransform(false);
+      }
+    });
+  }
+
+  // Gestur 2-jari (pinch-to-zoom), pan 1-jari saat zoom, double-tap, dan swipe halaman
+  // Hanya area buku di dalam .stage yang berubah — header & footer tetap utuh 100%
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchTracking = false;
+  let isPinching = false;
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+  let pinchStartPanX = 0;
+  let pinchStartPanY = 0;
+  let pinchStartMidX = 0;
+  let pinchStartMidY = 0;
+  let panStartX = 0;
+  let panStartY = 0;
+  let panOriginX = 0;
+  let panOriginY = 0;
+  let isPanningTouch = false;
+  let lastTapTime = 0;
+
+  function touchDistance(t1, t2) {
+    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+  }
+
+  function touchMidpoint(t1, t2) {
+    return {
+      x: (t1.clientX + t2.clientX) / 2,
+      y: (t1.clientY + t2.clientY) / 2
+    };
+  }
+
+  function zoomAroundPoint(nextZoom, clientX, clientY) {
+    if (!scaleWrap) return;
+    const clampedZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
+    if (clampedZoom <= 1.02) {
+      resetZoom();
+      return;
+    }
+    const rect = scaleWrap.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const ratio = clampedZoom / userZoom;
+    panX = (panX - (clientX - cx)) * ratio + (clientX - cx);
+    panY = (panY - (clientY - cy)) * ratio + (clientY - cy);
+    userZoom = clampedZoom;
+    applyZoomTransform(false);
+  }
+
+  if (scaleWrap) {
+    scaleWrap.addEventListener(
+      "touchstart",
+      (event) => {
+        if (event.touches.length === 2) {
+          event.preventDefault();
+          isPinching = true;
+          touchTracking = false;
+          isPanningTouch = false;
+          pinchStartDist = Math.max(10, touchDistance(event.touches[0], event.touches[1]));
+          pinchStartZoom = userZoom;
+          pinchStartPanX = panX;
+          pinchStartPanY = panY;
+          const mid = touchMidpoint(event.touches[0], event.touches[1]);
+          pinchStartMidX = mid.x;
+          pinchStartMidY = mid.y;
+          return;
+        }
+
+        if (event.touches.length !== 1) return;
+        if (event.target.closest("select, button, .chapter-pills, .topbar-actions")) {
+          touchTracking = false;
+          isPanningTouch = false;
+          return;
+        }
+
+        const touch = event.touches[0];
+        const now = Date.now();
+        if (now - lastTapTime < 280) {
+          lastTapTime = 0;
+          if (userZoom > 1.15) {
+            resetZoom();
+          } else {
+            zoomAroundPoint(2.1, touch.clientX, touch.clientY);
+          }
+          touchTracking = false;
+          isPanningTouch = false;
+          return;
+        }
+        lastTapTime = now;
+
+        if (userZoom > 1.02) {
+          isPanningTouch = true;
+          touchTracking = false;
+          panStartX = touch.clientX;
+          panStartY = touch.clientY;
+          panOriginX = panX;
+          panOriginY = panY;
+        } else {
+          isPanningTouch = false;
+          touchTracking = true;
+          touchStartX = touch.clientX;
+          touchStartY = touch.clientY;
+        }
+      },
+      { passive: false }
+    );
+
+    scaleWrap.addEventListener(
+      "touchmove",
+      (event) => {
+        if (isPinching && event.touches.length === 2) {
+          event.preventDefault();
+          const dist = Math.max(10, touchDistance(event.touches[0], event.touches[1]));
+          const mid = touchMidpoint(event.touches[0], event.touches[1]);
+          const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchStartZoom * (dist / pinchStartDist)));
+          const ratio = nextZoom / pinchStartZoom;
+          userZoom = nextZoom;
+          panX = pinchStartPanX * ratio + (mid.x - pinchStartMidX);
+          panY = pinchStartPanY * ratio + (mid.y - pinchStartMidY);
+          applyZoomTransform(true);
+          return;
+        }
+
+        if (isPanningTouch && event.touches.length === 1 && userZoom > 1.02) {
+          event.preventDefault();
+          panX = panOriginX + (event.touches[0].clientX - panStartX);
+          panY = panOriginY + (event.touches[0].clientY - panStartY);
+          applyZoomTransform(true);
+        }
+      },
+      { passive: false }
+    );
+
+    scaleWrap.addEventListener(
+      "touchend",
+      (event) => {
+        if (isPinching && event.touches.length < 2) {
+          isPinching = false;
+          if (userZoom < 1.05) {
+            resetZoom();
+          } else {
+            applyZoomTransform(false);
+          }
+          return;
+        }
+
+        if (isPanningTouch) {
+          isPanningTouch = false;
+          applyZoomTransform(false);
+          return;
+        }
+
+        if (!touchTracking || event.changedTouches.length !== 1) return;
+        touchTracking = false;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) < 44 || Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+
+        if (dx < 0 && currentPage < totalPages - 1) {
+          goToPage(currentPage + 1);
+        } else if (dx > 0 && currentPage > 0) {
+          goToPage(currentPage - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    scaleWrap.addEventListener("touchcancel", () => {
+      isPinching = false;
+      isPanningTouch = false;
+      touchTracking = false;
+      applyZoomTransform(false);
+    });
+
+    // Desktop bonus: Ctrl + Wheel (pinch trackpad) & double-click
+    scaleWrap.addEventListener(
+      "wheel",
+      (event) => {
+        if (!event.ctrlKey && !event.metaKey) return;
+        event.preventDefault();
+        const factor = Math.exp(-event.deltaY * 0.008);
+        zoomAroundPoint(userZoom * factor, event.clientX, event.clientY);
+      },
+      { passive: false }
+    );
+
+    scaleWrap.addEventListener("dblclick", (event) => {
+      if (event.target.closest("button, select, a")) return;
+      if (userZoom > 1.15) {
+        resetZoom();
+      } else {
+        zoomAroundPoint(2, event.clientX, event.clientY);
+      }
+    });
+  }
 
   pageSelect.addEventListener("change", (event) => {
     goToPage(parseInt(event.target.value, 10));
@@ -595,7 +894,202 @@
     });
   }
 
+  // Salin link halaman aktif (#hal=X)
+  if (btnShareLink) {
+    let shareTimer = null;
+    btnShareLink.addEventListener("click", async () => {
+      const url = `${window.location.origin}${window.location.pathname}#hal=${currentPage + 1}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = url;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        if (shareLinkLabel) shareLinkLabel.textContent = "Tersalin!";
+      } catch {
+        if (shareLinkLabel) shareLinkLabel.textContent = `Hal. ${currentPage + 1}`;
+      }
+      if (shareTimer) clearTimeout(shareTimer);
+      shareTimer = setTimeout(() => {
+        if (shareLinkLabel) shareLinkLabel.textContent = "Salin Link";
+      }, 1800);
+    });
+  }
+
+  // Pencarian Cepat di Seluruh Halaman Buku
+  function extractPageText(page) {
+    const parts = [];
+    const walk = (val) => {
+      if (typeof val === "string") {
+        parts.push(val);
+      } else if (Array.isArray(val)) {
+        val.forEach(walk);
+      } else if (val && typeof val === "object") {
+        Object.keys(val).forEach((k) => {
+          if (k === "id" || k === "theme" || k === "image" || k === "type") return;
+          walk(val[k]);
+        });
+      }
+    };
+    walk(page);
+    return parts.join(" ").replace(/\s+/g, " ").trim();
+  }
+
+  const searchIndex = pages.map((page, index) => ({
+    index,
+    title:
+      page.type === "cover"
+        ? "Sampul Buku"
+        : page.type === "back-cover"
+          ? "Sampul Belakang"
+          : `${page.category || "Halaman"} — ${page.left?.title || page.id}`,
+    text: extractPageText(page)
+  }));
+
+  function renderSearchResults(query) {
+    if (!searchResults || !searchMeta) return;
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      searchMeta.textContent = "Ketik kata kunci untuk mencari di seluruh halaman.";
+      searchResults.innerHTML = "";
+      return;
+    }
+
+    const matches = [];
+    for (const item of searchIndex) {
+      const hay = item.text.toLowerCase();
+      const pos = hay.indexOf(q);
+      if (pos !== -1) {
+        const start = Math.max(0, pos - 36);
+        const end = Math.min(item.text.length, pos + q.length + 74);
+        const rawSnippet =
+          (start > 0 ? "…" : "") +
+          item.text.slice(start, end) +
+          (end < item.text.length ? "…" : "");
+        matches.push({ item, snippet: rawSnippet });
+      }
+    }
+
+    if (matches.length === 0) {
+      searchMeta.textContent = `Tidak ditemukan hasil untuk "${query.trim()}".`;
+      searchResults.innerHTML = "";
+      return;
+    }
+
+    searchMeta.textContent = `Ditemukan ${matches.length} halaman untuk "${query.trim()}".`;
+    searchResults.innerHTML = matches
+      .map(
+        ({ item, snippet }) => `
+        <button type="button" class="search-result-item" data-search-goto="${item.index}">
+          <span class="search-result-top">
+            <span class="search-result-title">${escapeHtml(item.title)}</span>
+            <span class="search-result-page">Hal. ${item.index + 1}</span>
+          </span>
+          <span class="search-result-snippet">${escapeHtml(snippet)}</span>
+        </button>`
+      )
+      .join("");
+  }
+
+  function openSearch() {
+    if (!searchDialog) return;
+    if (typeof searchDialog.showModal === "function") {
+      if (!searchDialog.open) searchDialog.showModal();
+    } else {
+      searchDialog.setAttribute("open", "");
+    }
+    if (searchInput) {
+      searchInput.focus();
+      searchInput.select();
+    }
+  }
+
+  function closeSearch() {
+    if (!searchDialog) return;
+    if (typeof searchDialog.close === "function" && searchDialog.open) {
+      searchDialog.close();
+    } else {
+      searchDialog.removeAttribute("open");
+    }
+  }
+
+  if (btnSearch) btnSearch.addEventListener("click", openSearch);
+  if (btnCloseSearch) btnCloseSearch.addEventListener("click", closeSearch);
+  if (searchDialog) {
+    searchDialog.addEventListener("click", (event) => {
+      if (event.target === searchDialog) {
+        closeSearch();
+        return;
+      }
+      const btn = event.target.closest("[data-search-goto]");
+      if (btn) {
+        const idx = parseInt(btn.getAttribute("data-search-goto"), 10);
+        closeSearch();
+        if (!Number.isNaN(idx)) goToPage(idx);
+      }
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", () => renderSearchResults(searchInput.value));
+  }
+
+  // Shortcut keyboard Ctrl+K atau / untuk membuka pencarian
+  document.addEventListener("keydown", (event) => {
+    const tag = event.target.tagName;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      openSearch();
+    } else if (event.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      if (searchDialog && !searchDialog.open) {
+        event.preventDefault();
+        openSearch();
+      }
+    }
+  });
+
+  // Lightbox Layar Penuh untuk Peta Wilayah
+  function openLightbox(src, alt) {
+    if (!lightboxDialog || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "Pratinjau gambar";
+    if (lightboxCaption) lightboxCaption.textContent = alt || "";
+    if (typeof lightboxDialog.showModal === "function") {
+      if (!lightboxDialog.open) lightboxDialog.showModal();
+    } else {
+      lightboxDialog.setAttribute("open", "");
+    }
+  }
+
+  function closeLightbox() {
+    if (!lightboxDialog) return;
+    if (typeof lightboxDialog.close === "function" && lightboxDialog.open) {
+      lightboxDialog.close();
+    } else {
+      lightboxDialog.removeAttribute("open");
+    }
+  }
+
+  if (btnCloseLightbox) btnCloseLightbox.addEventListener("click", closeLightbox);
+  if (lightboxDialog) {
+    lightboxDialog.addEventListener("click", (event) => {
+      if (event.target === lightboxDialog) closeLightbox();
+    });
+  }
+  viewport.addEventListener("click", (event) => {
+    const zoomableImg = event.target.closest(".map-img, .photo-img");
+    if (zoomableImg && userZoom <= 1.05) {
+      openLightbox(zoomableImg.getAttribute("src"), zoomableImg.getAttribute("alt") || "Pratinjau gambar");
+    }
+  });
+
   window.addEventListener("beforeprint", buildPrintBook);
+  window.addEventListener("resize", () => updateBookScale());
+  window.addEventListener("orientationchange", () => updateBookScale());
 
   // Inisialisasi awal
   populatePageSelect();
