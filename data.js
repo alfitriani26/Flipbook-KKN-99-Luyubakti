@@ -468,10 +468,10 @@ const FLIPBOOK_DATA = {
           contactBox: [
             { label: "Alamat", value: "Jl. Raya Cilangkap, Luyubakti (sekitar area Pusparahayu), Kec. Puspahiang, Kab. Tasikmalaya, Jawa Barat 46472", full: true },
             { label: "NPSN", value: "20210643" },
-            { label: "Nomor Telepon", value: "[isi]" },
-            { label: "Email", value: "[isi]" }
+            { label: "Nomor Telepon", value: "—" },
+            { label: "Email", value: "sdncilangkappuspahiang@gmail.com" }
           ],
-          notes: "Nomor telepon resmi dan alamat email sekolah belum tercantum pada sumber data [isi]."
+          notes: "Nomor telepon resmi sekolah belum tersedia."
         }
       ]
     },
@@ -492,9 +492,9 @@ const FLIPBOOK_DATA = {
         highlights: [
           { label: "Jenjang / Status", value: "SD / Negeri" },
           { label: "Akreditasi", value: "C (SK 2019)" },
+          { label: "Kepala Sekolah", value: "Heniawati, S.Pd" },
           { label: "Jumlah Guru", value: "5 Guru (80% PNS)" },
-          { label: "Jumlah Siswa", value: "55 Siswa (24 L, 31 P)" },
-          { label: "Luas Lahan", value: "±1.122 m²" }
+          { label: "Jumlah Siswa", value: "55 Siswa (24 L, 31 P)" }
         ]
       },
       profiles: [
@@ -507,7 +507,7 @@ const FLIPBOOK_DATA = {
             { label: "Jadwal", value: "Pagi / 6 Hari" }
           ],
           description:
-            "Berdiri dan beroperasi sejak 4 Januari 1982 melalui SK Pendirian 642.2/848.TTNT/86 (SK Operasional 26) di bawah naungan Kemendikdasmen. Tercatat memiliki akreditasi C (SK 763/BAN-SM/SK/2019 tertanggal 9 September 2019) dengan pasokan listrik PLN dan akses internet.",
+            "Berdiri dan beroperasi sejak 4 Januari 1982 melalui SK Pendirian 642.2/848.TTNT/86 (SK Operasional 26) di bawah naungan Kemendikdasmen dengan Kepala Sekolah Heniawati, S.Pd. Tercatat memiliki akreditasi C (SK 763/BAN-SM/SK/2019 tertanggal 9 September 2019) dengan pasokan listrik PLN dan akses internet.",
           facts: [
             { label: "Tenaga Pendidik", value: "5 guru (100% berkualifikasi, 80% bersertifikasi, 80% PNS)" },
             { label: "Peserta Didik", value: "55 siswa (24 laki-laki, 31 perempuan) dalam 6 rombel" }
@@ -518,7 +518,7 @@ const FLIPBOOK_DATA = {
             { label: "Nomor Telepon", value: "082317476008" },
             { label: "Email", value: "sdnmulyasari20210290@gmail.com" }
           ],
-          notes: "Nama Kepala Sekolah tidak tercantum secara publik di profil Sekolah Kita Kemendikdasmen [isi]."
+          notes: "Kepala Sekolah: Heniawati, S.Pd • Luas lahan ±1.122 m²."
         }
       ]
     },
@@ -539,9 +539,9 @@ const FLIPBOOK_DATA = {
         highlights: [
           { label: "Jenjang / Status", value: "SD / Negeri" },
           { label: "Akreditasi", value: "B" },
+          { label: "Kepala Sekolah", value: "Undang Abdul Latif" },
           { label: "Jumlah Guru", value: "6 Guru (100% Kualifikasi)" },
-          { label: "Jumlah Siswa", value: "109 Siswa (59 L, 50 P)" },
-          { label: "Luas Lahan", value: "1.734 m²" }
+          { label: "Jumlah Siswa", value: "109 Siswa (59 L, 50 P)" }
         ]
       },
       profiles: [
@@ -554,7 +554,7 @@ const FLIPBOOK_DATA = {
             { label: "Kurikulum", value: "SD Merdeka (5 Hari)" }
           ],
           description:
-            "Mulai beroperasi sejak 3 Januari 1973 (TMT SK Operasional) dengan pembaruan SK Izin Operasional 800/3623/Disdik/2016. Didukung 6 ruang kelas, 1 perpustakaan, listrik PLN 900 VA, serta akses internet. Operator sekolah tercatat atas nama Anita Rahayu.",
+            "Mulai beroperasi sejak 3 Januari 1973 (TMT SK Operasional) dengan pembaruan SK Izin Operasional 800/3623/Disdik/2016. Dipimpin Kepala Sekolah Undang Abdul Latif dan operator Anita Rahayu, didukung 6 ruang kelas, 1 perpustakaan, listrik PLN 900 VA, serta akses internet.",
           facts: [
             { label: "Tenaga Pendidik", value: "6 guru (100% berkualifikasi, 83,33% bersertifikasi, 66,67% PNS)" },
             { label: "Peserta Didik", value: "109 siswa (59 laki-laki, 50 perempuan) dalam 6 rombel" }
@@ -562,10 +562,10 @@ const FLIPBOOK_DATA = {
           contactBox: [
             { label: "Alamat", value: "Kp. Bunisari, Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya, Jawa Barat", full: true },
             { label: "NPSN", value: "20210519" },
-            { label: "Nomor Telepon", value: "[isi] (belum tercantum di profil publik)" },
+            { label: "Nomor Telepon", value: "—" },
             { label: "Email", value: "bunisari.021@gmail.com" }
           ],
-          notes: "Nama Kepala Sekolah dan nomor telepon sekolah belum tercantum di profil publik [isi]."
+          notes: "Kepala Sekolah: Undang Abdul Latif • Luas lahan 1.734 m². Nomor telepon sekolah belum tersedia."
         }
       ]
     },
@@ -586,7 +586,7 @@ const FLIPBOOK_DATA = {
         highlights: [
           { label: "Jenjang / Status", value: "SMP / Swasta" },
           { label: "Akreditasi", value: "B" },
-          { label: "Pimpinan Yayasan", value: "Ina Reksy Yulian" },
+          { label: "Kepala Sekolah", value: "Latip Usman" },
           { label: "Jumlah Guru", value: "11 Guru" },
           { label: "Jumlah Siswa", value: "94 Siswa (58 L, 36 P)" }
         ]
@@ -601,7 +601,7 @@ const FLIPBOOK_DATA = {
             { label: "Jadwal", value: "Pagi / 5 Hari" }
           ],
           description:
-            "Bernaung di bawah Yayasan AS-SHIDDIQIYAH (SK C-374.HT.03.02-TH.2003; Pimpinan Ina Reksy Yulian; Operator Ade Hadiana, S.IP). Memiliki 5 ruang kelas, 1 perpustakaan, listrik PLN 2.200 VA, serta lahan seluas 2.250 m².",
+            "Bernaung di bawah Yayasan AS-SHIDDIQIYAH (SK C-374.HT.03.02-TH.2003; Pimpinan Yayasan Ina Reksy Yulian; Kepala Sekolah Latip Usman; Operator Ade Hadiana, S.IP). Memiliki 5 ruang kelas, 1 perpustakaan, listrik PLN 2.200 VA, serta lahan seluas 2.250 m².",
           facts: [
             { label: "Tenaga Pendidik", value: "11 guru (63,64% berkualifikasi standar, 36,36% tersertifikasi)" },
             { label: "Peserta Didik", value: "94 siswa (58 L, 36 P) terbagi dalam 5 rombel (rata-rata 19/rombel)" }
@@ -612,7 +612,7 @@ const FLIPBOOK_DATA = {
             { label: "Nomor Telepon", value: "0852-2223-9323" },
             { label: "Email", value: "asshiddiqiyah69914355@gmail.com (Yayasan: info@as-shiddiqiyah.sch.id)" }
           ],
-          notes: "Konfirmasi nama Kepala Sekolah aktif untuk melengkapi profil pimpinan [isi]."
+          notes: "Kepala Sekolah: Latip Usman • Pimpinan Yayasan: Ina Reksy Yulian."
         }
       ]
     },
@@ -659,7 +659,7 @@ const FLIPBOOK_DATA = {
             { label: "Nomor Telepon", value: "0852-2313-4876 (kontak koordinasi satu yayasan)" },
             { label: "Email", value: "[isi]" }
           ],
-          notes: "Lengkapi data nama Kepala Madrasah, jumlah guru, jumlah siswa, dan email resmi MTsS [isi]."
+          notes: "Data Kepala Madrasah, jumlah guru, jumlah siswa, dan email resmi perlu dikonfirmasi langsung ke sekolah terkait [isi]."
         }
       ]
     },
@@ -680,7 +680,7 @@ const FLIPBOOK_DATA = {
         highlights: [
           { label: "Jenjang / Status", value: "SMA / Swasta" },
           { label: "Akreditasi", value: "B" },
-          { label: "Ketua Yayasan", value: "KH. Said Burhanudin" },
+          { label: "Kepala Sekolah", value: "Aa Darunajat" },
           { label: "Jumlah Guru", value: "7 Guru (100% S1/D4)" },
           { label: "Jumlah Siswa", value: "93 Siswa (40 L, 53 P)" }
         ]
@@ -695,7 +695,7 @@ const FLIPBOOK_DATA = {
             { label: "Kurikulum", value: "SMA Merdeka (Pagi/6 Hari)" }
           ],
           description:
-            "Didirikan 9 Juli 2001 (SK 008/YPAH/2001, nama awal SMU Islam Al-Hidayah Puspahiang), memperoleh izin operasional 9 Juni 2003, dan pengesahan Kemenkumham 8 Oktober 2015. Berdiri di lahan 2.400 m² dengan 3 ruang kelas, 1 lab, listrik 2.200 VA, serta internet dedicated.",
+            "Didirikan 9 Juli 2001 (SK 008/YPAH/2001, nama awal SMU Islam Al-Hidayah Puspahiang), memperoleh izin operasional 9 Juni 2003, dan pengesahan Kemenkumham 8 Oktober 2015. Dipimpin Kepala Sekolah Aa Darunajat di bawah Ketua Yayasan KH. Said Burhanudin. Berdiri di lahan 2.400 m² dengan 3 ruang kelas, 1 lab, listrik 2.200 VA, serta internet dedicated.",
           facts: [
             { label: "Pendidik & Kualifikasi", value: "7 guru (2 L, 5 P) • 100% S1/D4, 57,14% bersertifikat pendidik" },
             { label: "Siswa & Media Sosial", value: "93 siswa (40 L, 53 P), 6 rombel • IG @smasalhidayahpuspahiang" }
@@ -706,7 +706,7 @@ const FLIPBOOK_DATA = {
             { label: "Nomor Telepon", value: "085223134876" },
             { label: "Email", value: "smaihidayahpsp@gmail.com (Yayasan: ponpesalhidayahsindanglengo@gmail.com)" }
           ],
-          notes: "Nama Kepala Sekolah belum ditemukan pada data sumber (Ketua Yayasan: KH. Said Burhanudin) [isi]."
+          notes: "Kepala Sekolah: Aa Darunajat • Ketua Yayasan: KH. Said Burhanudin."
         }
       ]
     },
