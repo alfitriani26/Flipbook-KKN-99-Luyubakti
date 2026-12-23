@@ -37,7 +37,7 @@ const FLIPBOOK_DATA = {
       id: "kesehatan",
       number: "04",
       title: "Lembaga Kesehatan",
-      description: "Layanan Puskesmas, Pustu, 6 Posyandu, dan keterangan Polindes.",
+      description: "Layanan Puskesmas, Pustu, dan Posyandu Desa Luyubakti.",
       status: "Sebagian [isi]"
     },
     {
@@ -836,45 +836,6 @@ const FLIPBOOK_DATA = {
             { label: "Jumlah Kader", value: "5 orang / unit Posyandu" }
           ],
           notes: "Catatan: Foto Posyandu Cikuya Girang & Legok Kapol belum tersedia [isi]. Konfirmasi perbedaan jumlah unit SK (6) dan titik lapangan (7) ke Bidan Desa [isi]."
-        }
-      ]
-    },
-
-    // 13b. LEMBAGA KESEHATAN - POLINDES
-    {
-      id: "kesehatan-polindes",
-      type: "profiles",
-      chapterId: "kesehatan",
-      category: "Kesehatan",
-      subLabel: "Bab 04 • Keterangan Pondok Bersalin Desa",
-      left: {
-        eyebrow: "Bab 04 • Lembaga Kesehatan",
-        title: "Polindes Desa Luyubakti",
-        summary:
-          "Berdasarkan konfirmasi Sekretaris Desa, saat ini belum terdapat fasilitas Polindes (Pondok Bersalin Desa) di wilayah Desa Luyubakti.",
-        highlightsTitle: "Status Fasilitas",
-        highlights: [
-          { label: "Jenis Fasilitas", value: "Polindes" },
-          { label: "Keberadaan", value: "Tidak Ada" },
-          { label: "Rujukan", value: "Pustu / Puskesmas Puspahiang" }
-        ]
-      },
-      profiles: [
-        {
-          number: "04",
-          name: "Polindes / Pondok Bersalin Desa",
-          shortInfo: [
-            { label: "Jenis", value: "Polindes" },
-            { label: "Status", value: "Tidak Ada di Desa Luyubakti" }
-          ],
-          description:
-            "Saat ini Desa Luyubakti tidak memiliki fasilitas Polindes. Pelayanan kebidanan dan pemeriksaan kesehatan warga diarahkan melalui Pustu Luyubakti dan Puskesmas Puspahiang.",
-          contactBox: [
-            { label: "Alternatif Layanan", value: "Pustu Kp. Legokkapol RT 006/002 & Puskesmas Puspahiang", full: true },
-            { label: "Nomor Telepon", value: "-" },
-            { label: "Jam Layanan", value: "Mengikuti jadwal Pustu / Puskesmas" }
-          ],
-          notes: "Data terkonfirmasi langsung oleh Sekretaris Desa Luyubakti."
         }
       ]
     },

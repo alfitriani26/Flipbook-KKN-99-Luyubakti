@@ -908,7 +908,6 @@ const PAGE_PHOTO_SLOTS = {
     { file: "foto-halaman-18-5.jpg", caption: "Bunisari" },
     { file: "foto-halaman-18-6.jpg", caption: "Cikuya Girang" }
   ],
-  "kesehatan-polindes": { file: "foto-halaman-19.jpg", caption: "Layanan kesehatan Desa Luyubakti" },
   "umkm-kelompok-1a": [
     { file: "foto-halaman-21-1.jpg", caption: "Pengolahan picung" },
     { file: "foto-halaman-21-2.jpg", caption: "Pengolahan kayu" }
@@ -948,7 +947,6 @@ const PAGE_PHOTO_STYLES = {
   "umkm-kelompok-1a": "photo-style--stagger",
   "umkm-kelompok-2a-1": "photo-style--stagger",
   "kesehatan-puskesmas": "photo-style--print",
-  "kesehatan-polindes": "photo-style--print",
   "umkm-kelompok-1b": "photo-style--print",
   "umkm-kelompok-2a-2": "photo-style--print",
   "umkm-kelompok-2b-1": "photo-style--print",
