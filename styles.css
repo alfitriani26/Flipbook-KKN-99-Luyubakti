@@ -1160,6 +1160,42 @@ a:focus-visible {
   min-height: 0;
 }
 
+.page-photo-grid-4 {
+  margin: 12px 0 10px;
+  flex: 1;
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.page-photo-grid-4 .page-photo-slot {
+  margin: 0;
+  min-height: 0;
+  border-radius: 0;
+}
+
+.page-photo-grid-4 .page-photo-frame {
+  min-height: 0;
+}
+
+.page-photo-grid-4 .page-photo-caption {
+  justify-content: center;
+  padding: 4px 4px 0;
+  font-size: 0.66rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top-color: #d5dfec;
+}
+
+.page-photo-grid-4 .page-photo-caption::before {
+  display: none;
+}
+
 .page-photo-grid-6 {
   margin: 14px 0 12px;
   flex: 1;
@@ -3637,6 +3673,7 @@ body:not(.highlight-isi) .isi-tag {
 }
 
 .page-photo-duo,
+.page-photo-grid-4,
 .page-photo-grid-6 {
   position: relative;
   z-index: 2;
@@ -3644,6 +3681,10 @@ body:not(.highlight-isi) .isi-tag {
 
 .page-photo-img {
   filter: saturate(1.04) contrast(1.02);
+}
+
+.page-photo-img[src="foto-halaman-24.jpg"] {
+  object-position: 50% 78%;
 }
 
 /* Print exact single-cover padding */
@@ -4307,6 +4348,20 @@ body:not(.highlight-isi) .isi-tag {
 
   .gallery-grid-2x3 {
     grid-template-columns: 1fr;
+  }
+
+  .page-photo-grid-4 {
+    flex: none;
+    min-height: 0;
+    margin: 14px 0 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 8px;
+  }
+
+  .page-photo-grid-4 .page-photo-frame {
+    aspect-ratio: 4 / 3;
+    min-height: 98px;
   }
 
   .page-photo-grid-6 {

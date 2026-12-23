@@ -1,6 +1,6 @@
 /**
  * Data terstruktur Flipbook Profil Desa Luyubakti 2026.
- * Materi terisi penuh berasal dari data Pendidikan dan pendataan 10 UMKM.
+ * Materi terisi penuh berasal dari data Pendidikan dan pendataan 11 UMKM.
  * Data yang belum tersedia ditandai dengan placeholder "[isi]".
  */
 const FLIPBOOK_DATA = {
@@ -44,7 +44,7 @@ const FLIPBOOK_DATA = {
       id: "umkm",
       number: "05",
       title: "UMKM Desa Luyubakti",
-      description: "Ringkasan temuan, potensi BUMDes, serta profil 10 UMKM hasil pendataan lapangan.",
+      description: "Ringkasan temuan, potensi BUMDes, serta profil 11 UMKM hasil pendataan lapangan.",
       status: "Data Tersedia"
     },
     {
@@ -158,13 +158,13 @@ const FLIPBOOK_DATA = {
         eyebrow: "Panduan Pembaca",
         title: "Daftar Isi",
         summary:
-          "Pilih salah satu bab di halaman kanan untuk langsung membuka halaman terkait. Seluruh bab utama kini telah dilengkapi data dari Sekretaris Desa, sekolah, serta wawancara 10 UMKM Desa Luyubakti.",
+          "Pilih salah satu bab di halaman kanan untuk langsung membuka halaman terkait. Seluruh bab utama kini telah dilengkapi data dari Sekretaris Desa, sekolah, serta wawancara 11 UMKM Desa Luyubakti.",
         highlightsTitle: "Status Kelengkapan Data",
         highlights: [
           { label: "Profil Umum & Sejarah", value: "Data Terisi Lengkap" },
           { label: "Pendidikan & MDT", value: "PAUD, TK/RA, 6 MDT & 6 Sekolah" },
           { label: "Kesehatan & Fasilitas", value: "Data Terisi (+ Jadwal [isi])" },
-          { label: "UMKM & Potensi", value: "10 UMKM, BUMDes & APBDes 2026" }
+          { label: "UMKM & Potensi", value: "11 UMKM, BUMDes & APBDes 2026" }
         ]
       }
     },
@@ -743,7 +743,7 @@ const FLIPBOOK_DATA = {
           contactBox: [
             { label: "Alamat", value: "Jl. Raya Puspahiang No. 7, Kecamatan Puspahiang, Kabupaten Tasikmalaya", full: true },
             { label: "Nomor Telepon", value: "0265 2550118" },
-            { label: "Jam Layanan", value: "Senin–Sabtu, pukul [isi] – [isi] WIB" }
+            { label: "Jam Layanan", value: "Senin–Sabtu, pukul 08.00–14.00 WIB" }
           ],
           notes: "Layanan utama meliputi Layanan Dasar, KIA, dan Gizi dengan kapasitas Puskesmas Rawat Inap."
         }
@@ -835,23 +835,23 @@ const FLIPBOOK_DATA = {
             { label: "Layanan", value: "Penimbangan Balita, Imunisasi, PMT, Lansia" },
             { label: "Jumlah Kader", value: "5 orang / unit Posyandu" }
           ],
-          notes: "Catatan: Foto Posyandu Cikuya Girang & Legok Kapol belum tersedia [isi]. Konfirmasi perbedaan jumlah unit SK (6) dan titik lapangan (7) ke Bidan Desa [isi]."
+          notes: "Konfirmasi Bidan Desa: perbedaan jumlah unit SK (6) dan titik lapangan (7) karena di dusun yang sama terdapat dua tempat Posyandu, tetapi yang terdata di SK hanya salah satu saja. Foto Posyandu Legok Kapol belum tersedia [isi]."
         }
       ]
     },
 
-    // 14. UMKM - RINGKASAN PENDATAAN 10 UMKM
+    // 14. UMKM - RINGKASAN PENDATAAN 11 UMKM
     {
       id: "umkm-ringkasan",
       type: "umkm-summary",
       chapterId: "umkm",
       category: "UMKM",
-      subLabel: "Bab 05 • Gambaran Umum & 10 UMKM Terwawancara (Desember 2026)",
+      subLabel: "Bab 05 • Gambaran Umum & 11 UMKM Terwawancara (Desember 2026)",
       left: {
         eyebrow: "Bab 05 • Ekonomi & UMKM",
         title: "Peta UMKM Desa Luyubakti",
         summary:
-          "UMKM di Desa Luyubakti ada sekitar 125 UMKM yang terdata di desa. Dari jumlah tersebut, sepuluh UMKM telah diwawancarai dan terbagi ke dalam tiga kelompok skala usaha.",
+          "UMKM di Desa Luyubakti ada sekitar 125 UMKM yang terdata di desa. Dari jumlah tersebut, sebelas UMKM telah diwawancarai dan terbagi ke dalam tiga kelompok skala usaha.",
         highlightsTitle: "Temuan Utama & BUMDes",
         highlights: [
           { label: "UMKM Terdata di Desa", value: "Sekitar 125 UMKM" },
@@ -870,7 +870,7 @@ const FLIPBOOK_DATA = {
         {
           badge: "Pangan Rumahan Mikro",
           title: "Produksi Camilan",
-          text: "2 usaha keripik (Warta Jaya & Bu Eti), 1 camilan aci & sale (Ibu Suryatin), dan 2 pembuat opak ketan tradisional."
+          text: "3 usaha keripik (Warta Jaya, Bu Eti & Keripik Sirkam), 1 camilan aci & sale (Ibu Suryatin), dan 2 pembuat opak ketan tradisional."
         },
         {
           badge: "Dagang & Jasa Lokal",
@@ -893,7 +893,7 @@ const FLIPBOOK_DATA = {
         }
       ],
       summaryNote:
-        "UMKM di Desa Luyubakti ada sekitar 125 UMKM yang terdata di desa. Halaman-halaman berikutnya menampilkan profil lengkap 10 UMKM hasil wawancara lapangan."
+        "UMKM di Desa Luyubakti ada sekitar 125 UMKM yang terdata di desa. Halaman-halaman berikutnya menampilkan profil lengkap 11 UMKM hasil wawancara lapangan."
     },
 
     // 15a. UMKM KELOMPOK 01/03 (BAGIAN 1/2) - PROFIL 01–02
@@ -1004,7 +1004,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Pangan Rumahan",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian I (Hal. 1 dari 2)",
+      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian I (Hal. 1 dari 3)",
       left: {
         theme: "terracotta",
         eyebrow: "Kelompok 02 / 03 • Bagian I",
@@ -1060,13 +1060,13 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 16b. UMKM KELOMPOK 02/03 BAGIAN I (HAL. 2/2) - PROFIL 06
+    // 16b. UMKM KELOMPOK 02/03 BAGIAN I (HAL. 2/3) - PROFIL 06
     {
       id: "umkm-kelompok-2a-2",
       type: "profiles",
       chapterId: "umkm",
       category: "Pangan Rumahan",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian I (Hal. 2 dari 2)",
+      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian I (Hal. 2 dari 3)",
       left: {
         theme: "terracotta",
         eyebrow: "Kelompok 02 / 03 • Bagian I",
@@ -1102,7 +1102,50 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 17a. UMKM KELOMPOK 02/03 BAGIAN II (HAL. 1/2) - PROFIL 07
+    // 16c. UMKM KELOMPOK 02/03 BAGIAN I (HAL. 3/3) - PROFIL 07 (KERIPIK SIRKAM)
+    {
+      id: "umkm-kelompok-2a-3",
+      type: "profiles",
+      chapterId: "umkm",
+      category: "Pangan Rumahan",
+      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian I (Hal. 3 dari 3)",
+      left: {
+        theme: "terracotta",
+        eyebrow: "Kelompok 02 / 03 • Bagian I",
+        title: "Keripik sirkam kemasan",
+        summary:
+          "Usaha camilan rumahan yang dikerjakan bersama keluarga dengan produk keripik sirkam varian rasa berlabel kemasan dan sistem pemesanan melalui WhatsApp.",
+        bigStat: {
+          label: "Profil Usaha",
+          value: "07",
+          caption: "Berjualan sekitar 1 tahun dengan harga Rp10.000 per kemasan."
+        }
+      },
+      rightEyebrow: "Profil 07",
+      rightHeading: "Keripik Sirkam (Jawerku)",
+      profiles: [
+        {
+          number: "07",
+          name: "Keripik Sirkam",
+          shortInfo: [
+            { label: "Produk", value: "Keripik sirkam varian rasa" },
+            { label: "Harga", value: "Rp10.000" },
+            { label: "Lama Usaha", value: "1 tahun" },
+            { label: "Tenaga Kerja", value: "Sendiri & orang tua" }
+          ],
+          description:
+            "Usaha produksi keripik sirkam varian rasa yang dikerjakan sendiri bersama orang tua selama satu tahun. Bahan baku dibeli dari warung atau pasar. Produk dijual dengan harga Rp10.000 dalam kemasan berlabel (Keripik SIRKAM Jawerku) dengan sistem pemesanan hanya melalui japri WhatsApp.",
+          contactTitle: "Kontak & Lokasi",
+          contactBox: [
+            { label: "Alamat", value: "Kp. Cilangkap RT 016 / RW 004, Dusun Cilangkap II" },
+            { label: "Nomor WA", value: "082121812465" }
+          ],
+          notes: "Ciri khas: keripik sirkam berlabel kemasan (Jawerku); pemesanan hanya melalui japri WA. Bahan baku beli dari warung/pasar."
+        }
+      ]
+    },
+
+    // 17a. UMKM KELOMPOK 02/03 BAGIAN II (HAL. 1/2) - PROFIL 08
     {
       id: "umkm-kelompok-2b-1",
       type: "profiles",
@@ -1121,11 +1164,11 @@ const FLIPBOOK_DATA = {
           caption: "Opak Ibu Rodiyah telah dipasarkan hingga grosir Cicalengka dan toko oleh-oleh."
         }
       },
-      rightEyebrow: "Profil 07",
+      rightEyebrow: "Profil 08",
       rightHeading: "Opak asin & manis",
       profiles: [
         {
-          number: "07",
+          number: "08",
           name: "Opak Ibu Rodiyah",
           shortInfo: [
             { label: "Lama Usaha", value: "Lebih dari 10 tahun" },
@@ -1143,7 +1186,7 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 17b. UMKM KELOMPOK 02/03 BAGIAN II (HAL. 2/2) - PROFIL 08 + REGENERASI
+    // 17b. UMKM KELOMPOK 02/03 BAGIAN II (HAL. 2/2) - PROFIL 09 + REGENERASI
     {
       id: "umkm-kelompok-2b-2",
       type: "profiles",
@@ -1162,11 +1205,11 @@ const FLIPBOOK_DATA = {
           caption: "Perkiraan lama usaha Opak Ibu Suryani menurut laporan pendataan."
         }
       },
-      rightEyebrow: "Profil 08",
+      rightEyebrow: "Profil 09",
       rightHeading: "Opak Ibu Suryani & regenerasi",
       profiles: [
         {
-          number: "08",
+          number: "09",
           name: "Opak Ibu Suryani",
           shortInfo: [
             { label: "Lama Usaha", value: "Sekitar 32 tahun" },
@@ -1188,7 +1231,7 @@ const FLIPBOOK_DATA = {
       }
     },
 
-    // 18. UMKM KELOMPOK 03/03 (HAL. 06/08) - PROFIL 09–10
+    // 18. UMKM KELOMPOK 03/03 - PROFIL 10–11
     {
       id: "umkm-kelompok-3",
       type: "profiles",
@@ -1207,12 +1250,12 @@ const FLIPBOOK_DATA = {
           caption: "Melayani transaksi eceran warga serta perbaikan kendaraan harian."
         }
       },
-      rightEyebrow: "Profil 09–10",
+      rightEyebrow: "Profil 10–11",
       rightHeading: "Warung & bengkel",
       compactCards: true,
       profiles: [
         {
-          number: "09",
+          number: "10",
           name: "Warung Kita",
           shortInfo: [
             { label: "Lama Usaha", value: "Sekitar 10 tahun (warung utama)" },
@@ -1228,7 +1271,7 @@ const FLIPBOOK_DATA = {
           notes: "Kendala usaha belum ditanyakan pada wawancara awal; nama pemilik & rincian jasa [isi]."
         },
         {
-          number: "10",
+          number: "11",
           name: "Bengkel KJM",
           shortInfo: [
             { label: "Lama Usaha", value: "Sekitar 10 tahun" },

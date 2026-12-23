@@ -887,7 +887,12 @@ function renderRightBody(page, ctx) {
 }
 
 const PAGE_PHOTO_SLOTS = {
-  "profil-umum": { file: "foto-halaman-05.jpg", caption: "Dokumentasi wilayah & aktivitas warga Desa Luyubakti" },
+  "profil-umum": [
+    { file: "foto-halaman-05-1.jpg", caption: "Alam" },
+    { file: "foto-halaman-05-2.jpg", caption: "Kerja bakti" },
+    { file: "foto-halaman-05-3.jpg", caption: "Pengajian bulanan" },
+    { file: "foto-halaman-05-4.jpg", caption: "Acara desa" }
+  ],
   "sejarah": { file: "foto-halaman-06.jpg", caption: "Jejak sejarah & tokoh pendiri Desa Luyubakti" },
   "sejarah-2": { file: "foto-halaman-07.jpg", caption: "Dokumentasi kepemimpinan Desa Luyubakti" },
   "pendidikan-paud": { file: "foto-halaman-08.jpg", caption: "PAUD Nurul Iman" },
@@ -918,6 +923,7 @@ const PAGE_PHOTO_SLOTS = {
     { file: "foto-halaman-23-2.jpg", caption: "Keripik & Sale Bu Eti (C3)" }
   ],
   "umkm-kelompok-2a-2": { file: "foto-halaman-24.jpg", caption: "Camilan Aci (Moring) & Sale Ibu Suryatin" },
+  "umkm-kelompok-2a-3": { file: "foto-umkm-keripik-sirkam.jpg", caption: "Keripik Sirkam (Jawerku)" },
   "umkm-kelompok-2b-1": { file: "foto-halaman-25.jpg", caption: "Opak Ibu Rodiyah" },
   "umkm-kelompok-2b-2": { file: "foto-halaman-26.jpg", caption: "Opak Ibu Suryani" },
   "fasilitas-kantor": { file: "foto-halaman-28.jpg", caption: "Kantor Desa Luyubakti" },
@@ -949,6 +955,7 @@ const PAGE_PHOTO_STYLES = {
   "kesehatan-puskesmas": "photo-style--print",
   "umkm-kelompok-1b": "photo-style--print",
   "umkm-kelompok-2a-2": "photo-style--print",
+  "umkm-kelompok-2a-3": "photo-style--print",
   "umkm-kelompok-2b-1": "photo-style--print",
   "umkm-kelompok-2b-2": "photo-style--print",
   "dokumentasi": "photo-style--print"
@@ -984,7 +991,12 @@ function renderPagePhotoSlot(page) {
   if (!slot) return "";
   const styleClass = PAGE_PHOTO_STYLES[page.id] || "";
   if (Array.isArray(slot)) {
-    const gridClass = slot.length > 2 ? "page-photo-grid-6" : `page-photo-duo ${styleClass}`;
+    const gridClass =
+      slot.length === 4
+        ? "page-photo-grid-4"
+        : slot.length > 2
+          ? "page-photo-grid-6"
+          : `page-photo-duo ${styleClass}`;
     return `<div class="${gridClass}">${slot.map((s) => renderSinglePhotoFigure(s)).join("")}</div>`;
   }
   return renderSinglePhotoFigure(slot, styleClass);
