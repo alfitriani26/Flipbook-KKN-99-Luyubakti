@@ -3174,46 +3174,106 @@ body:not(.highlight-isi) .isi-tag {
   background: #f2f6fb;
 }
 
+.kkn-members-grid--duo {
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.kkn-members-grid--solo {
+  grid-template-rows: 1fr !important;
+  gap: 0 !important;
+}
+
 .kkn-member-card--split {
   border-radius: 0;
   border: none;
   border-top: 2px solid #0f2d59;
   background: #ffffff;
   box-shadow: none;
-  padding: 7px 9px !important;
-  gap: 10px !important;
+  padding: 12px 13px !important;
+  gap: 14px !important;
+  align-items: flex-start !important;
 }
 
 .kkn-member-photo--split {
   border-radius: 0;
-  width: 96px !important;
-  min-width: 96px !important;
+  width: 118px !important;
+  min-width: 118px !important;
   height: auto !important;
   aspect-ratio: 3 / 4 !important;
   align-self: flex-start !important;
 }
 
+.kkn-members-grid--solo .kkn-member-card--split {
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  padding: 14px 20px !important;
+  gap: 10px !important;
+}
+
+.kkn-members-grid--solo .kkn-member-photo--split {
+  width: 118px !important;
+  min-width: 118px !important;
+  flex-shrink: 0 !important;
+  align-self: center !important;
+}
+
+.kkn-members-grid--solo .kkn-member-info--split {
+  width: 100%;
+  flex: 1;
+  gap: 2px !important;
+  overflow: visible !important;
+}
+
+.kkn-members-grid--solo .kkn-member-name--split {
+  font-size: 1.02rem !important;
+}
+
+.kkn-members-grid--solo .kkn-member-row--split {
+  font-size: 0.76rem !important;
+  line-height: 1.28 !important;
+}
+
+.kkn-members-grid--solo .kkn-member-msg--split {
+  font-size: 0.67rem !important;
+  line-height: 1.38 !important;
+  margin-top: 6px !important;
+  padding-top: 6px;
+  border-top: 1px solid #d5dfec;
+}
+
 .kkn-member-info--split {
-  gap: 1px !important;
+  gap: 2px !important;
   min-width: 0;
   overflow: hidden;
 }
 
 .kkn-member-name--split {
-  font-size: 0.78rem !important;
-  line-height: 1.15 !important;
-}
-
-.kkn-member-row--split {
-  font-size: 0.62rem !important;
+  font-size: 0.9rem !important;
   line-height: 1.2 !important;
 }
 
+.kkn-member-row--split {
+  font-size: 0.69rem !important;
+  line-height: 1.28 !important;
+}
+
 .kkn-member-msg--split {
-  font-size: 0.535rem !important;
-  line-height: 1.19 !important;
-  margin-top: 2px !important;
-  color: #36475e !important;
+  font-size: 0.64rem !important;
+  line-height: 1.28 !important;
+  margin-top: 5px !important;
+  color: #2f4058 !important;
+}
+
+@media print {
+  .print-sheet .kkn-members-grid--duo {
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3.5mm !important;
+  }
+  .print-sheet .kkn-members-grid--solo {
+    grid-template-rows: 1fr !important;
+  }
 }
 
 /* Gallery 2x3 Editorial Cards */

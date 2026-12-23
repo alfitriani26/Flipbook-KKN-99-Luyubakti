@@ -739,11 +739,16 @@ function renderKknMemberCard(m) {
 }
 
 function renderKknMembersLeftHalf(page) {
-  const members = (page.members || []).slice(0, 3);
+  const all = page.members || [];
+  const splitIdx = Math.ceil(all.length / 2);
+  const members = all.slice(0, splitIdx);
   const firstNum = members[0]?.number || "";
   const lastNum = members[members.length - 1]?.number || "";
-  const rangeLabel = firstNum && lastNum ? `Anggota ${firstNum}–${lastNum}` : "";
+  const rangeLabel = firstNum && lastNum
+    ? (firstNum === lastNum ? `Anggota ${firstNum}` : `Anggota ${firstNum}-${lastNum}`)
+    : "";
   const title = page.left?.title || "Tim KKN 99 Luyubakti";
+  const rowsClass = members.length === 1 ? "kkn-members-grid--solo" : "kkn-members-grid--duo";
 
   return `
     <aside class="panel-left panel-left--kkn-split" aria-label="${escapeHtml(title)}">
@@ -753,7 +758,7 @@ function renderKknMembersLeftHalf(page) {
       </header>
 
       <div class="right-body kkn-split-body">
-        <div class="kkn-members-grid kkn-members-grid--split">
+        <div class="kkn-members-grid kkn-members-grid--split ${rowsClass}">
           ${members.map(renderKknMemberCard).join("")}
         </div>
       </div>
@@ -767,9 +772,12 @@ function renderKknMembersLeftHalf(page) {
 }
 
 function renderKknMembersBody(page) {
-  const members = (page.members || []).slice(3, 6);
+  const all = page.members || [];
+  const splitIdx = Math.ceil(all.length / 2);
+  const members = all.slice(splitIdx);
+  const rowsClass = members.length === 1 ? "kkn-members-grid--solo" : "kkn-members-grid--duo";
   return `
-    <div class="kkn-members-grid kkn-members-grid--split">
+    <div class="kkn-members-grid kkn-members-grid--split ${rowsClass}">
       ${members.map(renderKknMemberCard).join("")}
     </div>
   `;

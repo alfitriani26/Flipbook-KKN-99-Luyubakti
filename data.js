@@ -1520,252 +1520,274 @@ const FLIPBOOK_DATA = {
         caption: "[isi] Foto bersama seluruh 18 anggota KKN 99 Universitas Siliwangi di Desa Luyubakti, Kecamatan Puspahiang, Kabupaten Tasikmalaya.",
         date: "Desember 2026",
         location: "Desa Luyubakti, Kec. Puspahiang",
-        note: "Letakkan berkas foto-kkn-bersama.jpg di folder yang sama dengan index.html agar foto utama tampil otomatis. Halaman berikutnya memuat profil 18 anggota (3 halaman × 6 anggota)."
+        note: "Letakkan berkas foto-kkn-bersama.jpg di folder yang sama dengan index.html agar foto utama tampil otomatis. Halaman berikutnya memuat profil 18 anggota (5 halaman: 1×2 pimpinan + 4×4 anggota agar setiap pesan terbaca jelas)."
       }
     },
 
-    // 27c. ANGGOTA KKN 99 (BAGIAN 1/3) - 01–06
+    // 27c. ANGGOTA KKN 99 (01-18, 5 SPREAD LEGA)
     {
-      id: "kkn-anggota-1",
-      type: "kkn-members",
-      chapterId: "dokumentasi",
-      category: "KKN 99 Luyubakti",
-      subLabel: "Bab 07 • Profil Anggota KKN 99 (Bagian 1 dari 3 • 01–06)",
-      left: {
-        theme: "forest",
-        eyebrow: "Anggota 01–06 • Desember 2026",
-        title: "Tim KKN 99 Luyubakti",
-        summary:
-          "Profil enam anggota pertama KKN 99 Universitas Siliwangi meliputi foto, nama, jabatan, jurusan, asal daerah, serta pesan dan kesan selama mengabdi di Desa Luyubakti.",
-        bigStat: {
-          label: "Halaman Anggota",
-          value: "01–06",
-          caption: "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
+      "id": "kkn-anggota-1",
+      "type": "kkn-members",
+      "chapterId": "dokumentasi",
+      "category": "KKN 99 Luyubakti",
+      "subLabel": "Bab 07 • Profil Anggota KKN 99 (Bagian 1 dari 5 • 01-02)",
+      "left": {
+        "theme": "forest",
+        "eyebrow": "Anggota 01-02 • Desember 2026",
+        "title": "Tim KKN 99 Luyubakti",
+        "summary": "Profil anggota KKN 99 Universitas Siliwangi (01-02) meliputi foto, nama, jabatan, jurusan, asal daerah, serta pesan dan kesan selama mengabdi di Desa Luyubakti.",
+        "bigStat": {
+          "label": "Halaman Anggota",
+          "value": "01-02",
+          "caption": "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
         }
       },
-      members: [
+      "members": [
         {
-          number: "01",
-          photo: "foto-kkn-01.jpg",
-          name: "Rafi Syahran Ramadhan",
-          role: "Koordinator Desa (Kordes)",
-          major: "Pendidikan Jasmani",
-          origin: "Garut, Tarogong Kidul",
-          message:
-            "Kesan: KKN ini bukan cuma soal pengabdian, tapi soal belajar survive bareng temen-temen, susah air jadi cerita yang paling nggak akan terlupakan karena setiap hari kami harus hemat-hematan air sampe kita nyebar untuk sekedar mandi, nyuci dll di tetangga ataupun di mesjid. Kami belajar saling ngerti, saling bantu, dan saling menguatkan pas lagi sama-sama lelah, teman-teman yang awalnya cuma rekan satu kelompok, pelan-pelan berubah jadi keluarga. Ketawa bareng, masak bareng, begadang nyusun program bareng, sampai ngeluh bareng soal air, semua jadi kenangan yang berharga. Terima kasih untuk teman-teman seperjuangan dan masyarakat Luyubakti yang sudah menerima kami dengan hangat. Pesan: Semoga silaturahmi kita tetap terjaga meski KKN sudah selesai, dan kita semua sukses di jalan masing-masing."
+          "number": "01",
+          "photo": "foto-kkn-01.jpg",
+          "name": "Rafi Syahran Ramadhan",
+          "role": "Koordinator Desa (Kordes)",
+          "major": "Pendidikan Jasmani",
+          "origin": "Garut, Tarogong Kidul",
+          "message": "Kesan: KKN ini bukan cuma soal pengabdian, tapi soal belajar survive bareng temen-temen, susah air jadi cerita yang paling nggak akan terlupakan karena setiap hari kami harus hemat-hematan air sampe kita nyebar untuk sekedar mandi,nyuci dll di tetangga ataupun di mesjid. Kami belajar saling ngerti, saling bantu, dan saling menguatkan pas lagi sama-sama lelah, teman-teman yang awalnya cuma rekan satu kelompok, pelan-pelan berubah jadi keluarga. Ketawa bareng, masak bareng, begadang nyusun program bareng, sampai ngeluh bareng soal air, semua jadi kenangan yang berharga. Terima kasih untuk teman-teman seperjuangan dan masyarakat Luyubakti yang sudah menerima kami dengan hangat. Pesan: Semoga silaturahmi kita tetap terjaga meski KKN sudah selesai, dan kita semua sukses di jalan masing-masing."
         },
         {
-          number: "02",
-          photo: "foto-kkn-02.jpg",
-          name: "Wina Nuralvia",
-          role: "Sekretaris I",
-          major: "Pendidikan Biologi",
-          origin: "Puspahiang, Tasikmalaya",
-          message:
-            "Kesan: Sangat berkesan, udah gabisa berword-word, kalian semua temen terbaikku best bgt lop u syg cinta sehat” semuanya, lancar segala halnya. Pesan: Jangan lupa kita pernah bareng” selama 1 bulan demi luyubakti jaya."
-        },
-        {
-          number: "03",
-          photo: "foto-kkn-03.jpg",
-          name: "Cantika Anggita Putri",
-          role: "Sekretaris II",
-          major: "Kesehatan Masyarakat",
-          origin: "Jakarta Timur",
-          message:
-            "Kesan: awalnya ngerasa takut gaakan nyambung sama kalian, takut gaakan sreg satu atap sama org yang gapernah kita ngobrol atau kenal lama sebelumnya, taunya selama ini karma belum kenal aja, ternyata seseru ini bareng kalian, banyak ketawanya, banyak tingkahnya, banyak banget coree nyaa, seneng selamaa sebulan inii kerja bareng kkn luyubakti, walaupun memang dari segi air kita harus rebutan, tapi untuk segalaa pikiran tetep nyatu, ga banyak berantem, banyaak bangeet kenangan yg walaupun cumaa sebentar ini yang bisaa kita kenangg terus. Pesan: abis KKN beres harus tetep adaaa ngumpul dikitt yaww jangan karna KKN udah kitaa juga udaah, selamaat abis inii mam rampus dan geprek dede lagiwww gaa menikmati masakaan ibuu 🥹🫶"
-        },
-        {
-          number: "04",
-          photo: "foto-kkn-04.jpg",
-          name: "Isha Alfitriani",
-          role: "Bendahara I",
-          major: "Sistem Informasi",
-          origin: "Indihiang, Kota Tasikmalaya",
-          message:
-            "Pesan kesan dari aku, pertama-tama jujur awalnya deg-degan banget, takut nggak bisa nyambung sama kalian. Eh, makin ke sini malah ngerasa kita tuh saling melengkapi. Pokoknya seru banget bareng kalian! Buat Ibu Konsum, makasih udah masakin makanan yang enak-enak sampai timbangan aku ikutan naik. Lopyu, Bu! 🤍 Buat Ratna, tolong ya itu alarm \"pukupu pawpaw\"-nya dikondisikan, hmmm. 😌 Dan Luyubakti... sejuk dan seru, tapi ya gitu deh, ytta. 👀 Makasih semuanya, Sukses selalu all!"
-        },
-        {
-          number: "05",
-          photo: "foto-kkn-05.jpg",
-          name: "Asti Hamidah",
-          role: "Bendahara II",
-          major: "Pendidikan Masyarakat",
-          origin: "Garut, Garut Kota",
-          message:
-            "Kesan: Sebagai anak kos yang selalu sendirian seneng banget ketemu sama kalian tiap hari ada aja yang diketawain, after kkn selamat menikmati wc yang ga berebut itu lopyuu all, sayang kalian banyak banyak. Pesan: tetep bangun pagii yaa😋"
-        },
-        {
-          number: "06",
-          photo: "foto-kkn-06.jpg",
-          name: "Nida Rahma Aulia",
-          role: "Divisi Acara",
-          major: "Ekonomi Syariah",
-          origin: "Tasikmalaya",
-          message:
-            "Kesan: banyak suka, cerita, dan kenangan yang pastinya akan selalu diingat. Pesan: Semoga apa yang udah kita lakuin selama KKN, bisa memberikan manfaat."
+          "number": "02",
+          "photo": "foto-kkn-02.jpg",
+          "name": "Syahal Hibatullah",
+          "role": "Wakil Koordinator Desa (Wakordes)",
+          "major": "Pendidikan Jasmani",
+          "origin": "Garut",
+          "message": "Kesan: jujur, nggak pernah kebayang KKN di desa ini, nggak pernah kebayang juga teman-teman KKN bisa seseru ini. Terus tinggal di posko yang jauh dari warga dan jauh ke mana-mana, terutama dengan kondisi posko yang berada di tengah hutan dan terkadang harus kesulitan air. Awalnya mungkin terasa berat dan banyak hal yang harus disesuaikan, tapi ternyata semua itu justru menjadi bagian dari cerita yang paling berkesan. Nggak pernah ada hari yang benar-benar sepi, selalu ada aja hal yang bisa ditertawakan, selalu ada cerita, dan selalu ada tingkah masing-masing yang bikin suasana posko jadi hidup. Kalau dipikir-pikir, mungkin yang membuat KKN ini menyenangkan bukan karena tempatnya, tapi karena orang-orang yang ada di dalamnya. Senang rasanya bisa dipertemukan dan menghabiskan waktu 30 hari bersama orang-orang sehebat dan seseru kalian. Maafkan juga jikalau ada perilaku dan kata-kata yang menyinggung kalian guysss Pesan: Semoga setelah KKN ini selesai, hubungan kita nggak ikut selesai. Jangan sampai yang dulunya setiap hari ketemu, bercanda, makan bareng, dan cerita apa saja, setelah pulang justru jadi saling asing. Kita mungkin akan kembali ke kesibukan masing-masing, tapi semoga tetap ada waktu untuk sekadar menyapa dan menanyakan kabar. Terima kasih sudah menjadi bagian dari cerita saya. Kalau suatu saat nanti kita mengingat Luyubakti, semoga yang teringat bukan Cuma sulitnya air, jauhnya posko, atau lelahnya menjalankan program kerja, tapi juga tawa, kebersamaan, dan betapa bahagianya kita pernah ada di tempat ini bersama-sama."
         }
       ]
     },
 
-    // 27d. ANGGOTA KKN 99 (BAGIAN 2/3) - 07–12
     {
-      id: "kkn-anggota-2",
-      type: "kkn-members",
-      chapterId: "dokumentasi",
-      category: "KKN 99 Luyubakti",
-      subLabel: "Bab 07 • Profil Anggota KKN 99 (Bagian 2 dari 3 • 07–12)",
-      left: {
-        theme: "forest",
-        eyebrow: "Anggota 07–12 • Desember 2026",
-        title: "Tim KKN 99 Luyubakti",
-        summary:
-          "Profil enam anggota berikutnya (07–12) dari KKN 99 Universitas Siliwangi selama kegiatan pengabdian masyarakat di Desa Luyubakti.",
-        bigStat: {
-          label: "Halaman Anggota",
-          value: "07–12",
-          caption: "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
+      "id": "kkn-anggota-2",
+      "type": "kkn-members",
+      "chapterId": "dokumentasi",
+      "category": "KKN 99 Luyubakti",
+      "subLabel": "Bab 07 • Profil Anggota KKN 99 (Bagian 2 dari 5 • 03-06)",
+      "left": {
+        "theme": "forest",
+        "eyebrow": "Anggota 03-06 • Desember 2026",
+        "title": "Tim KKN 99 Luyubakti",
+        "summary": "Profil anggota KKN 99 Universitas Siliwangi (03-06) meliputi foto, nama, jabatan, jurusan, asal daerah, serta pesan dan kesan selama mengabdi di Desa Luyubakti.",
+        "bigStat": {
+          "label": "Halaman Anggota",
+          "value": "03-06",
+          "caption": "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
         }
       },
-      members: [
+      "members": [
         {
-          number: "07",
-          photo: "foto-kkn-07.jpg",
-          name: "Elisya Gustina",
-          role: "Divisi Humas",
-          major: "Pendidikan Fisika",
-          origin: "Tasikmalaya",
-          message:
-            "Kesan: KKN kali ini benar-benar pengalaman yang seru karena sukses bikin aku terbiasa bangun subuh cuma demi mencari masjid untuk mandi. Selain itu, rutinitas di posko juga menyelamatkan pola makanku yang tadinya sering skip seharian karena malas, kini jadi disiplin makan dua kali sehari. Ternyata, hal-hal sederhana dan perjuangan kecil seperti ini yang justru paling bikin kangen. Pesan: Buat teman-teman kelompok, terima kasih sudah saling mengingatkan untuk makan dan selalu sabar antre mandi pagi. Semoga silaturahmi kita tetap awet dan kita bisa kumpul lagi dalam kondisi yang sudah sama-sama sukses. Jangan lupa tetap jaga pola hidup sehatnya ya, jangan balik mager lagi!"
+          "number": "03",
+          "photo": "foto-kkn-03.jpg",
+          "name": "Wina Nuralvia",
+          "role": "Sekretaris I",
+          "major": "Pendidikan Biologi",
+          "origin": "Puspahiang, Tasikmalaya",
+          "message": "Kesan: Sangat berkesan, udah gabisa berword-word, kalian semua temen terbaikku best bgt lop u syg cinta sehat” semuanya, lancar segala halnya. Pesan: Jangan lupa kita pernah bareng” selama 1 bulan demi luyubakti jaya."
         },
         {
-          number: "08",
-          photo: "foto-kkn-08.jpg",
-          name: "Pirani Radiana Nuraini",
-          role: "Divisi PDD",
-          major: "Pendidikan Sejarah",
-          origin: "Garut",
-          message:
-            "Kesan: pertama-tama aku ucapin terimakasih buat kalian temen² kkn desa luyubakti yang selama 25 hari ini menjadi bagian dari senang dan sedihnya hidup aku. seneng bisa kenal kalian, bisa ketawa setiap harinya kalo sama kalian, meskipun perkenalan kita terbatas dengan waktu yang singkat ini tapi banyak momen² yang emang gabisa dilupain. makasih juga buat ibu udah selalu bangun subuh buat masakin kita makanan yang enak setiap harinya, makasih buat kalian yang udah kerja keras di program kerja yang kata orang lain terlalu banyak tapi semoga bermanfaat buat warga luyubakti dan kita semua. Pesan: kalo kkn kita udah beres jangan lupa luangin waktu biar kita bisa kumpul² lagi, bisa bikin konten lagi, kalo ketemu dijalan jangan lupa sapa yak, lopyuu oll."
+          "number": "04",
+          "photo": "foto-kkn-04.jpg",
+          "name": "Cantika Anggita Putri",
+          "role": "Sekretaris II",
+          "major": "Kesehatan Masyarakat",
+          "origin": "Jakarta Timur",
+          "message": "Kesan: awalnya ngerasa takut gaakan nyambung sama kalian, takut gaakan sreg satu atap sama org yang gapernah kita ngobrol atau kenal lama sebelumnya, taunya selama ini karma belum kenal aja, ternyata seseru ini bareng kalian, banyak ketawanya, banyak tingkahnya, banyak banget coree nyaa, seneng selamaa sebulan inii kerja bareng kkn luyubakti, walaupun memang dari segi air kita harus rebutan, tapi untuk segalaa pikiran tetep nyatu, ga banyak berantem, banyaak bangeet kenangan yg walaupun cumaa sebentar ini yang bisaa kita kenangg terus. Pesan: abis KKN beres harus tetep adaaa ngumpul dikitt yaww jangan karna KKN udah kitaa juga udaah, selamaat abis inii mam rampus dan geprek dede lagiwww gaa menikmati masakaan ibuu 🥹🫶"
         },
         {
-          number: "09",
-          photo: "foto-kkn-09.jpg",
-          name: "Reisa Aura Fanissa",
-          role: "Divisi Konsumsi",
-          major: "Ilmu Politik",
-          origin: "Puspahiang, Kab. Tasikmalaya",
-          message:
-            "Kesan: Senang bertemu kalian yang selalu kompak terutama di pembagian wc, love you dari ibu. Pesan: jangan lupa makan, no no geprek mulu yaa"
+          "number": "05",
+          "photo": "foto-kkn-05.jpg",
+          "name": "Isha Alfitriani",
+          "role": "Bendahara I",
+          "major": "Sistem Informasi",
+          "origin": "Indihiang, Kota Tasikmalaya",
+          "message": "Pesan kesan dari aku, pertama-tama jujur awalnya deg-degan banget, takut nggak bisa nyambung sama kalian. Eh, makin ke sini malah ngerasa kita tuh saling melengkapi. Pokoknya seru banget bareng kalian! Buat Ibu Konsum, makasih udah masakin makanan yang enak-enak sampai timbangan aku ikutan naik. Lopyu, Bu! 🤍 Buat Ratna, tolong ya itu alarm \"pukupu pawpaw\"-nya dikondisikan, hmmm. 😌 Dan Luyubakti... sejuk dan seru, tapi ya gitu deh, ytta. 👀 Makasih semuanya, Sukses selalu all!"
         },
         {
-          number: "10",
-          photo: "foto-kkn-10.jpg",
-          name: "Ridhwan Fauzi Almalik",
-          role: "Divisi Deklog",
-          major: "Informatika",
-          origin: "Rajapolah, Kab. Tasikmalaya",
-          message:
-            "Terimakasih telah menemani saya saat KKN"
-        },
-        {
-          number: "11",
-          photo: "foto-kkn-11.jpg",
-          name: "Muhammad Hilmi Fauzi Solihin",
-          role: "Divisi Deklog",
-          major: "Pendidikan Sejarah",
-          origin: "Purbaratu, Kota Tasikmalaya",
-          message:
-            "Kesan: KKN di Desa Luyubakti ini merupakan tempat KKN yang telah saya bayangkan selama ini seperti susah air, posko yang terpencil di tengah hutan, hingga terbatasnya akses jalan. namun ada satu hal yang diluar pikiran saya, yaitu soal makan. yang saya bayangkan sedari awal mengenai makan saat kkn ini sangat terbatas, ternyata soal makan sangat tercukupi bahkan sangat maksimal. sepertinya gizi kami sangat cukup sekali soal makan hingga beberapa orang di kelompok kami ada yang nambah berat badannya. jadi terimakasih banyak kepada reisa sebagai chef terbaik sejagat raya karena telah menyajikan menu yang sangat bervariatif setiap harinya dan tentunya sangat enak sekali. Pesan: Semoga kita bisa bertemu kembali setelah kkn ini selesai, bisa bercanda kembali seperti 25 hari kita bersama, dan bisa juga kembali ke Desa Luyubakti untuk merasakan buah manggis yang telah di janjikan oleh enin sang godmother"
-        },
-        {
-          number: "12",
-          photo: "foto-kkn-12.jpg",
-          name: "Ryan Alviansyah",
-          role: "Divisi Deklog",
-          major: "Pendidikan Geografi",
-          origin: "Ciamis, Kab. Ciamis",
-          message:
-            "KKN di Luyubakti Rasanya terlalu banyak cerita untuk diungkapkan dengan kata-kata. Senang, susah, capek, semuanya kita lewati dan jadi kenangan tersendiri, dari medan jalanan yang sulit, susah air, sampai makanan yang madep pican. Semua jadi pengalaman seru yang akan terus dikenang. Semoga Luyubakti semakin maju dan silaturahmi kita tetap terjaga walaupun KKN telah selesai. Terima kasih untuk semua kenangannya dan semoga kita semua sukses dengan jalan masing-masing!"
+          "number": "06",
+          "photo": "foto-kkn-06.jpg",
+          "name": "Asti Hamidah",
+          "role": "Bendahara II",
+          "major": "Pendidikan Masyarakat",
+          "origin": "Garut, Garut Kota",
+          "message": "Kesan: Sebagai anak kos yang selalu sendirian seneng banget ketemu sama kalian tiap hari ada aja yang diketawain, after kkn selamat menikmati wc yang ga berebut itu lopyuu all, sayang kalian banyak banyak Pesan: tetep bangun pagii yaa😋"
         }
       ]
     },
 
-    // 27e. ANGGOTA KKN 99 (BAGIAN 3/3) - 13–18
     {
-      id: "kkn-anggota-3",
-      type: "kkn-members",
-      chapterId: "dokumentasi",
-      category: "KKN 99 Luyubakti",
-      subLabel: "Bab 07 • Profil Anggota KKN 99 (Bagian 3 dari 3 • 13–18)",
-      left: {
-        theme: "forest",
-        eyebrow: "Anggota 13–18 • Desember 2026",
-        title: "Tim KKN 99 Luyubakti",
-        summary:
-          "Profil enam anggota terakhir (13–18) dari KKN 99 Universitas Siliwangi. Untuk mengganti foto, letakkan berkas foto-kkn-01.jpg hingga foto-kkn-18.jpg di folder proyek.",
-        bigStat: {
-          label: "Halaman Anggota",
-          value: "13–18",
-          caption: "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
+      "id": "kkn-anggota-3",
+      "type": "kkn-members",
+      "chapterId": "dokumentasi",
+      "category": "KKN 99 Luyubakti",
+      "subLabel": "Bab 07 • Profil Anggota KKN 99 (Bagian 3 dari 5 • 07-10)",
+      "left": {
+        "theme": "forest",
+        "eyebrow": "Anggota 07-10 • Desember 2026",
+        "title": "Tim KKN 99 Luyubakti",
+        "summary": "Profil anggota KKN 99 Universitas Siliwangi (07-10) meliputi foto, nama, jabatan, jurusan, asal daerah, serta pesan dan kesan selama mengabdi di Desa Luyubakti.",
+        "bigStat": {
+          "label": "Halaman Anggota",
+          "value": "07-10",
+          "caption": "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
         }
       },
-      members: [
+      "members": [
         {
-          number: "13",
-          photo: "foto-kkn-13.jpg",
-          name: "Alvito Muhammad Nabil",
-          role: "[isi] Jabatan",
-          major: "Teknik Elektro",
-          origin: "Indihiang, Kota Tasikmalaya",
-          message:
-            "Kesan: banyak hal selama kkn yang ternyata sesuai ekspektasi, mulai dari posko yang dikelilingi hutan, susah air, jalanan gelap, jalan jelek, sampai listrik yang sering mati. tapi soal makan justru di luar ekspektasi. tadinya takut bakal susah makan karna lumayan picky eater, ternyata ada Ibu(fani) yang masakannya bisa menyesuaikan ke setiap orang. jadi soal makan mah aman pican. Pesan: senang bisa kenal dan ngelewatin semua cerita selama di luyubakti bersama kalian. semoga setelah kkn ini kita tetap bisa saling kenal, tetap komunikasi, dan nggak cuma jadi teman yang pernah tinggal bareng selama sebulan, good luck guys."
+          "number": "07",
+          "photo": "foto-kkn-07.jpg",
+          "name": "Nida Rahma Aulia",
+          "role": "Divisi Acara",
+          "major": "Ekonomi Syariah",
+          "origin": "Tasikmalaya",
+          "message": "Kesan: banyak suka, cerita, dan kenangan yang pastinya akan selalu diingat. Pesan: Semoga apa yang udah kita lakuin selama KKN, bisa memberikan manfaat."
         },
         {
-          number: "14",
-          photo: "foto-kkn-14.jpg",
-          name: "Nabila Sakila Putri",
-          role: "[isi] Jabatan",
-          major: "Pendidikan Jasmani",
-          origin: "Ciamis",
-          message:
-            "Kesan: terimakasih untuk setiap tawa diruang tengah posko, 25 hari tinggal satu atap bareng, kalian menjadi pengalaman paling berharga selama kuliah. Pesan: tetap jaga kekompakan ini sampai kapanpun, semoga semua urusan perkuliahan dan masa depan kita dimudahkan, sampai jumpa di puncak kesuksesan masing-masing"
+          "number": "08",
+          "photo": "foto-kkn-08.jpg",
+          "name": "Ratna Pitriani Indah",
+          "role": "Divisi Acara",
+          "major": "Gizi",
+          "origin": "Sukabumi",
+          "message": "Kesan: KKN bukan sekadar program kerja, tetapi tentang bertemu orang baru, belajar saling memahami, dan bertumbuh bersama. Di satu rumah yang sama, setiap tawa, lelah, dan cerita akan selalu punya tempat tersendiri. Kita datang dengan latar belakang dan kebiasaan yang berbeda, lalu perlahan belajar menjadi satu keluarga. Terima kasih banyak atas semua kebersamaan yang telah terjalin selama masa KKN ini. Pesan: Terima kasih kepada perangkat desa dan masyarakat Desa Luyubakti yang telah menerima kami dengan baik. Semoga kebersamaan dan program kerja yang telah dijalankan bermanfaat bagi kami maupun Desa Luyubakti. Jarak boleh memisahkan, tetapi kenangan jangan sampai terlupakan."
         },
         {
-          number: "15",
-          photo: "foto-kkn-15.jpg",
-          name: "Ratna Pitriani Indah",
-          role: "[isi] Jabatan",
-          major: "Gizi",
-          origin: "Sukabumi",
-          message: "[isi] Pesan & kesan"
+          "number": "09",
+          "photo": "foto-kkn-09.jpg",
+          "name": "Syahran Ramdhani",
+          "role": "Divisi Acara",
+          "major": "Gizi",
+          "origin": "Ciamis",
+          "message": "Kesan: Selama mengikuti KKN banyak sekali pengalaman dan pelajaran yang sangat berharga, mulai dari belajar beradaptasi di lingkungan baru, mengenal masyarakat dengan berbagai karakter, bekerja sama dengan teman teman 99 yang sebelumnya belum kenal, hingga belajar menghadapi berbagai tantangan selama menjalankan proker. Banyak cerita, tawa, lelah serta yang pastinya akan menjadi pengalaman berharga yang sulit dilupakan. Pesan: Untuk teman teman seperjuangan 99, Rafi, Syahal, Wina, Cancan, Asti, Isha, Ratna, Nida, Elisa, Suci, Ryan, Hilmi, Ridwhan, Vito, Pirani, Nabila, Fani, trimaakasii atas kerjasama, kebersamaan dan segala cerita yang telah diberikan selama KKN, semoga silaturahmi kita tidak terhenti sampe kegiatan KKN ini selesai, tetap jaga komunikasi, kekompakan dan rasa kekeluargaan yang sudah terbangun. SEE U ON TOP GAESSSSS."
         },
         {
-          number: "16",
-          photo: "foto-kkn-16.jpg",
-          name: "Suci Lestary",
-          role: "[isi] Jabatan",
-          major: "Pendidikan Bahasa Indonesia",
-          origin: "Ciamis",
-          message:
-            "Bersama kalian, hari-hari KKN terasa seindah langit senja, yang hangatnya membuat hati ingin tinggal lebih lama. Terima kasih banyak telah menjadi partner terbaik, teman berbagi tawa saat hari terasa cerah, sekaligus bahu untuk bersandar saat lelah melanda. Ketika langkah mulai ragu, selalu ada tangan yang setia menggenggam dan menguatkan. Kita datang sebagai orang asing dengan mimpi masing-masing, lalu perlahan menjelma menjadi keluarga. Obrolan hingga larut malam dan makan bersama yang sederhana kini terasa begitu berharga untuk dikenang. Meski nanti jalan kita berbeda, biarlah cerita ini tetap hidup di hati, seperti bunga tak pernah layu yang harumnya selalu membawa kita pulang pada kenangan terindah."
+          "number": "10",
+          "photo": "foto-kkn-10.jpg",
+          "name": "Elisya Gustina",
+          "role": "Divisi Humas",
+          "major": "Pendidikan Fisika",
+          "origin": "Tasikmalaya",
+          "message": "Kesan: KKN kali ini benar-benar pengalaman yang seru karena sukses bikin aku terbiasa bangun subuh cuma demi mencari masjid untuk mandi. Selain itu, rutinitas di posko juga menyelamatkan pola makanku yang tadinya sering skip seharian karena malas, kini jadi disiplin makan dua kali sehari. Ternyata, hal-hal sederhana dan perjuangan kecil seperti ini yang justru paling bikin kangen. Pesan: Buat teman-teman kelompok, terima kasih sudah saling mengingatkan untuk makan dan selalu sabar antre mandi pagi. Semoga silaturahmi kita tetap awet dan kita bisa kumpul lagi dalam kondisi yang sudah sama-sama sukses. Jangan lupa tetap jaga pola hidup sehatnya ya, jangan balik mager lagi!"
+        }
+      ]
+    },
+
+    {
+      "id": "kkn-anggota-4",
+      "type": "kkn-members",
+      "chapterId": "dokumentasi",
+      "category": "KKN 99 Luyubakti",
+      "subLabel": "Bab 07 • Profil Anggota KKN 99 (Bagian 4 dari 5 • 11-14)",
+      "left": {
+        "theme": "forest",
+        "eyebrow": "Anggota 11-14 • Desember 2026",
+        "title": "Tim KKN 99 Luyubakti",
+        "summary": "Profil anggota KKN 99 Universitas Siliwangi (11-14) meliputi foto, nama, jabatan, jurusan, asal daerah, serta pesan dan kesan selama mengabdi di Desa Luyubakti.",
+        "bigStat": {
+          "label": "Halaman Anggota",
+          "value": "11-14",
+          "caption": "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
+        }
+      },
+      "members": [
+        {
+          "number": "11",
+          "photo": "foto-kkn-11.jpg",
+          "name": "Suci Lestary",
+          "role": "Divisi Humas",
+          "major": "Pendidikan Bahasa Indonesia",
+          "origin": "Ciamis",
+          "message": "Bersama kalian, hari-hari KKN terasa seindah langit senja, yang hangatnya membuat hati ingin tinggal lebih lama. Terima kasih banyak telah menjadi partner terbaik, teman berbagi tawa saat hari terasa cerah, sekaligus bahu untuk bersandar saat lelah melanda. Ketika langkah mulai ragu, selalu ada tangan yang setia menggenggam dan menguatkan. Kita datang sebagai orang asing dengan mimpi masing-masing, lalu perlahan menjelma menjadi keluarga. Obrolan hingga larut malam dan makan bersama yang sederhana kini terasa begitu berharga untuk dikenang. Meski nanti jalan kita berbeda, biarlah cerita ini tetap hidup di hati, seperti bunga tak pernah layu yang harumnya selalu membawa kita pulang pada kenangan terindah."
         },
         {
-          number: "17",
-          photo: "foto-kkn-17.jpg",
-          name: "Syahal Hibatullah",
-          role: "[isi] Jabatan",
-          major: "Pendidikan Jasmani",
-          origin: "Garut",
-          message: "[isi] Pesan & kesan"
+          "number": "12",
+          "photo": "foto-kkn-12.jpg",
+          "name": "Alvito Muhammad Nabil",
+          "role": "Divisi PDD",
+          "major": "Teknik Elektro",
+          "origin": "Indihiang, Kota Tasikmalaya",
+          "message": "Kesan: banyak hal selama kkn yang ternyata sesuai ekspektasi, mulai dari posko yang dikelilingi hutan, susah air, jalanan gelap, jalan jelek, sampai listrik yang sering mati. tapi soal makan justru di luar ekspektasi. tadinya takut bakal susah makan karna lumayan picky eater, ternyata ada Ibu(fani) yang masakannya bisa menyesuaikan ke setiap orang. jadi soal makan mah aman pican Pesan: senang bisa kenal dan ngelewatin semua cerita selama di luyubakti bersama kalian. semoga setelah kkn ini kita tetap bisa saling kenal, tetap komunikasi, dan nggak cuma jadi teman yang pernah tinggal bareng selama sebulan, good luck guys."
         },
         {
-          number: "18",
-          photo: "foto-kkn-18.jpg",
-          name: "Syahran Ramdhani",
-          role: "[isi] Jabatan",
-          major: "Gizi",
-          origin: "Ciamis",
-          message: "[isi] Pesan & kesan"
+          "number": "13",
+          "photo": "foto-kkn-13.jpg",
+          "name": "Nabila Sakila Putri",
+          "role": "Divisi PDD",
+          "major": "Pendidikan Jasmani",
+          "origin": "Ciamis",
+          "message": "Kesan: terimakasih untuk setiap tawa diruang tengah posko, 25 hari tinggal satu atap bareng, kalian menjadi pengalaman paling berharga selama kuliah Kesan: tetap jaga kekompakan ini sampai kapanpun, semoga semua urusan perkuliahan dan masa depan kita dimudahkan, sampai jumpa di puncak kesuksesan masing-masing"
+        },
+        {
+          "number": "14",
+          "photo": "foto-kkn-14.jpg",
+          "name": "Pirani Radiana Nuraini",
+          "role": "Divisi PDD",
+          "major": "Pendidikan Sejarah",
+          "origin": "Garut",
+          "message": "Kesan: pertama-tama aku ucapin terimakasih buat kalian temen² kkn desa luyubakti yang selama 25 hari ini menjadi bagian dari senang dan sedihnya hidup aku. seneng bisa kenal kalian, bisa ketawa setiap harinya kalo sama kalian, meskipun perkenalan kita terbatas dengan waktu yang singkat ini tapi banyak momen² yang emang gabisa dilupain. makasih juga buat ibu udah selalu bangun subuh buat masakin kita makanan yang enak setiap harinya, makasih buat kalian yang udah kerja keras di program kerja yang kata orang lain terlalu banyak tapi semoga bermanfaat buat warga luyubakti dan kita semua. Pesan: kalo kkn kita udah beres jangan lupa luangin waktu biar kita bisa kumpul² lagi, bisa bikin konten lagi, kalo ketemu dijalan jangan lupa sapa yak, lopyuu oll."
+        }
+      ]
+    },
+
+    {
+      "id": "kkn-anggota-5",
+      "type": "kkn-members",
+      "chapterId": "dokumentasi",
+      "category": "KKN 99 Luyubakti",
+      "subLabel": "Bab 07 • Profil Anggota KKN 99 (Bagian 5 dari 5 • 15-18)",
+      "left": {
+        "theme": "forest",
+        "eyebrow": "Anggota 15-18 • Desember 2026",
+        "title": "Tim KKN 99 Luyubakti",
+        "summary": "Profil anggota KKN 99 Universitas Siliwangi (15-18) meliputi foto, nama, jabatan, jurusan, asal daerah, serta pesan dan kesan selama mengabdi di Desa Luyubakti.",
+        "bigStat": {
+          "label": "Halaman Anggota",
+          "value": "15-18",
+          "caption": "Dari total 18 anggota KKN 99 Desa Luyubakti (Desember 2026)."
+        }
+      },
+      "members": [
+        {
+          "number": "15",
+          "photo": "foto-kkn-15.jpg",
+          "name": "Reisa Aura Fanissa",
+          "role": "Divisi Konsumsi",
+          "major": "Ilmu Politik",
+          "origin": "Puspahiang, Kab. Tasikmalaya",
+          "message": "Kesan: Senang bertemu kalian yang selalu kompak terutama di pembagian wc, love you dari ibu Pesan: jangan lupa makan, no no geprek mulu yaa"
+        },
+        {
+          "number": "16",
+          "photo": "foto-kkn-16.jpg",
+          "name": "Muhammad Hilmi Fauzi Solihin",
+          "role": "Divisi Deklog",
+          "major": "Pendidikan Sejarah",
+          "origin": "Purbaratu, Kota Tasikmalaya",
+          "message": "Kesan: KKN di Desa Luyubakti ini memberikan banyak pelajaran tentang pentingnya air, jalan, hingga cahaya. disini kami belajar untuk bisa menghargai hal yang kita mudah dapatkan di rumah. keterbatasan - keterbatasan tersebut memberikan dampak positif salah satunya kita bisa lebih dekat satu sama lain. kita lebih banyak ngobrol satu sama lain, bercanda bersama dan banyak hal positif lainnya. jadi terimakasih banyak buat teman2 karena memberikan memori yang sangat berarti bagi saya yang tidak akan pernah saya lupakan. Pesan: Semoga kita bisa bertemu kembali setelah kkn ini selesai, bisa bercanda kembali seperti 25 hari kita bersama, serta bisa juga kembali ke Desa Luyubakti untuk merasakan buah manggis, durian, dan semua buah yang belum matang di Luyubakti"
+        },
+        {
+          "number": "17",
+          "photo": "foto-kkn-17.jpg",
+          "name": "Ridhwan Fauzi Almalik",
+          "role": "Divisi Deklog",
+          "major": "Informatika",
+          "origin": "Rajapolah, Kab. Tasikmalaya",
+          "message": "Terimakasih telah menemani saya saat KKN"
+        },
+        {
+          "number": "18",
+          "photo": "foto-kkn-18.jpg",
+          "name": "Ryan Alviansyah",
+          "role": "Divisi Deklog",
+          "major": "Pendidikan Geografi",
+          "origin": "Ciamis, Kab. Ciamis",
+          "message": "KKN di Luyubakti Rasanya terlalu banyak cerita untuk diungkapkan dengan kata-kata. Senang, susah, capek, semuanya kita lewati dan jadi kenangan tersendiri, dari medan jalanan yang sulit, susah air, sampai makanan yang madep pican. Semua jadi pengalaman seru yang akan terus dikenang. Semoga Luyubakti semakin maju dan silaturahmi kita tetap terjaga walaupun KKN telah selesai. Terima kasih untuk semua kenangannya dan semoga kita semua sukses dengan jalan masing-masing!"
         }
       ]
     },
