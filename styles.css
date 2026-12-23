@@ -3180,10 +3180,40 @@ body:not(.highlight-isi) .isi-tag {
   border-top: 2px solid #0f2d59;
   background: #ffffff;
   box-shadow: none;
+  padding: 7px 9px !important;
+  gap: 10px !important;
 }
 
 .kkn-member-photo--split {
   border-radius: 0;
+  width: 96px !important;
+  min-width: 96px !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4 !important;
+  align-self: flex-start !important;
+}
+
+.kkn-member-info--split {
+  gap: 1px !important;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.kkn-member-name--split {
+  font-size: 0.78rem !important;
+  line-height: 1.15 !important;
+}
+
+.kkn-member-row--split {
+  font-size: 0.62rem !important;
+  line-height: 1.2 !important;
+}
+
+.kkn-member-msg--split {
+  font-size: 0.535rem !important;
+  line-height: 1.19 !important;
+  margin-top: 2px !important;
+  color: #36475e !important;
 }
 
 /* Gallery 2x3 Editorial Cards */
