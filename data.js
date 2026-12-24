@@ -1802,57 +1802,30 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 27d. DOKUMENTASI TAMBAHAN - KOLASE FULL FOTO (SPREAD 1/2)
+    // 27d. DOKUMENTASI TAMBAHAN - KOLASE FULL FOTO (1 SPREAD)
     {
-      id: "dokumentasi-kolase-1",
+      id: "dokumentasi-kolase",
       type: "collage",
       chapterId: "dokumentasi",
       category: "Dokumentasi Tambahan",
-      title: "Kolase Dokumentasi 1",
+      title: "Dokumentasi Tambahan",
       leftVariant: "a",
       rightVariant: "b",
       leftPhotos: [
-        { src: "foto-halaman-05-1.jpg", alt: "Panorama alam Desa Luyubakti" },
-        { src: "foto-halaman-30-1.jpg", alt: "Lapangan Kp. Cimedang" },
-        { src: "foto-halaman-05-3.jpg", alt: "Pengajian bulanan warga" },
-        { src: "foto-halaman-05-2.jpg", alt: "Kerja bakti warga" },
-        { src: "foto-halaman-06.jpg", alt: "Pertemuan Tim KKN 99 dan perangkat desa", pos: "center 32%" },
-        { src: "foto-galeri-02.jpg", alt: "Kegiatan EDUKARA SDN Bunisari" }
+        { src: "foto-tambahan-01.jpg", alt: "Dokumentasi tambahan 01" },
+        { src: "foto-tambahan-02.jpg", alt: "Dokumentasi tambahan 02" },
+        { src: "foto-tambahan-03.jpg", alt: "Dokumentasi tambahan 03" },
+        { src: "foto-tambahan-04.jpg", alt: "Dokumentasi tambahan 04" },
+        { src: "foto-tambahan-05.jpg", alt: "Dokumentasi tambahan 05" },
+        { src: "foto-tambahan-06.jpg", alt: "Dokumentasi tambahan 06" }
       ],
       rightPhotos: [
-        { src: "foto-kkn-bersama.jpg", alt: "Foto bersama Tim KKN 99 Luyubakti" },
-        { src: "foto-galeri-06.jpg", alt: "Senam bersama ibu-ibu kader Dangdeur", pos: "center 55%" },
-        { src: "foto-galeri-05.jpg", alt: "Pelayanan kesehatan Posyandu Legok Kapol" },
-        { src: "foto-halaman-05-4.jpg", alt: "Acara Desa Luyubakti" },
-        { src: "foto-halaman-29.jpg", alt: "Masjid Desa Luyubakti" },
-        { src: "foto-halaman-30-2.jpg", alt: "Lapangan Kp. Cilangkap" }
-      ]
-    },
-
-    // 27e. DOKUMENTASI TAMBAHAN - KOLASE FULL FOTO (SPREAD 2/2)
-    {
-      id: "dokumentasi-kolase-2",
-      type: "collage",
-      chapterId: "dokumentasi",
-      category: "Dokumentasi Tambahan",
-      title: "Kolase Dokumentasi 2",
-      leftVariant: "c",
-      rightVariant: "d",
-      leftPhotos: [
-        { src: "foto-halaman-23-2.jpg", alt: "Keripik dan Sale Bu Eti C3", pos: "center 28%" },
-        { src: "foto-halaman-21-1.jpg", alt: "Pengolahan picung" },
-        { src: "foto-halaman-21-2.jpg", alt: "Pengolahan kayu" },
-        { src: "foto-halaman-23-1.jpg", alt: "Keripik Warta Jaya", pos: "center 40%" },
-        { src: "foto-halaman-24.jpg", alt: "Camilan Moring Ibu Suryatin", pos: "center 68%" },
-        { src: "foto-umkm-keripik-sirkam.jpg", alt: "Keripik Sirkam Jawerku" }
-      ],
-      rightPhotos: [
-        { src: "foto-halaman-26.jpg", alt: "Opak Ibu Suryani" },
-        { src: "foto-halaman-22.jpg", alt: "Peternakan ayam pejantan" },
-        { src: "foto-halaman-25.jpg", alt: "Opak Ibu Rodiyah" },
-        { src: "foto-halaman-07.jpg", alt: "Perangkat Desa Luyubakti" },
-        { src: "foto-halaman-11.jpg", alt: "SDN Mulyasari" },
-        { src: "foto-halaman-12.jpg", alt: "SDN Bunisari" }
+        { src: "foto-tambahan-07.jpg", alt: "Dokumentasi tambahan 07" },
+        { src: "foto-tambahan-08.jpg", alt: "Dokumentasi tambahan 08" },
+        { src: "foto-tambahan-09.jpg", alt: "Dokumentasi tambahan 09" },
+        { src: "foto-tambahan-10.jpg", alt: "Dokumentasi tambahan 10" },
+        { src: "foto-tambahan-11.jpg", alt: "Dokumentasi tambahan 11" },
+        { src: "foto-tambahan-12.jpg", alt: "Dokumentasi tambahan 12" }
       ]
     },
 

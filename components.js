@@ -1016,7 +1016,21 @@ function renderCollageTiles(photos) {
       const posStyle = p && p.pos ? ` style="object-position:${escapeHtml(p.pos)}"` : "";
       return `
         <div class="collage-tile collage-tile--${idx + 1}">
-          <img class="collage-img" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${posStyle} />
+          <div class="collage-placeholder" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <circle cx="8.5" cy="10.5" r="1.5"></circle>
+              <path d="M21 16l-5-5L5 19"></path>
+            </svg>
+            <code>${escapeHtml(src)}</code>
+          </div>
+          <img
+            class="collage-img"
+            src="${escapeHtml(src)}"
+            alt="${escapeHtml(alt)}"${posStyle}
+            onload="if(this.parentElement){this.parentElement.classList.add('has-photo');}"
+            onerror="this.remove();"
+          />
         </div>`;
     })
     .join("");
