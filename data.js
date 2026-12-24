@@ -651,15 +651,15 @@ const FLIPBOOK_DATA = {
             "MTsS Al Hidayah Sindanglengo bernaung di bawah Kementerian Agama dan Yayasan Al-Hidayah Sindanglengo. Berlokasi satu kompleks bersama SMAS Al Hidayah Puspahiang dan PKBM Al-Hidayah dengan penanggung jawab operator Bapak Anwar.",
           facts: [
             { label: "Satu Kompleks Yayasan", value: "Bersama SMAS Al Hidayah Puspahiang & PKBM Al-Hidayah" },
-            { label: "Kepala Madrasah & Statistik", value: "Kepala Madrasah [isi] • Guru [isi] • Siswa [isi]" }
+            { label: "Kepala Madrasah & Statistik", value: "Kepala Madrasah: - • Guru: - • Siswa: -" }
           ],
           contactBox: [
             { label: "Alamat", value: "Jl. Cicanir, Kp. Sindanglengo RT 001/RW 001, Dusun Mulyasari, Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya, Jawa Barat", full: true },
             { label: "NPSN", value: "20278526" },
             { label: "Nomor Telepon", value: "0852-2313-4876 (kontak koordinasi satu yayasan)" },
-            { label: "Email", value: "[isi]" }
+            { label: "Email", value: "-" }
           ],
-          notes: "Data Kepala Madrasah, jumlah guru, jumlah siswa, dan email resmi perlu dikonfirmasi langsung ke sekolah terkait [isi]."
+          notes: "Data disajikan sesuai informasi yang tersedia saat pendataan."
         }
       ]
     },
@@ -781,10 +781,10 @@ const FLIPBOOK_DATA = {
             "Berada di pusat desa dekat Kantor Desa Luyubakti, tepatnya di Dusun Legok Kapol. Melayani pemeriksaan kesehatan dasar dan konsultasi warga Desa Luyubakti setiap hari di bawah penanganan petugas Matri Risman Suryadarma, A.Mk.",
           contactBox: [
             { label: "Alamat", value: "Kp. Legokkapol RT 006/002, Desa Luyubakti, Kec. Puspahiang", full: true },
-            { label: "Nomor Telepon", value: "[isi]" },
-            { label: "Jam Layanan", value: "Buka tiap hari (pukul [isi] WIB)" }
+            { label: "Nomor Telepon", value: "-" },
+            { label: "Jam Layanan", value: "Umum & KIA: Sen–Sab (08.00–14.00) • Imunisasi: Selasa (09.00–12.00) • Konseling Gizi: Kamis (10.00–12.00)", full: true }
           ],
-          notes: "Nomor telepon layanan dan jam buka rinci harian dapat ditambahkan bila diperlukan [isi]."
+          notes: "Tidak ada nomor telepon layanan resmi. Layanan meliputi Pemeriksaan Umum & KIA, Imunisasi Rutin, serta Konseling Gizi."
         }
       ]
     },
@@ -835,7 +835,7 @@ const FLIPBOOK_DATA = {
             { label: "Layanan", value: "Penimbangan Balita, Imunisasi, PMT, Lansia" },
             { label: "Jumlah Kader", value: "5 orang / unit Posyandu" }
           ],
-          notes: "Konfirmasi Bidan Desa: perbedaan jumlah unit SK (6) dan titik lapangan (7) karena di dusun yang sama terdapat dua tempat Posyandu, tetapi yang terdata di SK hanya salah satu saja. Foto Posyandu Legok Kapol belum tersedia [isi]."
+          notes: "Konfirmasi Bidan Desa: perbedaan jumlah unit SK (6) dan titik lapangan (7) karena di dusun yang sama terdapat dua tempat Posyandu, tetapi yang terdata di SK hanya salah satu saja. Seluruh 7 foto titik Posyandu telah terpasang."
         }
       ]
     },
@@ -1399,9 +1399,9 @@ const FLIPBOOK_DATA = {
             "Desa Luyubakti memiliki dua lapang sepak bola yang berlokasi di Kampung Cimedang dan Kampung Cilangkap untuk mendukung kegiatan olahraga dan kemasyarakatan.",
           contactBox: [
             { label: "Alamat", value: "Kp. Cimedang & Kp. Cilangkap, Desa Luyubakti" },
-            { label: "Pengelola", value: "Pemerintah Desa / Karang Taruna [isi]" }
+            { label: "Pengelola", value: "-" }
           ],
-          notes: "Kondisi rinci lapangan dan fasilitas penunjang dapat dilengkapi kemudian [isi]."
+          notes: "Dua lapang sepak bola aktif digunakan untuk kegiatan olahraga, upacara, dan acara kemasyarakatan warga."
         }
       ]
     },
@@ -1460,39 +1460,45 @@ const FLIPBOOK_DATA = {
         highlights: [
           { label: "Tata Letak", value: "Grid 2 × 3 (6 Foto Utama)" },
           { label: "Format Disarankan", value: "JPG / PNG Lanskap" },
-          { label: "Kelengkapan", value: "Judul, Keterangan & Tanggal [isi]" }
+          { label: "Kelengkapan", value: "Judul, Keterangan & Tanggal" }
         ]
       },
       photos: [
         {
           number: "Foto 01",
-          caption: "[isi] Tampak depan Kantor Desa Luyubakti dan suasana pelayanan warga.",
-          date: "[isi] Desember 2026"
+          image: "foto-halaman-28.jpg",
+          caption: "Tampak depan Kantor Desa Luyubakti sebagai pusat pelayanan warga.",
+          date: "Desember 2026"
         },
         {
           number: "Foto 02",
-          caption: "[isi] Kegiatan belajar mengajar di lembaga pendidikan Desa Luyubakti (SD/SMP/MTs/SMA).",
-          date: "[isi] Desember 2026"
+          image: "foto-galeri-02.jpg",
+          caption: "Kegiatan belajar mengajar di SDN Bunisari dengan tema EDUKARA.",
+          date: "17 Desember 2026"
         },
         {
           number: "Foto 03",
-          caption: "[isi] Aktivitas pengolahan picung atau pengolahan kayu oleh pelaku UMKM lokal.",
+          image: "foto-galeri-03.jpg",
+          caption: "Aktivitas pengolahan picung oleh pelaku UMKM lokal.",
           date: "11 Desember 2026"
         },
         {
           number: "Foto 04",
-          caption: "[isi] Proses produksi keripik, camilan aci (moring), dan opak ketan tradisional.",
+          image: "foto-galeri-04.jpg",
+          caption: "Proses produksi keripik, camilan, dan opak ketan tradisional.",
           date: "11 Desember 2026"
         },
         {
           number: "Foto 05",
-          caption: "[isi] Kegiatan pelayanan kesehatan warga atau gotong royong fasilitas desa.",
-          date: "[isi] 2026"
+          image: "foto-galeri-05.jpg",
+          caption: "Kegiatan pelayanan kesehatan di Posyandu Legok Kapol.",
+          date: "12 Desember 2026"
         },
         {
           number: "Foto 06",
-          caption: "[isi] Panorama alam, perkebunan, atau kegiatan masyarakat Desa Luyubakti.",
-          date: "[isi] 2026"
+          image: "foto-galeri-06.jpg",
+          caption: "Kegiatan senam bersama ibu-ibu kader Dangdeur.",
+          date: "19 Desember 2026"
         }
       ]
     },
@@ -1521,10 +1527,10 @@ const FLIPBOOK_DATA = {
       groupPhoto: {
         image: "foto-kkn-bersama.jpg",
         title: "Foto Bersama Peserta KKN 99 Luyubakti",
-        caption: "[isi] Foto bersama seluruh 18 anggota KKN 99 Universitas Siliwangi di Desa Luyubakti, Kecamatan Puspahiang, Kabupaten Tasikmalaya.",
+        caption: "Foto bersama seluruh 18 anggota KKN 99 Universitas Siliwangi di Desa Luyubakti, Kecamatan Puspahiang, Kabupaten Tasikmalaya.",
         date: "Desember 2026",
         location: "Desa Luyubakti, Kec. Puspahiang",
-        note: "Letakkan berkas foto-kkn-bersama.jpg di folder yang sama dengan index.html agar foto utama tampil otomatis. Halaman berikutnya memuat profil 18 anggota (5 halaman: 1×2 pimpinan + 4×4 anggota agar setiap pesan terbaca jelas)."
+        note: "Halaman berikutnya memuat profil lengkap 18 anggota KKN 99 (5 halaman: 1×2 pimpinan dan 4×4 anggota agar setiap pesan dan kesan terbaca jelas)."
       }
     },
 

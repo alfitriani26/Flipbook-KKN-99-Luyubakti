@@ -790,7 +790,7 @@ function renderGalleryBody(page) {
         .map((photo) => {
           const mediaHtml = photo.image
             ? `<div class="photo-media">
-                <img class="photo-img" src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.caption || photo.number || "Foto dokumentasi")}" loading="lazy" />
+                <img class="photo-img" src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.caption || photo.number || "Foto dokumentasi")}" />
               </div>`
             : `<div class="photo-placeholder">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -893,7 +893,7 @@ const PAGE_PHOTO_SLOTS = {
     { file: "foto-halaman-05-3.jpg", caption: "Pengajian bulanan" },
     { file: "foto-halaman-05-4.jpg", caption: "Acara desa" }
   ],
-  "sejarah": { file: "foto-halaman-06.jpg", caption: "Jejak sejarah & tokoh pendiri Desa Luyubakti" },
+  "sejarah": { file: "foto-halaman-06.jpg", caption: "Pertemuan pertama Tim KKN 99 dengan perangkat desa" },
   "sejarah-2": { file: "foto-halaman-07.jpg", caption: "Dokumentasi kepemimpinan Desa Luyubakti" },
   "pendidikan-paud": { file: "foto-halaman-08.jpg", caption: "PAUD Nurul Iman" },
   "pendidikan-tk": { file: "foto-halaman-09.jpg", caption: "TK As-Salam & RA Desa Luyubakti" },
@@ -911,7 +911,8 @@ const PAGE_PHOTO_SLOTS = {
     { file: "foto-halaman-18-3.jpg", caption: "Dangdeur" },
     { file: "foto-halaman-18-4.jpg", caption: "Cicanir" },
     { file: "foto-halaman-18-5.jpg", caption: "Bunisari" },
-    { file: "foto-halaman-18-6.jpg", caption: "Cikuya Girang" }
+    { file: "foto-halaman-18-6.jpg", caption: "Cikuya Girang" },
+    { file: "foto-halaman-18-7.jpg", caption: "Legok Kapol" }
   ],
   "umkm-kelompok-1a": [
     { file: "foto-halaman-21-1.jpg", caption: "Pengolahan picung" },
@@ -928,7 +929,10 @@ const PAGE_PHOTO_SLOTS = {
   "umkm-kelompok-2b-2": { file: "foto-halaman-26.jpg", caption: "Opak Ibu Suryani" },
   "fasilitas-kantor": { file: "foto-halaman-28.jpg", caption: "Kantor Desa Luyubakti" },
   "fasilitas-masjid": { file: "foto-halaman-29.jpg", caption: "Masjid & sarana ibadah Desa Luyubakti" },
-  "fasilitas-lapangan": { file: "foto-halaman-30.jpg", caption: "Lapang Sepak Bola Desa Luyubakti" },
+  "fasilitas-lapangan": [
+    { file: "foto-halaman-30-1.jpg", caption: "Lapang Kp. Cimedang" },
+    { file: "foto-halaman-30-2.jpg", caption: "Lapang Kp. Cilangkap" }
+  ],
   "fasilitas-pasar": { file: "foto-halaman-31.jpg", caption: "Balai Pertemuan & fasilitas umum desa" },
   "dokumentasi": { file: "foto-halaman-32.jpg", caption: "Galeri Foto Desa Luyubakti" }
 };
@@ -936,7 +940,7 @@ const PAGE_PHOTO_SLOTS = {
 const PAGE_PHOTO_STYLES = {
   "profil-umum": "photo-style--bleed",
   "fasilitas-kantor": "photo-style--bleed",
-  "fasilitas-lapangan": "photo-style--bleed",
+  "fasilitas-lapangan": "photo-style--stagger",
   "fasilitas-pasar": "photo-style--bleed",
   "sejarah": "photo-style--arch",
   "sejarah-2": "photo-style--arch",
@@ -994,9 +998,11 @@ function renderPagePhotoSlot(page) {
     const gridClass =
       slot.length === 4
         ? "page-photo-grid-4"
-        : slot.length > 2
-          ? "page-photo-grid-6"
-          : `page-photo-duo ${styleClass}`;
+        : slot.length > 6
+          ? "page-photo-grid-7"
+          : slot.length > 2
+            ? "page-photo-grid-6"
+            : `page-photo-duo ${styleClass}`;
     return `<div class="${gridClass}">${slot.map((s) => renderSinglePhotoFigure(s)).join("")}</div>`;
   }
   return renderSinglePhotoFigure(slot, styleClass);
