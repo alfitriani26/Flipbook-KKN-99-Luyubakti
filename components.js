@@ -1008,6 +1008,43 @@ function renderPagePhotoSlot(page) {
   return renderSinglePhotoFigure(slot, styleClass);
 }
 
+function renderCollageTiles(photos) {
+  return (photos || [])
+    .map((p, idx) => {
+      const src = typeof p === "string" ? p : p.src;
+      const alt = typeof p === "string" ? `Dokumentasi ${idx + 1}` : (p.alt || `Dokumentasi ${idx + 1}`);
+      const posStyle = p && p.pos ? ` style="object-position:${escapeHtml(p.pos)}"` : "";
+      return `
+        <div class="collage-tile collage-tile--${idx + 1}">
+          <img class="collage-img" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${posStyle} />
+        </div>`;
+    })
+    .join("");
+}
+
+function renderCollageLeftHalf(page) {
+  const variant = escapeHtml(page.leftVariant || "a");
+  return `
+    <aside class="panel-left panel-collage panel-collage--left" aria-label="${escapeHtml(page.title || "Dokumentasi Tambahan")}">
+      <div class="collage-grid collage-grid--${variant}">
+        ${renderCollageTiles(page.leftPhotos)}
+      </div>
+    </aside>
+  `;
+}
+
+function renderCollageRightHalf(page, ctx) {
+  const variant = escapeHtml(page.rightVariant || "b");
+  return `
+    <section class="panel-right panel-collage panel-collage--right" aria-label="${escapeHtml(page.title || "Dokumentasi Tambahan")}">
+      <div class="collage-grid collage-grid--${variant}">
+        ${renderCollageTiles(page.rightPhotos)}
+      </div>
+      <span class="collage-page-pill page-marker">Halaman ${ctx.pageNumber} dari ${ctx.totalPages}</span>
+    </section>
+  `;
+}
+
 function renderRightPanel(page, ctx) {
   if (page.type === "cover") {
     return renderCoverRightHalf(page, ctx);
@@ -1017,6 +1054,9 @@ function renderRightPanel(page, ctx) {
   }
   if (page.type === "map") {
     return renderMapRightHalf(page, ctx);
+  }
+  if (page.type === "collage") {
+    return renderCollageRightHalf(page, ctx);
   }
 
   const rightExtraClass = page.type === "toc" ? "panel-right--toc" : "";
@@ -1050,6 +1090,9 @@ function renderLeftHalf(page) {
   }
   if (page.type === "map") {
     return renderMapLeftHalf(page);
+  }
+  if (page.type === "collage") {
+    return renderCollageLeftHalf(page);
   }
   if (page.type === "kkn-members") {
     return renderKknMembersLeftHalf(page);

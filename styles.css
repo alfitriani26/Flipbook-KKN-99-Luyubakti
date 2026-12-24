@@ -1967,6 +1967,148 @@ body:not(.highlight-isi) .isi-tag {
   line-height: 1.45;
 }
 
+.panel-left.panel-collage,
+.panel-right.panel-collage {
+  padding: 6px !important;
+  background: #ffffff !important;
+  overflow: hidden;
+  position: relative;
+}
+
+.panel-left.panel-collage {
+  padding-right: 3px !important;
+  border-right: none !important;
+}
+
+.panel-right.panel-collage {
+  padding-left: 3px !important;
+}
+
+.collage-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.collage-tile {
+  position: relative;
+  overflow: hidden;
+  background: #e6ecf4;
+  min-width: 0;
+  min-height: 0;
+}
+
+.collage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Variant A (Spread 1 Left) — 12x12 exact mosaic = 144 cells */
+.collage-grid--a .collage-tile--1 { grid-column: 1 / 8;  grid-row: 1 / 6; }
+.collage-grid--a .collage-tile--2 { grid-column: 8 / 13; grid-row: 1 / 7; }
+.collage-grid--a .collage-tile--3 { grid-column: 1 / 4;  grid-row: 6 / 10; }
+.collage-grid--a .collage-tile--4 { grid-column: 4 / 8;  grid-row: 6 / 10; }
+.collage-grid--a .collage-tile--5 { grid-column: 1 / 8;  grid-row: 10 / 13; }
+.collage-grid--a .collage-tile--6 { grid-column: 8 / 13; grid-row: 7 / 13; }
+
+/* Variant B (Spread 1 Right) — 12x12 exact mosaic = 144 cells */
+.collage-grid--b .collage-tile--1 { grid-column: 1 / 13; grid-row: 1 / 6; }
+.collage-grid--b .collage-tile--2 { grid-column: 1 / 5;  grid-row: 6 / 13; }
+.collage-grid--b .collage-tile--3 { grid-column: 5 / 9;  grid-row: 6 / 10; }
+.collage-grid--b .collage-tile--4 { grid-column: 9 / 13; grid-row: 6 / 9; }
+.collage-grid--b .collage-tile--5 { grid-column: 5 / 9;  grid-row: 10 / 13; }
+.collage-grid--b .collage-tile--6 { grid-column: 9 / 13; grid-row: 9 / 13; }
+
+/* Variant C (Spread 2 Left) — 12x12 exact mosaic, tall frames for portrait shots */
+.collage-grid--c .collage-tile--1 { grid-column: 1 / 6;  grid-row: 1 / 7; }
+.collage-grid--c .collage-tile--2 { grid-column: 6 / 13; grid-row: 1 / 5; }
+.collage-grid--c .collage-tile--3 { grid-column: 6 / 10; grid-row: 5 / 9; }
+.collage-grid--c .collage-tile--4 { grid-column: 10 / 13; grid-row: 5 / 13; }
+.collage-grid--c .collage-tile--5 { grid-column: 1 / 6;  grid-row: 7 / 13; }
+.collage-grid--c .collage-tile--6 { grid-column: 6 / 10; grid-row: 9 / 13; }
+
+/* Variant D (Spread 2 Right) — 12x12 exact mosaic = 144 cells */
+.collage-grid--d .collage-tile--1 { grid-column: 1 / 7;  grid-row: 1 / 5; }
+.collage-grid--d .collage-tile--2 { grid-column: 7 / 13; grid-row: 1 / 5; }
+.collage-grid--d .collage-tile--3 { grid-column: 1 / 5;  grid-row: 5 / 9; }
+.collage-grid--d .collage-tile--4 { grid-column: 5 / 13; grid-row: 5 / 9; }
+.collage-grid--d .collage-tile--5 { grid-column: 1 / 8;  grid-row: 9 / 13; }
+.collage-grid--d .collage-tile--6 { grid-column: 8 / 13; grid-row: 9 / 13; }
+
+.panel-collage .collage-page-pill,
+.panel-collage .collage-page-pill.page-marker {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  background: rgba(15, 45, 89, 0.78) !important;
+  color: #ffffff !important;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 10px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+@media screen and (max-width: 960px) {
+  .panel-left.panel-collage,
+  .panel-right.panel-collage {
+    padding: 6px !important;
+  }
+
+  .collage-grid {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: 165px;
+    gap: 6px;
+  }
+
+  .collage-grid .collage-tile {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .collage-grid--b .collage-tile--1,
+  .collage-grid--d .collage-tile--4 {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media print {
+  .print-sheet .panel-left.panel-collage,
+  .print-sheet .panel-right.panel-collage {
+    padding: 2mm !important;
+  }
+
+  .print-sheet .panel-left.panel-collage {
+    padding-right: 1mm !important;
+  }
+
+  .print-sheet .panel-right.panel-collage {
+    padding-left: 1mm !important;
+  }
+
+  .print-sheet .collage-grid {
+    gap: 1.5mm !important;
+    height: 100% !important;
+  }
+
+  .print-sheet .collage-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    filter: none !important;
+  }
+}
+
 /* Gallery 2x3 */
 .gallery-grid-2x3 {
   display: grid;
@@ -4939,10 +5081,12 @@ body:not(.highlight-isi) .isi-tag {
     height: 31mm !important;
   }
 
-  .print-sheet .photo-img {
+  .print-sheet .photo-img,
+  .print-sheet .collage-tile img.collage-img {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
+    filter: none !important;
   }
 
   .print-sheet .page-photo-img[src="foto-halaman-18-7.jpg"] {
