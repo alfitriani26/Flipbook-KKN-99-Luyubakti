@@ -2075,6 +2075,38 @@ body:not(.highlight-isi) .isi-tag {
 .collage-grid--d .collage-tile--5 { grid-column: 1 / 8;  grid-row: 9 / 13; }
 .collage-grid--d .collage-tile--6 { grid-column: 8 / 13; grid-row: 9 / 13; }
 
+/* Variant E (Left Page, 11 photos: 3L + 8P, 12x8 exact = 96 cells) */
+.collage-grid--e,
+.collage-grid--f {
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.collage-grid--e .collage-tile--1  { grid-column: 1 / 7;   grid-row: 1 / 3; }
+.collage-grid--e .collage-tile--2  { grid-column: 1 / 4;   grid-row: 3 / 5; }
+.collage-grid--e .collage-tile--3  { grid-column: 4 / 7;   grid-row: 3 / 5; }
+.collage-grid--e .collage-tile--4  { grid-column: 1 / 7;   grid-row: 5 / 7; }
+.collage-grid--e .collage-tile--5  { grid-column: 1 / 4;   grid-row: 7 / 9; }
+.collage-grid--e .collage-tile--6  { grid-column: 4 / 7;   grid-row: 7 / 9; }
+.collage-grid--e .collage-tile--7  { grid-column: 7 / 10;  grid-row: 1 / 4; }
+.collage-grid--e .collage-tile--8  { grid-column: 10 / 13; grid-row: 1 / 4; }
+.collage-grid--e .collage-tile--9  { grid-column: 7 / 13;  grid-row: 4 / 6; }
+.collage-grid--e .collage-tile--10 { grid-column: 7 / 10;  grid-row: 6 / 9; }
+.collage-grid--e .collage-tile--11 { grid-column: 10 / 13; grid-row: 6 / 9; }
+
+/* Variant F (Right Page, mirrored 11 photos: 3L + 8P, 12x8 exact = 96 cells) */
+.collage-grid--f .collage-tile--1  { grid-column: 1 / 4;   grid-row: 1 / 4; }
+.collage-grid--f .collage-tile--2  { grid-column: 4 / 7;   grid-row: 1 / 4; }
+.collage-grid--f .collage-tile--3  { grid-column: 1 / 7;   grid-row: 4 / 6; }
+.collage-grid--f .collage-tile--4  { grid-column: 1 / 4;   grid-row: 6 / 9; }
+.collage-grid--f .collage-tile--5  { grid-column: 4 / 7;   grid-row: 6 / 9; }
+.collage-grid--f .collage-tile--6  { grid-column: 7 / 13;  grid-row: 1 / 3; }
+.collage-grid--f .collage-tile--7  { grid-column: 7 / 10;  grid-row: 3 / 5; }
+.collage-grid--f .collage-tile--8  { grid-column: 10 / 13; grid-row: 3 / 5; }
+.collage-grid--f .collage-tile--9  { grid-column: 7 / 13;  grid-row: 5 / 7; }
+.collage-grid--f .collage-tile--10 { grid-column: 7 / 10;  grid-row: 7 / 9; }
+.collage-grid--f .collage-tile--11 { grid-column: 10 / 13; grid-row: 7 / 9; }
+
 .panel-collage .collage-page-pill,
 .panel-collage .collage-page-pill.page-marker {
   position: absolute;
@@ -2111,7 +2143,13 @@ body:not(.highlight-isi) .isi-tag {
   }
 
   .collage-grid--b .collage-tile--1,
-  .collage-grid--d .collage-tile--4 {
+  .collage-grid--d .collage-tile--4,
+  .collage-grid--e .collage-tile--1,
+  .collage-grid--e .collage-tile--4,
+  .collage-grid--e .collage-tile--9,
+  .collage-grid--f .collage-tile--3,
+  .collage-grid--f .collage-tile--6,
+  .collage-grid--f .collage-tile--9 {
     grid-column: 1 / -1 !important;
   }
 }

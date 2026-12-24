@@ -1802,30 +1802,40 @@ const FLIPBOOK_DATA = {
       ]
     },
 
-    // 27d. DOKUMENTASI TAMBAHAN - KOLASE FULL FOTO (1 SPREAD)
+    // 27d. DOKUMENTASI TAMBAHAN - KOLASE FULL FOTO (1 SPREAD, 22 FOTO)
     {
       id: "dokumentasi-kolase",
       type: "collage",
       chapterId: "dokumentasi",
       category: "Dokumentasi Tambahan",
       title: "Dokumentasi Tambahan",
-      leftVariant: "a",
-      rightVariant: "b",
+      leftVariant: "e",
+      rightVariant: "f",
       leftPhotos: [
         { src: "foto-tambahan-01.jpg", alt: "Dokumentasi tambahan 01" },
         { src: "foto-tambahan-02.jpg", alt: "Dokumentasi tambahan 02" },
         { src: "foto-tambahan-03.jpg", alt: "Dokumentasi tambahan 03" },
         { src: "foto-tambahan-04.jpg", alt: "Dokumentasi tambahan 04" },
         { src: "foto-tambahan-05.jpg", alt: "Dokumentasi tambahan 05" },
-        { src: "foto-tambahan-06.jpg", alt: "Dokumentasi tambahan 06" }
-      ],
-      rightPhotos: [
+        { src: "foto-tambahan-06.jpg", alt: "Dokumentasi tambahan 06" },
         { src: "foto-tambahan-07.jpg", alt: "Dokumentasi tambahan 07" },
         { src: "foto-tambahan-08.jpg", alt: "Dokumentasi tambahan 08" },
         { src: "foto-tambahan-09.jpg", alt: "Dokumentasi tambahan 09" },
-        { src: "foto-tambahan-10.jpg", alt: "Dokumentasi tambahan 10" },
-        { src: "foto-tambahan-11.jpg", alt: "Dokumentasi tambahan 11" },
-        { src: "foto-tambahan-12.jpg", alt: "Dokumentasi tambahan 12" }
+        { src: "foto-tambahan-10.jpg", alt: "Dokumentasi tambahan 10", pos: "center 75%" },
+        { src: "foto-tambahan-11.jpg", alt: "Dokumentasi tambahan 11" }
+      ],
+      rightPhotos: [
+        { src: "foto-tambahan-12.jpg", alt: "Dokumentasi tambahan 12" },
+        { src: "foto-tambahan-13.jpg", alt: "Dokumentasi tambahan 13" },
+        { src: "foto-tambahan-14.jpg", alt: "Dokumentasi tambahan 14", pos: "center 38%" },
+        { src: "foto-tambahan-15.jpg", alt: "Dokumentasi tambahan 15", pos: "center 72%" },
+        { src: "foto-tambahan-16.jpg", alt: "Dokumentasi tambahan 16", pos: "center 72%" },
+        { src: "foto-tambahan-17.jpg", alt: "Dokumentasi tambahan 17" },
+        { src: "foto-tambahan-18.jpg", alt: "Dokumentasi tambahan 18", pos: "center 68%" },
+        { src: "foto-tambahan-19.jpg", alt: "Dokumentasi tambahan 19", pos: "center 68%" },
+        { src: "foto-tambahan-20.jpg", alt: "Dokumentasi tambahan 20" },
+        { src: "foto-tambahan-21.jpg", alt: "Dokumentasi tambahan 21", pos: "center 68%" },
+        { src: "foto-tambahan-22.jpg", alt: "Dokumentasi tambahan 22", pos: "center 70%" }
       ]
     },
 
