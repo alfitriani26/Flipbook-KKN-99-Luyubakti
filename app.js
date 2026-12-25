@@ -46,6 +46,8 @@
   const btnHighlightIsi = document.getElementById("btn-highlight-isi");
   const isiCountPill = document.getElementById("isi-count-pill");
   const btnSound = document.getElementById("btn-sound");
+  const btnHudToggle = document.getElementById("btn-hud-toggle");
+  const hudPageChip = document.getElementById("hud-page-chip");
   const btnDownloadPdf = document.getElementById("btn-download-pdf");
   const printBook = document.getElementById("print-book");
 
@@ -318,6 +320,7 @@
             ? " (Kanan)"
             : "";
       bottomIndicator.textContent = `Hal. ${index + 1}${sideLabel} • ${activeLeafIdx + 1}/${totalLeaves}`;
+      if (hudPageChip) hudPageChip.textContent = `${activeLeafIdx + 1}/${totalLeaves}`;
     } else {
       btnPrev.disabled = index === 0;
       btnNext.disabled = index === totalPages - 1;
@@ -326,6 +329,7 @@
       const progressRatio = totalPages > 1 ? (index + 1) / totalPages : 1;
       progressFill.style.transform = `scaleX(${progressRatio})`;
       bottomIndicator.textContent = `Halaman ${index + 1} dari ${totalPages}`;
+      if (hudPageChip) hudPageChip.textContent = `${index + 1}/${totalPages}`;
     }
 
     pageSelect.value = String(index);
@@ -387,8 +391,10 @@
     const offsetY = (baseH * (userZoom - 1)) / 2;
     const effectiveScale = baseScale * userZoom;
 
-    // Single combined scale() on #book-viewport keeps text, photos & curl crisp at fixed book proportions
-    viewport.style.transform = `translate3d(${(centerShift + panX - offsetX).toFixed(1)}px, ${(panY - offsetY).toFixed(1)}px, 0) scale(${effectiveScale.toFixed(4)})`;
+    // Integer-snapped translation keeps text rock-steady with zero subpixel jitter during flips
+    const txPx = Math.round(centerShift + panX - offsetX);
+    const tyPx = Math.round(panY - offsetY);
+    viewport.style.transform = `translate3d(${txPx}px, ${tyPx}px, 0) scale(${effectiveScale.toFixed(4)})`;
     scaleWrap.classList.toggle("is-zoomed", zoomed);
     scaleWrap.classList.toggle("is-panning", isPanning && zoomed);
     if (btnZoomOut) {
@@ -983,6 +989,28 @@
       if (soundEnabled) playPageFlipSound("next");
     });
   }
+  // Collapsible HUD (topbar + bottombar) — default CLOSED on both desktop and mobile
+  function setHudOpen(open) {
+    document.body.classList.toggle("hud-hidden", !open);
+    if (btnHudToggle) {
+      btnHudToggle.setAttribute("aria-expanded", String(open));
+      btnHudToggle.title = open ? "Tutup menu navigasi (Esc)" : "Buka menu navigasi";
+    }
+    requestAnimationFrame(() => {
+      updateBookScale(isMobileBookMode() ? true : isSingleCoverType(pages[currentPage]));
+    });
+  }
+  if (btnHudToggle) {
+    btnHudToggle.addEventListener("click", () => {
+      setHudOpen(document.body.classList.contains("hud-hidden"));
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !document.body.classList.contains("hud-hidden")) {
+      if ((searchDialog && searchDialog.open) || (lightboxDialog && lightboxDialog.open)) return;
+      setHudOpen(false);
+    }
+  });
   if (btnResetZoom) btnResetZoom.addEventListener("click", resetZoom);
   if (btnZoomIn) {
     btnZoomIn.addEventListener("click", () => {

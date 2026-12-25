@@ -16,7 +16,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="hud-hidden">
+  <button id="btn-hud-toggle" class="hud-toggle-btn" type="button" aria-expanded="false" aria-label="Tampilkan / sembunyikan menu" title="Menu navigasi">
+    <svg class="hud-icon hud-icon--open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </svg>
+    <svg class="hud-icon hud-icon--close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M18 6 6 18M6 6l12 12"></path>
+    </svg>
+    <span id="hud-page-chip" class="hud-page-chip">1/41</span>
+  </button>
   <div class="app-shell">
     <!-- Top Control Bar -->
     <header class="topbar">

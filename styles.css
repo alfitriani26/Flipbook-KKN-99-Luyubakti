@@ -342,14 +342,162 @@ a:focus-visible {
   color: rgba(248, 245, 236, 0.86);
 }
 
-/* Heyzine-style Curved Diagonal Page-Curl Overlay */
+/* Anti-jitter GPU compositing + static paper rule (zero hover effects inside book!) */
+.book-viewport,
+.book-spread,
+.mobile-leaf-book,
+.curl-stage,
+.curl-layer {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-spread,
+.mobile-leaf-book,
+.curl-stage,
+.curl-layer {
+  transform: translateZ(0);
+}
+
+/* Force crisp single-line headers inside book pages (no awkward orphan wraps) */
+.right-top {
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+
+.right-sublabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Collapsible HUD trigger (default CLOSED on both desktop and mobile) */
+.hud-toggle-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 45, 89, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f2d59;
+  box-shadow: 0 4px 16px rgba(2, 24, 58, 0.12);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.hud-toggle-btn .hud-icon--close {
+  display: none;
+}
+
+body:not(.hud-hidden) .hud-toggle-btn .hud-icon--open {
+  display: none;
+}
+
+body:not(.hud-hidden) .hud-toggle-btn .hud-icon--close {
+  display: block;
+}
+
+body:not(.hud-hidden) .hud-toggle-btn {
+  top: 76px;
+  bottom: auto;
+  right: 14px;
+  background: #0f2d59;
+  color: #ffffff;
+  border-color: #0f2d59;
+}
+
+body.hud-hidden .topbar,
+body.hud-hidden .bottombar,
+body.hud-hidden .zoom-toolbar {
+  display: none !important;
+}
+
+body.hud-hidden .app-shell {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.hud-hidden .stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.hud-hidden .nav-arrow {
+  opacity: 0.45;
+}
+
+body.hud-hidden .nav-arrow:focus-visible {
+  opacity: 1;
+}
+
+@media screen and (max-width: 960px) {
+  body.hud-hidden .nav-arrow {
+    display: inline-flex !important;
+    width: 38px;
+    height: 38px;
+    opacity: 0.72;
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    position: fixed;
+    z-index: 30;
+  }
+  body.hud-hidden .nav-arrow--prev {
+    left: calc(50% - 48px);
+  }
+  body.hud-hidden .nav-arrow--next {
+    right: calc(50% - 48px);
+  }
+  .hud-toggle-btn {
+    top: 10px;
+    right: 10px;
+    height: 34px;
+    padding: 0 10px;
+  }
+  body:not(.hud-hidden) .hud-toggle-btn {
+    top: 62px;
+    bottom: auto;
+    right: 10px;
+  }
+}
+
+/* Heyzine-style Curved Diagonal Page-Curl Overlay (zero filter drop-shadow jitter!) */
 .curl-stage {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 10px;
   background: transparent;
+  contain: layout paint;
 }
 
 .curl-layer {
@@ -373,7 +521,6 @@ a:focus-visible {
 
 .curl-layer--old {
   z-index: 3;
-  will-change: clip-path;
 }
 
 .curl-under-shadow {
@@ -390,8 +537,6 @@ a:focus-visible {
   z-index: 5;
   pointer-events: none;
   opacity: 0;
-  will-change: clip-path, background;
-  filter: drop-shadow(-6px 4px 12px rgba(2, 24, 58, 0.22));
 }
 
 /* Mobile fixed single-leaf book wrapper (exact half-spread 570x720) */
@@ -890,10 +1035,7 @@ a:focus-visible {
   transition: transform 0.16s ease, filter 0.16s ease;
 }
 
-.cover-cta:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-}
+/* cover-cta static */
 
 .cover-page-num {
   font-size: 0.78rem;
@@ -1507,13 +1649,6 @@ body:not(.highlight-isi) .isi-tag {
   text-align: left;
   font-family: inherit;
   color: var(--ink);
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
-}
-
-.toc-item:hover {
-  border-color: var(--forest-mid);
-  background: var(--forest-light);
-  transform: translateX(3px);
 }
 
 .toc-num {
@@ -3583,12 +3718,6 @@ body:not(.highlight-isi) .isi-tag {
   border-bottom: 1px solid #d5dfec;
   background: transparent;
   padding: 8px 4px;
-  transition: background-color 0.16s ease, transform 0.16s ease;
-}
-
-.toc-item:hover {
-  background: #f2f6fb;
-  transform: translateX(3px);
 }
 
 .toc-num {
@@ -4039,11 +4168,15 @@ body:not(.highlight-isi) .isi-tag {
   gap: 10px;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 0.65rem;
+  font-size: 0.59rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.csr-cover-bottom > span {
+  white-space: nowrap;
 }
 
 .csr-back-logo.cover-crest--logo {
@@ -4348,14 +4481,7 @@ body:not(.highlight-isi) .isi-tag {
   color: #f9e6d0 !important;
 }
 
-/* Fix TOC hover: keep hairline rule only, no harsh box border */
-.toc-item:hover {
-  border-color: transparent !important;
-  border-bottom-color: #0f2d59 !important;
-  background: #f2f6fb !important;
-  box-shadow: none !important;
-  transform: translateX(3px);
-}
+/* Paper is strictly static: zero hover effects inside book */
 
 /* =========================================================
    5 DISTINCT EDITORIAL PHOTO FRAME STYLES
@@ -4499,11 +4625,6 @@ body:not(.highlight-isi) .isi-tag {
   border: 1px solid #d5dfec !important;
   box-shadow: 0 10px 24px rgba(7, 25, 54, 0.12) !important;
   transform: rotate(-1.2deg);
-  transition: transform 0.22s ease;
-}
-
-.photo-style--print:hover {
-  transform: rotate(0deg);
 }
 
 .panel-left--dark .photo-style--print {
@@ -6010,6 +6131,7 @@ body:not(.highlight-isi) .isi-tag {
 }
 
 @media print {
+  .hud-toggle-btn,
   .zoom-toolbar,
   .mobile-nav-btn,
   .book-dialog,

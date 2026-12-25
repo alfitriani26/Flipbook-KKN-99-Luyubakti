@@ -846,7 +846,7 @@ const FLIPBOOK_DATA = {
       type: "umkm-summary",
       chapterId: "umkm",
       category: "UMKM",
-      subLabel: "Bab 05 • Gambaran Umum & 11 UMKM Terwawancara (Desember 2026)",
+      subLabel: "Bab 05 • Ringkasan 11 UMKM (Desember 2026)",
       left: {
         eyebrow: "Bab 05 • Ekonomi & UMKM",
         title: "Peta UMKM Desa Luyubakti",
@@ -902,7 +902,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Usaha Lintas Daerah",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 01 / 03 (Hal. 1 dari 2)",
+      subLabel: "Bab 05 • Kelompok 01/03 (Hal. 1/2)",
       left: {
         theme: "forest",
         eyebrow: "Kelompok 01 / 03 • Bagian 1",
@@ -962,7 +962,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Usaha Lintas Daerah",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 01 / 03 (Hal. 2 dari 2)",
+      subLabel: "Bab 05 • Kelompok 01/03 (Hal. 2/2)",
       left: {
         theme: "forest",
         eyebrow: "Kelompok 01 / 03 • Bagian 2",
@@ -1005,7 +1005,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Pangan Rumahan",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian I (Hal. 1 dari 3)",
+      subLabel: "Bab 05 • Kelompok 02/03 • Bag. I (1/3)",
       left: {
         theme: "terracotta",
         eyebrow: "Kelompok 02 / 03 • Bagian I",
@@ -1067,7 +1067,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Pangan Rumahan",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian I (Hal. 2 dari 3)",
+      subLabel: "Bab 05 • Kelompok 02/03 • Bag. I (2/3)",
       left: {
         theme: "terracotta",
         eyebrow: "Kelompok 02 / 03 • Bagian I",
@@ -1109,7 +1109,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Pangan Rumahan",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian I (Hal. 3 dari 3)",
+      subLabel: "Bab 05 • Kelompok 02/03 • Bag. I (3/3)",
       left: {
         theme: "terracotta",
         eyebrow: "Kelompok 02 / 03 • Bagian I",
@@ -1152,7 +1152,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Opak Tradisional",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian II (Hal. 1 dari 2)",
+      subLabel: "Bab 05 • Kelompok 02/03 • Bag. II (1/2)",
       left: {
         theme: "terracotta",
         eyebrow: "Kelompok 02 / 03 • Bagian II",
@@ -1193,7 +1193,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Opak Tradisional",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 02 / 03 • Bagian II (Hal. 2 dari 2)",
+      subLabel: "Bab 05 • Kelompok 02/03 • Bag. II (2/2)",
       left: {
         theme: "terracotta",
         eyebrow: "Kelompok 02 / 03 • Bagian II",
@@ -1238,7 +1238,7 @@ const FLIPBOOK_DATA = {
       type: "profiles",
       chapterId: "umkm",
       category: "Dagang & Jasa Lokal",
-      subLabel: "Catatan Lapangan / Luyu Bakti • Kelompok 03 / 03",
+      subLabel: "Bab 05 • Kelompok 03/03",
       left: {
         theme: "slate",
         eyebrow: "Kelompok 03 / 03",
