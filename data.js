@@ -984,7 +984,8 @@ const FLIPBOOK_DATA = {
           shortInfo: [
             { label: "Pemilik", value: "PT NANDA BERKAH" },
             { label: "Lama Usaha", value: "Sekitar 2 tahun" },
-            { label: "Tenaga Kerja", value: "2 pekerja" }
+            { label: "Tenaga Kerja", value: "2 pekerja" },
+            { label: "Kapasitas Kandang", value: "12.000 ayam pejantan" }
           ],
           description:
             "UMKM Peternakan Ayam Pejantan merupakan usaha peternakan yang telah berjalan sekitar 2 tahun dan bermitra dengan PT Berkah Indonesia. Dikelola oleh 2 orang pekerja, hasil ternak dipasarkan melalui bandar lewat kantor mitra serta melayani pembelian langsung dalam jumlah kecil.",
@@ -993,7 +994,7 @@ const FLIPBOOK_DATA = {
             { label: "Alamat", value: "H38J+HH4 Luyubakti, Kabupaten Tasikmalaya, Jawa Barat" },
             { label: "Nomor HP", value: "-" }
           ],
-          notes: "Kendala: penyakit (flu) saat hujan & pergantian cuaca. Verifikasi harga/kg & kapasitas kandang [isi]."
+          notes: "Kendala: penyakit (flu) saat hujan & pergantian cuaca. Kapasitas kandang 12.000 ayam pejantan."
         }
       ]
     },
