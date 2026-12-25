@@ -342,6 +342,99 @@ a:focus-visible {
   color: rgba(248, 245, 236, 0.86);
 }
 
+/* Heyzine-style Curved Diagonal Page-Curl Overlay */
+.curl-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.curl-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.curl-layer--under {
+  z-index: 1;
+}
+
+.curl-cast-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.curl-layer--old {
+  z-index: 3;
+  will-change: clip-path;
+}
+
+.curl-under-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.curl-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  will-change: clip-path, background;
+  filter: drop-shadow(-6px 4px 12px rgba(2, 24, 58, 0.22));
+}
+
+/* Mobile fixed single-leaf book wrapper (exact half-spread 570x720) */
+.mobile-leaf-book {
+  width: 570px;
+  height: 720px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow:
+    0 18px 42px rgba(2, 24, 58, 0.2),
+    4px 0 0 rgba(255, 255, 255, 0.9),
+    6px 0 0 #cfd9e7,
+    8px 0 0 rgba(255, 255, 255, 0.85),
+    10px 0 12px rgba(2, 24, 58, 0.14);
+  background: #fdfdfd;
+  display: flex;
+}
+
+.mobile-leaf-book > .panel-left,
+.mobile-leaf-book > .panel-right,
+.mobile-leaf-book > .single-cover,
+.mobile-leaf-book > .csr-cover-article {
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 100%;
+  border-radius: 10px !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+/* Sound Toggle Button */
+.tool-btn--sound .sound-icon--off {
+  display: none;
+}
+
+.tool-btn--sound.is-muted .sound-icon--on {
+  display: none;
+}
+
+.tool-btn--sound.is-muted .sound-icon--off {
+  display: block;
+}
+
 /* 3D Book Flip Stage & Flexible Curved Multi-Strip Paper Turn */
 .flip-stage {
   position: relative;
@@ -5663,15 +5756,229 @@ body:not(.highlight-isi) .isi-tag {
 
 @media screen and (max-width: 960px) {
   .book-scale-wrap {
-    width: 100% !important;
-    height: auto !important;
+    flex-shrink: 0;
+    margin: 0 auto;
+    position: relative;
+    touch-action: pan-y pinch-zoom;
   }
   .book-scale-wrap > .book-viewport {
-    position: relative !important;
-    width: 100% !important;
-    height: auto !important;
-    transform: none !important;
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0 !important;
   }
+  .app-shell {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 8px;
+    overflow: hidden;
+  }
+  .bottombar {
+    flex-shrink: 0;
+    padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+  }
+  .chapter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 1px 2px 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .chapter-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .chapter-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+  .topbar {
+    flex-shrink: 0;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between;
+    padding: 8px 10px;
+    gap: 6px;
+    position: relative !important;
+  }
+  .topbar-brand {
+    width: auto !important;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .brand-btn {
+    padding: 2px 2px;
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand-emblem--logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  .brand-text strong {
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+  .brand-text small {
+    display: none;
+  }
+  .topbar-actions {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    width: auto !important;
+    flex-shrink: 0;
+  }
+  .topbar-actions .tool-btn {
+    width: auto !important;
+    padding: 7px 8px;
+    font-size: 0.72rem;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .topbar-actions #btn-share-link,
+  .topbar-actions #btn-highlight-isi,
+  .topbar-actions .page-select,
+  .topbar-actions .sound-label {
+    display: none !important;
+  }
+  .topbar-actions #btn-download-pdf {
+    padding: 7px 9px;
+    font-size: 0.72rem;
+  }
+  /* Keep full exact half-page rendering inside mobile-leaf-book (no reflow stacking!) */
+  .mobile-leaf-book > .panel-left {
+    padding: 28px 26px 20px !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    border-bottom: none !important;
+  }
+  .mobile-leaf-book > .panel-left.panel-left--kkn-split {
+    padding: 16px 20px 14px !important;
+  }
+  .mobile-leaf-book > .panel-right {
+    padding: 16px 22px 14px !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  .mobile-leaf-book > .csr-cover-article {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  .mobile-leaf-book .right-body {
+    overflow: hidden !important;
+  }
+  .mobile-leaf-book .panel-left.panel-collage,
+  .mobile-leaf-book .panel-right.panel-collage {
+    padding: 6px !important;
+  }
+  .mobile-leaf-book .panel-left.panel-map,
+  .mobile-leaf-book .panel-right.panel-map {
+    display: flex !important;
+    padding: 18px 0 18px 18px !important;
+  }
+  .mobile-leaf-book .panel-right.panel-map {
+    padding: 18px 18px 18px 0 !important;
+  }
+  .mobile-leaf-book .panel-left.panel-map .map-clip,
+  .mobile-leaf-book .panel-right.panel-map .map-clip {
+    aspect-ratio: auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  .mobile-leaf-book .map-canvas {
+    width: 200% !important;
+  }
+  .mobile-leaf-book .panel-left.panel-map .map-canvas {
+    left: 0 !important;
+  }
+  .mobile-leaf-book .panel-right.panel-map .map-canvas {
+    left: -100% !important;
+  }
+  .mobile-leaf-book .map-fold-shadow {
+    display: block !important;
+  }
+  .mobile-leaf-book .info-grid-2,
+  .mobile-leaf-book .profile-facts,
+  .mobile-leaf-book .contact-grid,
+  .mobile-leaf-book .gallery-grid-2x3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .mobile-leaf-book .contact-item--full {
+    grid-column: 1 / -1 !important;
+  }
+  .mobile-leaf-book .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .mobile-leaf-book .page-photo-grid-4 {
+    flex: 1 !important;
+    min-height: 150px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .mobile-leaf-book .page-photo-grid-6 {
+    flex: 1 !important;
+    min-height: 180px !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .mobile-leaf-book .page-photo-grid-7 {
+    flex: 1 !important;
+    min-height: 168px !important;
+  }
+  .mobile-leaf-book .page-photo-grid-7 .page-photo-slot {
+    flex: 0 0 calc(25% - 4.5px) !important;
+    height: calc(50% - 3px) !important;
+  }
+  .mobile-leaf-book .collage-grid {
+    height: 100% !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    grid-auto-rows: unset !important;
+  }
+  .mobile-leaf-book .collage-grid--e,
+  .mobile-leaf-book .collage-grid--f {
+    grid-template-rows: repeat(8, minmax(0, 1fr)) !important;
+  }
+  .mobile-leaf-book .collage-grid--e .collage-tile--1  { grid-column: 1 / 7 !important;   grid-row: 1 / 3 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--2  { grid-column: 1 / 4 !important;   grid-row: 3 / 5 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--3  { grid-column: 4 / 7 !important;   grid-row: 3 / 5 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--4  { grid-column: 1 / 7 !important;   grid-row: 5 / 7 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--5  { grid-column: 1 / 4 !important;   grid-row: 7 / 9 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--6  { grid-column: 4 / 7 !important;   grid-row: 7 / 9 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--7  { grid-column: 7 / 10 !important;  grid-row: 1 / 4 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--8  { grid-column: 10 / 13 !important; grid-row: 1 / 4 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--9  { grid-column: 7 / 13 !important;  grid-row: 4 / 6 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--10 { grid-column: 7 / 10 !important;  grid-row: 6 / 9 !important; }
+  .mobile-leaf-book .collage-grid--e .collage-tile--11 { grid-column: 10 / 13 !important; grid-row: 6 / 9 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--1  { grid-column: 1 / 4 !important;   grid-row: 1 / 4 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--2  { grid-column: 4 / 7 !important;   grid-row: 1 / 4 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--3  { grid-column: 1 / 7 !important;   grid-row: 4 / 6 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--4  { grid-column: 1 / 4 !important;   grid-row: 6 / 9 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--5  { grid-column: 4 / 7 !important;   grid-row: 6 / 9 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--6  { grid-column: 7 / 13 !important;  grid-row: 1 / 3 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--7  { grid-column: 7 / 10 !important;  grid-row: 3 / 5 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--8  { grid-column: 10 / 13 !important; grid-row: 3 / 5 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--9  { grid-column: 7 / 13 !important;  grid-row: 5 / 7 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--10 { grid-column: 7 / 10 !important;  grid-row: 7 / 9 !important; }
+  .mobile-leaf-book .collage-grid--f .collage-tile--11 { grid-column: 10 / 13 !important; grid-row: 7 / 9 !important; }
   .zoom-toolbar {
     display: none;
   }
@@ -5690,6 +5997,15 @@ body:not(.highlight-isi) .isi-tag {
     align-items: center;
     gap: 4px;
     min-width: 0;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .topbar .brand-text {
+    display: none !important;
+  }
+  .topbar-brand {
+    flex: 0 0 auto !important;
   }
 }
 
