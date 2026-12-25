@@ -57,7 +57,7 @@ function renderProfileCard(profile, compact = false) {
       (item) => `
       <div class="contact-item ${item.full ? "contact-item--full" : ""}">
         <span class="contact-label">${escapeHtml(item.label)}</span>
-        <span class="contact-value">${formatText(item.value)}</span>
+        <span class="contact-value">${formatText(item.value).replace(/\n/g, "<br>")}</span>
       </div>`
     )
     .join("");
@@ -404,9 +404,17 @@ function renderBackCoverSingle(page, opts = {}) {
             <strong>${formatText(bc.address)}</strong>
           </div>
           <div class="csr-bc-item">
-            <span>Kontak Resmi</span>
+            <span>Kontak Resmi Desa</span>
             <strong>${formatText(bc.contact)}</strong>
           </div>
+          ${
+            bc.kknContact
+              ? `<div class="csr-bc-item">
+                  <span>Kontak Resmi KKN 99 Desa Luyubakti</span>
+                  <strong>${formatText(bc.kknContact).replace(/\n/g, "<br>")}</strong>
+                </div>`
+              : ""
+          }
         </div>
 
         <div class="csr-cover-bottom">

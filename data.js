@@ -38,7 +38,7 @@ const FLIPBOOK_DATA = {
       number: "04",
       title: "Lembaga Kesehatan",
       description: "Layanan Puskesmas, Pustu, dan Posyandu Desa Luyubakti.",
-      status: "Sebagian [isi]"
+      status: "Data Tersedia"
     },
     {
       id: "umkm",
@@ -59,14 +59,14 @@ const FLIPBOOK_DATA = {
       number: "07",
       title: "Dokumentasi",
       description: "Galeri foto kegiatan desa, profil 18 peserta KKN 99 (Desember 2026), serta kolase dokumentasi tambahan.",
-      status: "Template [isi]"
+      status: "Data Tersedia"
     },
     {
       id: "penutup",
       number: "08",
       title: "Penutup",
       description: "Ucapan terima kasih dan susunan tim penyusun profil desa.",
-      status: "Template [isi]"
+      status: "Final"
     }
   ],
 
@@ -83,7 +83,7 @@ const FLIPBOOK_DATA = {
         subtitle: "Potensi Pendidikan, Ekonomi Masyarakat (UMKM), Fasilitas, dan Gambaran Umum Wilayah",
         location: "Kecamatan Puspahiang, Kabupaten Tasikmalaya, Jawa Barat",
         year: "2026",
-        publisher: "Disusun oleh Tim Penyusun Profil Desa [isi]"
+        publisher: "Disusun oleh Tim KKN 99 Desa Luyubakti"
       }
     },
 
@@ -106,10 +106,10 @@ const FLIPBOOK_DATA = {
           { label: "Judul Buku", value: "Profil Desa Luyubakti" },
           { label: "Edisi", value: "Tahun 2026" },
           { label: "Lokasi", value: "Kec. Puspahiang, Kab. Tasikmalaya" },
-          { label: "Penyusun", value: "Tim Penyusun [isi]" },
+          { label: "Penyusun", value: "Tim KKN 99 Desa Luyubakti" },
           { label: "Penerbit", value: "Pemerintah Desa Luyubakti" },
           { label: "Tahun Terbit", value: "2026" },
-          { label: "Cetakan Ke-", value: "[isi]" },
+          { label: "Cetakan Ke-", value: "Pertama" },
           { label: "Kontak", value: "luyubakti@gmail.com" }
         ]
       },
@@ -121,7 +121,7 @@ const FLIPBOOK_DATA = {
           "Ucapan terima kasih yang sebesar-besarnya kami sampaikan kepada perangkat desa, pimpinan dan operator sekolah, kader kesehatan, para pelaku UMKM yang telah bersedia diwawancarai, serta seluruh warga Desa Luyubakti atas dukungan data dan partisipasinya.",
           "Kami menyadari bahwa penyusunan profil desa ini masih memerlukan penyempurnaan serta pembaruan data berkala. Kritik, saran, dan masukan yang membangun sangat kami harapkan demi kelengkapan dokumen pada edisi mendatang."
         ],
-        place: "Luyubakti, [isi] 2026",
+        place: "Desa Luyubakti, 25 Desember 2026",
         role: "Kepala Desa Luyubakti",
         name: "Muksin, S.Sos"
       }
@@ -163,7 +163,7 @@ const FLIPBOOK_DATA = {
         highlights: [
           { label: "Profil Umum & Sejarah", value: "Data Terisi Lengkap" },
           { label: "Pendidikan & MDT", value: "PAUD, TK/RA, 6 MDT & 6 Sekolah" },
-          { label: "Kesehatan & Fasilitas", value: "Data Terisi (+ Jadwal [isi])" },
+          { label: "Kesehatan & Fasilitas", value: "Data Terisi Lengkap" },
           { label: "UMKM & Potensi", value: "11 UMKM, BUMDes & APBDes 2026" }
         ]
       }
@@ -373,15 +373,15 @@ const FLIPBOOK_DATA = {
           shortInfo: [
             { label: "Jenjang", value: "PAUD / Kober" },
             { label: "Pengelola", value: "Ibu Reti" },
-            { label: "Peserta Didik", value: "[isi] anak" }
+            { label: "Peserta Didik", value: "-" }
           ],
           description:
             "Lembaga Pendidikan Anak Usia Dini (PAUD) Nurul Iman yang melayani pembelajaran dasar dan pengenalan karakter anak usia dini di Desa Luyubakti.",
           contactBox: [
             { label: "Alamat", value: "Desa Luyubakti, Kec. Puspahiang, Kab. Tasikmalaya", full: true },
-            { label: "NPSN", value: "[isi]" },
+            { label: "NPSN", value: "69908183" },
             { label: "Nomor Telepon", value: "0852 2300 0832 (Ibu Reti)" },
-            { label: "Email", value: "[isi]" }
+            { label: "Email", value: "-" }
           ],
           notes: "Enam MDT aktif di desa juga tercatat pada panel ringkasan di sebelah kiri."
         }
@@ -403,9 +403,9 @@ const FLIPBOOK_DATA = {
         highlightsTitle: "Daftar TK / RA Terdata",
         highlights: [
           { label: "TK As-Salam", value: "Ibu Taryati (0823 2058 4449)" },
-          { label: "RA Taman Harapan", value: "Ibu Dewi ([isi])" },
+          { label: "RA Taman Harapan", value: "Ibu Dewi (-)" },
           { label: "RA Nurul Huda", value: "Ibu Kokom (0852 2150 7870)" },
-          { label: "RA Nurul Iman", value: "Kontak via Punduh Hendra [isi]" }
+          { label: "RA Nurul Iman", value: "-" }
         ]
       },
       profiles: [
@@ -417,14 +417,14 @@ const FLIPBOOK_DATA = {
             { label: "Jumlah Lembaga", value: "4 Unit (1 TK, 3 RA)" }
           ],
           description:
-            "Terdiri atas TK As-Salam (pengelola Ibu Taryati), RA Taman Harapan (Ibu Dewi), RA Nurul Huda (Ibu Kokom), dan RA Nurul Iman (koordinasi Punduh Hendra).",
+            "Terdiri atas TK As-Salam (pengelola Ibu Taryati), RA Taman Harapan (Ibu Dewi), RA Nurul Huda (Ibu Kokom), dan RA Nurul Iman (-).",
           contactBox: [
             { label: "TK As-Salam", value: "0823 2058 4449 (Ibu Taryati)" },
             { label: "RA Nurul Huda", value: "0852 2150 7870 (Ibu Kokom)" },
-            { label: "RA Taman Harapan", value: "Ibu Dewi (HP [isi])" },
-            { label: "RA Nurul Iman", value: "Tanya Punduh Hendra [isi]" }
+            { label: "RA Taman Harapan", value: "Ibu Dewi (HP: -)" },
+            { label: "RA Nurul Iman", value: "-" }
           ],
-          notes: "Alamat rinci per kampung, NPSN, dan jumlah peserta didik TK/RA dapat dilengkapi [isi]."
+          notes: "Data alamat rinci per kampung, NPSN, dan jumlah peserta didik TK/RA disajikan sesuai informasi yang tersedia saat pendataan."
         }
       ]
     },
@@ -782,7 +782,7 @@ const FLIPBOOK_DATA = {
           contactBox: [
             { label: "Alamat", value: "Kp. Legokkapol RT 006/002, Desa Luyubakti, Kec. Puspahiang", full: true },
             { label: "Nomor Telepon", value: "-" },
-            { label: "Jam Layanan", value: "Umum & KIA: Sen–Sab (08.00–14.00) • Imunisasi: Selasa (09.00–12.00) • Konseling Gizi: Kamis (10.00–12.00)", full: true }
+            { label: "Jam Layanan", value: "Umum & KIA: Senin–Sabtu (08.00–14.00)\nImunisasi Rutin: Setiap Selasa (09.00–12.00)\nKonseling Gizi: Setiap Kamis (10.00–12.00)", full: true }
           ],
           notes: "Tidak ada nomor telepon layanan resmi. Layanan meliputi Pemeriksaan Umum & KIA, Imunisasi Rutin, serta Konseling Gizi."
         }
@@ -1268,7 +1268,7 @@ const FLIPBOOK_DATA = {
             { label: "Alamat", value: "H34F+6H4 Pusparahayu, Kabupaten Tasikmalaya, Jawa Barat" },
             { label: "Nomor HP", value: "-" }
           ],
-          notes: "Kendala usaha belum ditanyakan pada wawancara awal; nama pemilik & rincian jasa [isi]."
+          notes: "Kendala usaha belum ditanyakan pada wawancara awal."
         },
         {
           number: "11",
@@ -1282,9 +1282,9 @@ const FLIPBOOK_DATA = {
           contactTitle: "Kontak & Lokasi",
           contactBox: [
             { label: "Alamat", value: "H37G+HJ4 Pusparahayu, Kabupaten Tasikmalaya, Jawa Barat" },
-            { label: "Nomor HP", value: "[isi]" }
+            { label: "Nomor HP", value: "-" }
           ],
-          notes: "Kendala: listrik sering padam dan jumlah pelanggan tidak menentu. Nama pemilik & jumlah pekerja [isi]."
+          notes: "Kendala: listrik sering padam dan jumlah pelanggan tidak menentu."
         }
       ]
     },
@@ -1530,7 +1530,7 @@ const FLIPBOOK_DATA = {
         caption: "Foto bersama seluruh 18 anggota KKN 99 Universitas Siliwangi di Desa Luyubakti, Kecamatan Puspahiang, Kabupaten Tasikmalaya.",
         date: "Desember 2026",
         location: "Desa Luyubakti, Kec. Puspahiang",
-        note: "Halaman berikutnya memuat profil lengkap 18 anggota KKN 99 (5 halaman: 1×2 pimpinan dan 4×4 anggota agar setiap pesan dan kesan terbaca jelas)."
+        note: "Kami, mahasiswa KKN 99 Universitas Siliwangi, mengucapkan terima kasih kepada Pemerintah Desa Luyubakti, para tokoh masyarakat, dan seluruh warga atas sambutan, bimbingan, serta dukungan yang diberikan. Semoga silaturahmi yang telah terjalin tetap terjaga meskipun masa pengabdian kami telah berakhir."
       }
     },
 
@@ -1617,7 +1617,7 @@ const FLIPBOOK_DATA = {
           "role": "Bendahara I",
           "major": "Sistem Informasi",
           "origin": "Indihiang, Kota Tasikmalaya",
-          "message": "Pesan kesan dari aku, pertama-tama jujur awalnya deg-degan banget, takut nggak bisa nyambung sama kalian. Eh, makin ke sini malah ngerasa kita tuh saling melengkapi. Pokoknya seru banget bareng kalian! Buat Ibu Konsum, makasih udah masakin makanan yang enak-enak sampai timbangan aku ikutan naik. Lopyu, Bu! 🤍 Buat Ratna, tolong ya itu alarm \"pukupu pawpaw\"-nya dikondisikan, hmmm. 😌 Dan Luyubakti... sejuk dan seru, tapi ya gitu deh, ytta. 👀 Makasih semuanya, Sukses selalu all!"
+          "message": "Pesan kesan dari aku, pertama-tama jujur awalnya deg-degan banget, takut nggak bisa nyambung sama kalian. Eh, makin ke sini malah ngerasa kita tuh saling melengkapi. Pokoknya seru banget bareng kalian! Buat Ibu Konsum, makasih udah masakin makanan yang enak-enak sampai timbangan aku ikutan naik. Lopyu, Bu! 🤍. Buat Ratna, tolong ya itu alarm \"pukupu pawpaw\"-nya dikondisikan, hmmm😌. Dan Luyubakti... sejuk dan seru. Terima kasih Desa Luyubakti udah menerima kami KKN di sini, terima kasih juga untuk alamnya yang indah banget dan menenangkan. Semoga Luyubakti makin maju, warganya sehat selalu, dan alamnya tetap asri. Untuk selebihnya, ytta, hehe👀. Makasih semuanya, sukses selalu, all!"
         },
         {
           "number": "06",
@@ -1855,7 +1855,10 @@ const FLIPBOOK_DATA = {
         highlights: [
           { label: "Edisi Dokumen", value: "Profil Desa Luyubakti 2026" },
           { label: "Wilayah", value: "Kec. Puspahiang, Kab. Tasikmalaya" },
-          { label: "Status Draf", value: "Terbuka untuk pembaruan data [isi]" }
+          { label: "Status Dokumen", value: "Final 25 Desember 2026" },
+          { label: "Instagram KKN 99", value: "@kkn99_luyubakti" },
+          { label: "TikTok KKN 99", value: "@kkn99_desaluyubakti2026" },
+          { label: "Email KKN 99", value: "kkn99.luyubakti@gmail.com" }
         ]
       },
       thanks: {
@@ -1889,7 +1892,8 @@ const FLIPBOOK_DATA = {
         blurb:
           "Buku Profil Desa Luyubakti Tahun 2026 menyajikan gambaran umum wilayah, jejak sejarah, data lembaga pendidikan, fasilitas kesehatan, profil UMKM warga, sarana desa, serta dokumentasi kegiatan masyarakat di Kecamatan Puspahiang, Kabupaten Tasikmalaya.",
         address: "Kantor Desa Luyubakti • Kp. Legokkapol RT 006/002, Kec. Puspahiang, Kab. Tasikmalaya 46472",
-        contact: "Email: luyubakti@gmail.com • Website: www.luyubakti.desa.id • Telepon: [isi]",
+        contact: "Email: luyubakti@gmail.com • Website: www.luyubakti.desa.id",
+        kknContact: "Instagram: @kkn99_luyubakti\nTikTok: @kkn99_desaluyubakti2026\nEmail: kkn99.luyubakti@gmail.com",
         note: "Edisi Tahun 2026 • Dokumen Informasi Potensi Desa"
       }
     }
