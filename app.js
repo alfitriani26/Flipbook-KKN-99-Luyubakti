@@ -48,6 +48,18 @@
   const btnSound = document.getElementById("btn-sound");
   const btnHudToggle = document.getElementById("btn-hud-toggle");
   const hudPageChip = document.getElementById("hud-page-chip");
+  const btnHzToc = document.getElementById("btn-hz-toc");
+  const btnHzSearch = document.getElementById("btn-hz-search");
+  const btnHzZoom = document.getElementById("btn-hz-zoom");
+  const btnHzSound = document.getElementById("btn-hz-sound");
+  const btnFullscreen = document.getElementById("btn-fullscreen");
+  const hzSlider = document.getElementById("hz-slider");
+  const hzSliderBubble = document.getElementById("hz-slider-bubble");
+  const hzPageLabel = document.getElementById("hz-page-label");
+  const btnHzFirst = document.getElementById("btn-hz-first");
+  const btnHzLast = document.getElementById("btn-hz-last");
+  const bookDepthLeft = document.getElementById("book-depth-left");
+  const bookDepthRight = document.getElementById("book-depth-right");
   const btnDownloadPdf = document.getElementById("btn-download-pdf");
   const printBook = document.getElementById("print-book");
 
@@ -184,11 +196,17 @@
   }
 
   function updateSoundButton() {
-    if (!btnSound) return;
-    btnSound.classList.toggle("tool-btn--active", soundEnabled);
-    btnSound.classList.toggle("is-muted", !soundEnabled);
-    btnSound.setAttribute("aria-pressed", String(soundEnabled));
-    btnSound.title = soundEnabled ? "Matikan suara balik kertas" : "Nyalakan suara balik kertas";
+    if (btnSound) {
+      btnSound.classList.toggle("tool-btn--active", soundEnabled);
+      btnSound.classList.toggle("is-muted", !soundEnabled);
+      btnSound.setAttribute("aria-pressed", String(soundEnabled));
+      btnSound.title = soundEnabled ? "Matikan suara balik kertas" : "Nyalakan suara balik kertas";
+    }
+    if (btnHzSound) {
+      btnHzSound.classList.toggle("is-muted", !soundEnabled);
+      btnHzSound.setAttribute("aria-pressed", String(soundEnabled));
+      btnHzSound.title = soundEnabled ? "Matikan suara balik kertas" : "Nyalakan suara balik kertas";
+    }
   }
 
   function isMobileBookMode() {
@@ -311,6 +329,8 @@
       btnNext.disabled = activeLeafIdx === totalLeaves - 1;
       if (btnMobilePrev) btnMobilePrev.disabled = activeLeafIdx === 0;
       if (btnMobileNext) btnMobileNext.disabled = activeLeafIdx === totalLeaves - 1;
+      if (btnHzFirst) btnHzFirst.disabled = activeLeafIdx === 0;
+      if (btnHzLast) btnHzLast.disabled = activeLeafIdx === totalLeaves - 1;
       const progressRatio = totalLeaves > 1 ? (activeLeafIdx + 1) / totalLeaves : 1;
       progressFill.style.transform = `scaleX(${progressRatio})`;
       const sideLabel =
@@ -321,15 +341,51 @@
             : "";
       bottomIndicator.textContent = `Hal. ${index + 1}${sideLabel} • ${activeLeafIdx + 1}/${totalLeaves}`;
       if (hudPageChip) hudPageChip.textContent = `${activeLeafIdx + 1}/${totalLeaves}`;
+      if (hzSlider) {
+        hzSlider.max = String(totalLeaves);
+        hzSlider.value = String(activeLeafIdx + 1);
+        const pct = totalLeaves > 1 ? (activeLeafIdx / (totalLeaves - 1)) * 100 : 0;
+        hzSlider.style.setProperty("--hz-pct", `${pct.toFixed(2)}%`);
+        if (hzSliderBubble) hzSliderBubble.style.setProperty("--hz-pct", `${pct.toFixed(2)}%`);
+      }
+      if (hzPageLabel) hzPageLabel.textContent = `${activeLeafIdx + 1} / ${totalLeaves}`;
     } else {
       btnPrev.disabled = index === 0;
       btnNext.disabled = index === totalPages - 1;
       if (btnMobilePrev) btnMobilePrev.disabled = index === 0;
       if (btnMobileNext) btnMobileNext.disabled = index === totalPages - 1;
+      if (btnHzFirst) btnHzFirst.disabled = index === 0;
+      if (btnHzLast) btnHzLast.disabled = index === totalPages - 1;
       const progressRatio = totalPages > 1 ? (index + 1) / totalPages : 1;
       progressFill.style.transform = `scaleX(${progressRatio})`;
       bottomIndicator.textContent = `Halaman ${index + 1} dari ${totalPages}`;
       if (hudPageChip) hudPageChip.textContent = `${index + 1}/${totalPages}`;
+      if (hzSlider) {
+        hzSlider.max = String(totalPages);
+        hzSlider.value = String(index + 1);
+        const pct = totalPages > 1 ? (index / (totalPages - 1)) * 100 : 0;
+        hzSlider.style.setProperty("--hz-pct", `${pct.toFixed(2)}%`);
+        if (hzSliderBubble) hzSliderBubble.style.setProperty("--hz-pct", `${pct.toFixed(2)}%`);
+      }
+      if (hzPageLabel) hzPageLabel.textContent = `${index + 1} / ${totalPages}`;
+    }
+
+    // Dynamic stacked paper-edge thickness (Heyzine show_depth: 1)
+    if (bookDepthLeft && bookDepthRight) {
+      const showDepth = !mobile && !isSingleCoverType(page);
+      if (!showDepth) {
+        bookDepthLeft.style.opacity = "0";
+        bookDepthRight.style.opacity = "0";
+      } else {
+        const t = totalPages > 1 ? index / (totalPages - 1) : 0.5;
+        const maxDepth = 12;
+        const leftW = Math.max(2, Math.round(t * maxDepth));
+        const rightW = Math.max(2, Math.round((1 - t) * maxDepth));
+        bookDepthLeft.style.setProperty("--depth-w", `${leftW}px`);
+        bookDepthRight.style.setProperty("--depth-w", `${rightW}px`);
+        bookDepthLeft.style.opacity = "1";
+        bookDepthRight.style.opacity = "1";
+      }
     }
 
     pageSelect.value = String(index);
@@ -403,6 +459,10 @@
     if (btnZoomIn) {
       btnZoomIn.disabled = userZoom >= MAX_ZOOM - 0.01;
     }
+    if (btnHzZoom) {
+      btnHzZoom.classList.toggle("is-zoomed", zoomed);
+      btnHzZoom.title = zoomed ? "Reset zoom (100%)" : "Perbesar buku";
+    }
     if (zoomLevelLabel) {
       zoomLevelLabel.textContent = `${Math.round(userZoom * 100)}%`;
     }
@@ -458,7 +518,7 @@
       const leaf = mobileLeaves[currentLeaf] || mobileLeaves[0];
       currentPage = leaf.pageIndex;
       updateBookScale(true);
-      viewport.innerHTML = renderSingleLeafContent(leaf);
+      viewport.innerHTML = `<div class="mobile-leaf-wrap ${animClass}">${renderSingleLeafContent(leaf)}</div>`;
       updateChrome(currentPage, currentLeaf);
       return;
     }
@@ -468,454 +528,16 @@
     updateChrome(currentPage);
   }
 
-  // Exact 2D vector reflection across diagonal fold line (x1, y1) -> (x2, y2)
-  function reflectPoint(px, py, x1, y1, x2, y2) {
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const lenSq = dx * dx + dy * dy || 1;
-    const dot = ((px - x1) * dx + (py - y1) * dy) / lenSq;
-    const projX = x1 + dot * dx;
-    const projY = y1 + dot * dy;
-    return [2 * projX - px, 2 * projY - py];
-  }
-
-  function applyDiagonalCurlFrame(t, W, H, direction, oldLayer, flapEl, castShadowEl, underShadowEl) {
-    const eased = easePaperTurn(t);
-    const arc = Math.sin(Math.PI * t);
-    const skew = arc * 0.42 * W;
-
-    let tx, bx, rx0, ry0, rx1, ry1, gradAngle, cx0, cy0, cx1, cy1;
-
-    if (direction === "next") {
-      // Peel diagonally from bottom-right corner toward left edge (Heyzine-style wedge!)
-      bx = W - eased * (1.42 * W);
-      tx = Math.min(W, bx + skew);
-      [rx0, ry0] = reflectPoint(W, 0, tx, 0, bx, H);
-      [rx1, ry1] = reflectPoint(W, H, tx, 0, bx, H);
-      oldLayer.style.clipPath = `polygon(0px 0px, ${tx.toFixed(1)}px 0px, ${bx.toFixed(1)}px ${H}px, 0px ${H}px)`;
-      flapEl.style.clipPath = `polygon(${tx.toFixed(1)}px 0px, ${rx0.toFixed(1)}px ${ry0.toFixed(1)}px, ${rx1.toFixed(1)}px ${ry1.toFixed(1)}px, ${bx.toFixed(1)}px ${H}px)`;
-      // Gradient perpendicular to fold line (rich glossy cylindrical paper shading)
-      gradAngle = Math.atan2(H, bx - tx) * (180 / Math.PI);
-      flapEl.style.background = `linear-gradient(${(gradAngle + 180).toFixed(1)}deg, rgba(12,26,50,0.22) 0%, #dfe4ec 7%, #f5f7fa 20%, #ffffff 48%, #fbfcfe 78%, #d9e0ea 100%)`;
-
-      // Soft cast shadow on newly revealed page right side of fold
-      const shadowW = 24 + arc * 52;
-      cx0 = tx;
-      cy0 = 0;
-      cx1 = bx;
-      cy1 = H;
-      castShadowEl.style.clipPath = `polygon(${(cx0 - 2).toFixed(1)}px ${cy0}px, ${(cx0 + shadowW).toFixed(1)}px ${cy0}px, ${(cx1 + shadowW * 0.85).toFixed(1)}px ${cy1}px, ${(cx1 - 2).toFixed(1)}px ${cy1}px)`;
-      castShadowEl.style.background = `linear-gradient(${(gradAngle + 90).toFixed(1)}deg, rgba(2,24,58,${(0.32 * arc).toFixed(3)}) 0%, rgba(2,24,58,${(0.11 * arc).toFixed(3)}) 48%, rgba(2,24,58,0) 100%)`;
-
-      // Subtle dark ambient shadow cast LEFT onto the unpeeled page under the curled flap
-      const uW = 14 + arc * 36;
-      underShadowEl.style.clipPath = `polygon(${(tx - uW).toFixed(1)}px 0px, ${(tx + 2).toFixed(1)}px 0px, ${(bx + 2).toFixed(1)}px ${H}px, ${(bx - uW).toFixed(1)}px ${H}px)`;
-      underShadowEl.style.background = `linear-gradient(${(gradAngle + 90).toFixed(1)}deg, rgba(2,24,58,0) 0%, rgba(2,24,58,${(0.16 * arc).toFixed(3)}) 100%)`;
-    } else {
-      // Exact horizontal mirror: peel diagonally from bottom-left corner toward right edge
-      bx = eased * (1.42 * W);
-      tx = Math.max(0, bx - skew);
-      [rx0, ry0] = reflectPoint(0, 0, tx, 0, bx, H);
-      [rx1, ry1] = reflectPoint(0, H, tx, 0, bx, H);
-      oldLayer.style.clipPath = `polygon(${tx.toFixed(1)}px 0px, ${W}px 0px, ${W}px ${H}px, ${bx.toFixed(1)}px ${H}px)`;
-      flapEl.style.clipPath = `polygon(${tx.toFixed(1)}px 0px, ${rx0.toFixed(1)}px ${ry0.toFixed(1)}px, ${rx1.toFixed(1)}px ${ry1.toFixed(1)}px, ${bx.toFixed(1)}px ${H}px)`;
-      gradAngle = Math.atan2(H, bx - tx) * (180 / Math.PI);
-      flapEl.style.background = `linear-gradient(${gradAngle.toFixed(1)}deg, rgba(16,32,58,0.16) 0%, #f1f3f6 12%, #ffffff 42%, #ffffff 74%, #e2e6ec 100%)`;
-
-      const shadowW = 24 + arc * 52;
-      castShadowEl.style.clipPath = `polygon(${(tx - shadowW).toFixed(1)}px 0px, ${(tx + 2).toFixed(1)}px 0px, ${(bx + 2).toFixed(1)}px ${H}px, ${(bx - shadowW * 0.85).toFixed(1)}px ${H}px)`;
-      castShadowEl.style.background = `linear-gradient(${(gradAngle - 90).toFixed(1)}deg, rgba(2,24,58,${(0.32 * arc).toFixed(3)}) 0%, rgba(2,24,58,${(0.11 * arc).toFixed(3)}) 48%, rgba(2,24,58,0) 100%)`;
-
-      const uW = 14 + arc * 36;
-      underShadowEl.style.clipPath = `polygon(${(tx - 2).toFixed(1)}px 0px, ${(tx + uW).toFixed(1)}px 0px, ${(bx + uW).toFixed(1)}px ${H}px, ${(bx - 2).toFixed(1)}px ${H}px)`;
-      underShadowEl.style.background = `linear-gradient(${(gradAngle - 90).toFixed(1)}deg, rgba(2,24,58,0) 0%, rgba(2,24,58,${(0.16 * arc).toFixed(3)}) 100%)`;
-    }
-    const op = Math.min(1, arc * 1.4).toFixed(3);
-    flapEl.style.opacity = op;
-    castShadowEl.style.opacity = op;
-    underShadowEl.style.opacity = op;
-  }
-
-  function renderMobileCurlFlip(fromLeafIdx, toLeafIdx, direction) {
+  function renderSimpleTransition(direction) {
     cancelActiveFlip();
     playPageFlipSound(direction);
-
-    const oldLeaf = mobileLeaves[fromLeafIdx];
-    const newLeaf = mobileLeaves[toLeafIdx];
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      renderStatic();
-      return;
-    }
-
-    updateBookScale(true);
-    viewport.innerHTML = `
-      <div class="curl-stage">
-        <div class="curl-layer curl-layer--under">${renderSingleLeafContent(newLeaf)}</div>
-        <div class="curl-cast-shadow" aria-hidden="true"></div>
-        <div class="curl-layer curl-layer--old">${renderSingleLeafContent(oldLeaf)}</div>
-        <div class="curl-under-shadow" aria-hidden="true"></div>
-        <div class="curl-flap" aria-hidden="true"></div>
-      </div>
-    `;
-
-    currentPage = newLeaf.pageIndex;
-    updateChrome(currentPage, toLeafIdx);
-
-    const oldLayer = viewport.querySelector(".curl-layer--old");
-    const flapEl = viewport.querySelector(".curl-flap");
-    const castShadowEl = viewport.querySelector(".curl-cast-shadow");
-    const underShadowEl = viewport.querySelector(".curl-under-shadow");
-
-    const finish = () => {
-      cancelActiveFlip();
-      viewport.innerHTML = renderSingleLeafContent(newLeaf);
-    };
-
-    applyDiagonalCurlFrame(0, BOOK_LEAF_W, BOOK_H, direction, oldLayer, flapEl, castShadowEl, underShadowEl);
-
-    const startTime = performance.now();
-    function tick(now) {
-      const t = Math.min(1, (now - startTime) / CURL_DURATION);
-      applyDiagonalCurlFrame(t, BOOK_LEAF_W, BOOK_H, direction, oldLayer, flapEl, castShadowEl, underShadowEl);
-      if (t < 1) {
-        flipRaf = requestAnimationFrame(tick);
-      } else {
-        finish();
-      }
-    }
-    flipRaf = requestAnimationFrame(tick);
-    flipTimer = setTimeout(finish, CURL_DURATION + 140);
-  }
-
-  function easePaperTurn(t) {
-    // Smooth natural paper inertia: gentle lift, swift sweep, soft settle
-    return t < 0.5
-      ? 4 * t * t * t
-      : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  function applyPaperPose(
-    t,
-    stageEl,
-    leafEl,
-    shadeFront,
-    shadeBack,
-    edgeFront,
-    edgeBack,
-    underShadow,
-    castShadow,
-    direction,
-    stageFromX,
-    stageToX,
-    isCoverFlip
-  ) {
-    const sign = direction === "next" ? -1 : 1;
-    const eased = easePaperTurn(t);
-    const arc = Math.sin(Math.PI * t);
-    const angle = sign * 180 * eased;
-
-    // Sync cover slide with the exact same easing curve as the rotating leaf
-    if (stageEl && stageFromX !== stageToX) {
-      const sx = stageFromX + (stageToX - stageFromX) * eased;
-      stageEl.style.transform = `translate3d(${sx.toFixed(3)}%, 0, 0)`;
-    }
-
-    if (leafEl) {
-      // Keep hard cover opening/closing rock-solid on its hinge (no wobble/earthquake)
-      const liftZ = isCoverFlip ? 0 : arc * 18;
-      const tiltZ = isCoverFlip ? 0 : sign * arc * 0.55;
-      leafEl.style.transform = `translate3d(0, 0, ${liftZ.toFixed(2)}px) rotateY(${angle.toFixed(3)}deg) rotateZ(${tiltZ.toFixed(3)}deg)`;
-    }
-
-    // Dynamic curved-paper lighting & shading sweep
-    const absDeg = Math.abs(angle);
-    if (shadeFront) {
-      if (absDeg <= 92) {
-        const shadeStrength = Math.sin((absDeg / 90) * Math.PI) * 0.2;
-        const darkCrease = Math.max(0, (absDeg - 40) / 50) * 0.28;
-        const gradDir = direction === "next" ? "90deg" : "270deg";
-        const alpha = Math.min(0.32, shadeStrength * 0.35 + darkCrease);
-        const sheen = Math.max(0, Math.sin((absDeg / 90) * Math.PI) * 0.14);
-        shadeFront.style.opacity = "1";
-        shadeFront.style.background = `linear-gradient(${gradDir}, rgba(2, 24, 58, ${(alpha * 0.45).toFixed(3)}) 0%, rgba(255, 252, 244, ${sheen.toFixed(3)}) 48%, rgba(2, 24, 58, ${alpha.toFixed(3)}) 100%)`;
-      } else {
-        shadeFront.style.opacity = "0";
-      }
-    }
-
-    if (shadeBack) {
-      if (absDeg >= 88) {
-        const rem = 180 - absDeg;
-        const shadeStrength = Math.sin((rem / 90) * Math.PI) * 0.2;
-        const darkCrease = Math.max(0, (140 - absDeg) / 52) * 0.26;
-        const gradDir = direction === "next" ? "270deg" : "90deg";
-        const alpha = Math.min(0.32, shadeStrength * 0.35 + darkCrease);
-        const sheen = Math.max(0, Math.sin((rem / 90) * Math.PI) * 0.14);
-        shadeBack.style.opacity = "1";
-        shadeBack.style.background = `linear-gradient(${gradDir}, rgba(2, 24, 58, ${(alpha * 0.45).toFixed(3)}) 0%, rgba(255, 252, 244, ${sheen.toFixed(3)}) 48%, rgba(2, 24, 58, ${alpha.toFixed(3)}) 100%)`;
-      } else {
-        shadeBack.style.opacity = "0";
-      }
-    }
-
-    if (edgeFront) edgeFront.style.opacity = (arc * 0.85).toFixed(3);
-    if (edgeBack) edgeBack.style.opacity = (arc * 0.85).toFixed(3);
-
-    if (underShadow) {
-      underShadow.style.opacity = (arc * 0.9).toFixed(3);
-    }
-    if (castShadow) {
-      const settleRamp = t > 0.2 ? Math.sin(Math.PI * ((t - 0.2) / 0.8)) : 0;
-      castShadow.style.opacity = (Math.max(0, settleRamp) * 0.82).toFixed(3);
-    }
-  }
-
-  function renderBookFlip(fromIndex, toIndex, direction) {
-    cancelActiveFlip();
-
-    const oldPage = pages[fromIndex];
-    const newPage = pages[toIndex];
-    const oldCtx = buildCtx(fromIndex);
-    const newCtx = buildCtx(toIndex);
-
-    const isOpeningFront = oldPage.type === "cover" && direction === "next" && newPage.type !== "back-cover";
-    const isClosingFront = newPage.type === "cover" && direction === "prev" && oldPage.type !== "back-cover";
-    const isClosingBack = newPage.type === "back-cover" && direction === "next" && oldPage.type !== "cover";
-    const isOpeningBack = oldPage.type === "back-cover" && direction === "prev" && newPage.type !== "cover";
-    const isCoverFlip = isOpeningFront || isClosingFront || isClosingBack || isOpeningBack;
-
-    playPageFlipSound(direction);
-
-    // Jumping directly between non-adjacent single covers falls back to crisp static render
-    if (isSingleCoverType(oldPage) && isSingleCoverType(newPage)) {
-      renderStatic();
-      return;
-    }
-
-    // Desktop inner flips use realistic diagonal curled-paper sweep right over the turning half!
-    if (!isCoverFlip && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      updateBookScale(false);
-      viewport.innerHTML = `
-        <div class="curl-stage curl-stage--spread">
-          <div class="curl-layer curl-layer--under">${renderBookPage(newPage, newCtx)}</div>
-          <div class="curl-cast-shadow" aria-hidden="true"></div>
-          <div class="curl-layer curl-layer--old">${renderBookPage(oldPage, oldCtx)}</div>
-          <div class="curl-under-shadow" aria-hidden="true"></div>
-          <div class="curl-flap" aria-hidden="true"></div>
-        </div>
-      `;
-      updateChrome(toIndex);
-
-      const oldLayer = viewport.querySelector(".curl-layer--old");
-      const flapEl = viewport.querySelector(".curl-flap");
-      const castShadowEl = viewport.querySelector(".curl-cast-shadow");
-      const underShadowEl = viewport.querySelector(".curl-under-shadow");
-
-      const finishCurl = () => {
-        cancelActiveFlip();
-        updateBookScale(isSingleCoverType(newPage));
-        viewport.innerHTML = renderBookPage(newPage, buildCtx(toIndex));
-      };
-
-      applyDiagonalCurlFrame(0, BOOK_SPREAD_W, BOOK_H, direction, oldLayer, flapEl, castShadowEl, underShadowEl);
-      const t0 = performance.now();
-      function curlTick(now) {
-        const t = Math.min(1, (now - t0) / CURL_DURATION);
-        applyDiagonalCurlFrame(t, BOOK_SPREAD_W, BOOK_H, direction, oldLayer, flapEl, castShadowEl, underShadowEl);
-        if (t < 1) {
-          flipRaf = requestAnimationFrame(curlTick);
-        } else {
-          finishCurl();
-        }
-      }
-      flipRaf = requestAnimationFrame(curlTick);
-      flipTimer = setTimeout(finishCurl, CURL_DURATION + 140);
-      return;
-    }
-
-    // Use full spread box during flip so spine aligns smoothly at identical scale
-    updateBookScale(false);
-
-    let stageFromX = 0;
-    let stageToX = 0;
-    let spreadTransparent = false;
-    let baseLeft = "";
-    let baseRight = "";
-    let leafFront = "";
-    let leafBack = "";
-
-    if (isOpeningFront) {
-      stageFromX = -25;
-      stageToX = 0;
-      spreadTransparent = true;
-      baseLeft = '<div class="flip-void"></div>';
-      baseRight = renderRightPanel(newPage, newCtx);
-      leafFront = renderCoverSingle(oldPage, { matchScreen: true, pageNumber: oldCtx.pageNumber, totalPages });
-      leafBack = renderLeftHalf(newPage);
-    } else if (isClosingFront) {
-      stageFromX = 0;
-      stageToX = -25;
-      spreadTransparent = true;
-      baseLeft = '<div class="flip-void"></div>';
-      baseRight = renderRightPanel(oldPage, oldCtx);
-      leafFront = renderLeftHalf(oldPage);
-      leafBack = renderCoverSingle(newPage, { matchScreen: true, pageNumber: newCtx.pageNumber, totalPages });
-    } else if (isClosingBack) {
-      stageFromX = 0;
-      stageToX = 25;
-      spreadTransparent = true;
-      baseLeft = renderLeftHalf(oldPage);
-      baseRight = '<div class="flip-void"></div>';
-      leafFront = renderRightPanel(oldPage, oldCtx);
-      leafBack = renderBackCoverSingle(newPage, { matchScreen: true, pageNumber: newCtx.pageNumber, totalPages });
-    } else if (isOpeningBack) {
-      stageFromX = 25;
-      stageToX = 0;
-      spreadTransparent = true;
-      baseLeft = renderLeftHalf(newPage);
-      baseRight = '<div class="flip-void"></div>';
-      leafFront = renderBackCoverSingle(oldPage, { matchScreen: true, pageNumber: oldCtx.pageNumber, totalPages });
-      leafBack = renderRightPanel(newPage, newCtx);
-    } else {
-      baseLeft = direction === "next" ? renderLeftHalf(oldPage) : renderLeftHalf(newPage);
-      baseRight = direction === "next" ? renderRightPanel(newPage, newCtx) : renderRightPanel(oldPage, oldCtx);
-      leafFront = direction === "next" ? renderRightPanel(oldPage, oldCtx) : renderLeftHalf(oldPage);
-      leafBack = direction === "next" ? renderLeftHalf(newPage) : renderRightPanel(newPage, newCtx);
-    }
-
-    const baseClass = spreadTransparent
-      ? "book-spread book-spread--base book-spread--transparent"
-      : "book-spread book-spread--base";
-    const castSideClass = direction === "next" ? "flip-cast-shadow--left" : "flip-cast-shadow--right";
-    const showCastShadow = !isOpeningFront && !isClosingBack;
-
-    viewport.innerHTML = `
-      <div class="flip-stage">
-        <article class="${baseClass}" aria-label="${escapeHtml(newPage.left?.title || newPage.category)}">
-          ${baseLeft}
-          ${baseRight}
-        </article>
-        <div class="flip-under-shadow flip-under-shadow--${direction}" aria-hidden="true"></div>
-        ${showCastShadow ? `<div class="flip-cast-shadow ${castSideClass}" aria-hidden="true"></div>` : ""}
-        <div class="flip-leaf flip-leaf--${direction}" aria-hidden="true">
-          <div class="flip-face flip-face--front">
-            ${leafFront}
-            <div class="flip-face-shade" data-shade="front"></div>
-            <div class="flip-edge-sheen" data-edge="front"></div>
-          </div>
-          <div class="flip-face flip-face--back">
-            ${leafBack}
-            <div class="flip-face-shade" data-shade="back"></div>
-            <div class="flip-edge-sheen" data-edge="back"></div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    updateChrome(toIndex);
-
-    const stageEl = viewport.querySelector(".flip-stage");
-    const leafEl = viewport.querySelector(".flip-leaf");
-    const shadeFront = viewport.querySelector('[data-shade="front"]');
-    const shadeBack = viewport.querySelector('[data-shade="back"]');
-    const edgeFront = viewport.querySelector('[data-edge="front"]');
-    const edgeBack = viewport.querySelector('[data-edge="back"]');
-    const underShadow = viewport.querySelector(".flip-under-shadow");
-    const castShadow = viewport.querySelector(".flip-cast-shadow");
-
-    const finishFlip = () => {
-      cancelActiveFlip();
-      updateBookScale(isSingleCoverType(newPage));
-      viewport.innerHTML = renderBookPage(newPage, buildCtx(toIndex));
-    };
-
-    applyPaperPose(
-      0,
-      stageEl,
-      leafEl,
-      shadeFront,
-      shadeBack,
-      edgeFront,
-      edgeBack,
-      underShadow,
-      castShadow,
-      direction,
-      stageFromX,
-      stageToX,
-      isCoverFlip
-    );
-
-    const startTime = performance.now();
-    function tick(now) {
-      const elapsed = now - startTime;
-      const t = Math.min(1, elapsed / FLIP_DURATION);
-      applyPaperPose(
-        t,
-        stageEl,
-        leafEl,
-        shadeFront,
-        shadeBack,
-        edgeFront,
-        edgeBack,
-        underShadow,
-        castShadow,
-        direction,
-        stageFromX,
-        stageToX,
-        isCoverFlip
-      );
-      if (t < 1) {
-        flipRaf = requestAnimationFrame(tick);
-      } else {
-        finishFlip();
-      }
-    }
-    flipRaf = requestAnimationFrame(tick);
-
-    // Fallback safety timer in case tab is backgrounded
-    flipTimer = setTimeout(finishFlip, FLIP_DURATION + 140);
-  }
-
-  function renderMobileFlip(fromIndex, toIndex, direction) {
-    cancelActiveFlip();
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      renderStatic();
-      return;
-    }
-
-    const oldPage = pages[fromIndex];
-    const newPage = pages[toIndex];
-    const basePage = direction === "next" ? newPage : oldPage;
-    const baseIndex = direction === "next" ? toIndex : fromIndex;
-    const sheetPage = direction === "next" ? oldPage : newPage;
-    const sheetIndex = direction === "next" ? fromIndex : toIndex;
-
-    // Scroll gently back to top of book when navigating on narrow screens
-    if (window.scrollY > 40) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    viewport.classList.toggle("book-viewport--single", isSingleCoverType(newPage));
-    viewport.innerHTML = `
-      <div class="mobile-flip-stage">
-        <div class="mobile-flip-base mobile-flip-base--${direction}">
-          ${renderBookPage(basePage, buildCtx(baseIndex))}
-        </div>
-        <div class="mobile-flip-sheet mobile-flip-sheet--${direction}" aria-hidden="true">
-          ${renderBookPage(sheetPage, buildCtx(sheetIndex))}
-        </div>
-      </div>
-    `;
-
-    updateChrome(toIndex);
-
-    flipTimer = setTimeout(() => {
-      cancelActiveFlip();
-      viewport.classList.toggle("book-viewport--single", isSingleCoverType(newPage));
-      viewport.innerHTML = renderBookPage(newPage, buildCtx(toIndex));
-    }, 580);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animClass = reduced
+      ? ""
+      : direction === "next"
+        ? "page-turn-next"
+        : "page-turn-prev";
+    renderStatic(animClass);
   }
 
   function goToLeaf(leafIndex) {
@@ -929,7 +551,7 @@
     if (viewport.innerHTML.trim() === "") {
       renderStatic();
     } else {
-      renderMobileCurlFlip(prevLeaf, currentLeaf, lastDirection);
+      renderSimpleTransition(lastDirection);
     }
   }
 
@@ -953,7 +575,7 @@
     if (isInitial) {
       renderStatic();
     } else {
-      renderBookFlip(prevIndex, currentPage, lastDirection);
+      renderSimpleTransition(lastDirection);
     }
   }
 
@@ -1281,10 +903,10 @@
     printBook.innerHTML = pages
       .map((page, index) => {
         if (page.type === "cover") {
-          return `<div class="print-sheet print-sheet--single">${renderCoverSingle(page)}</div>`;
+          return `<div class="print-sheet print-sheet--single">${renderCoverSingle(page, { pageNumber: index + 1, totalPages })}</div>`;
         }
         if (page.type === "back-cover") {
-          return `<div class="print-sheet print-sheet--single">${renderBackCoverSingle(page)}</div>`;
+          return `<div class="print-sheet print-sheet--single">${renderBackCoverSingle(page, { pageNumber: index + 1, totalPages })}</div>`;
         }
         const html = renderBookPage(page, buildCtx(index));
         return `<div class="print-sheet">${html}</div>`;
@@ -1318,21 +940,7 @@
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }
 
-  if (btnDownloadPdf) {
-    btnDownloadPdf.addEventListener("click", async () => {
-      const prevLabel = btnDownloadPdf.textContent;
-      btnDownloadPdf.disabled = true;
-      btnDownloadPdf.textContent = "Menyiapkan PDF...";
-      try {
-        buildPrintBook();
-        await waitForPrintAssets();
-        window.print();
-      } finally {
-        btnDownloadPdf.disabled = false;
-        btnDownloadPdf.textContent = prevLabel;
-      }
-    });
-  }
+  // Tombol Unduh PDF kini langsung mengunduh file Profil-Desa-Luyubakti-2026-Cetak.pdf via tautan <a>.
 
   // Salin link halaman aktif (#hal=X)
   if (btnShareLink) {
@@ -1528,6 +1136,109 @@
   });
 
   window.addEventListener("beforeprint", buildPrintBook);
+
+  // Heyzine-style Floating Pill Dock & Bottom Slider Scrubber
+  if (btnHzToc) {
+    btnHzToc.addEventListener("click", () => goToPage(chapterStartMap.toc ?? 1));
+  }
+  if (btnHzSearch) {
+    btnHzSearch.addEventListener("click", () => openSearch());
+  }
+  if (btnHzZoom) {
+    btnHzZoom.addEventListener("click", () => {
+      if (userZoom > 1.15) {
+        resetZoom();
+      } else {
+        userZoom = 1.85;
+        applyZoomTransform(false);
+      }
+    });
+  }
+  if (btnHzSound) {
+    btnHzSound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      try {
+        localStorage.setItem("flipbook_sound", String(soundEnabled));
+      } catch {}
+      updateSoundButton();
+      if (soundEnabled) playPageFlipSound("next");
+    });
+  }
+  if (btnFullscreen) {
+    const syncFsIcon = () => {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      btnFullscreen.classList.toggle("is-fullscreen", isFs);
+      btnFullscreen.setAttribute("aria-pressed", String(isFs));
+      btnFullscreen.title = isFs ? "Keluar layar penuh" : "Layar penuh";
+    };
+    btnFullscreen.addEventListener("click", () => {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (isFs) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+      } else {
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) Promise.resolve(req.call(el)).catch(() => {});
+      }
+    });
+    document.addEventListener("fullscreenchange", syncFsIcon);
+    document.addEventListener("webkitfullscreenchange", syncFsIcon);
+    syncFsIcon();
+  }
+  if (btnHzFirst) {
+    btnHzFirst.addEventListener("click", () => {
+      if (isMobileBookMode()) goToLeaf(0);
+      else goToPage(0);
+    });
+  }
+  if (btnHzLast) {
+    btnHzLast.addEventListener("click", () => {
+      if (isMobileBookMode()) goToLeaf(totalLeaves - 1);
+      else goToPage(totalPages - 1);
+    });
+  }
+  if (hzSlider) {
+    const updateBubble = () => {
+      const maxVal = parseInt(hzSlider.max, 10) || totalPages;
+      const val = parseInt(hzSlider.value, 10) || 1;
+      const pct = maxVal > 1 ? ((val - 1) / (maxVal - 1)) * 100 : 0;
+      hzSlider.style.setProperty("--hz-pct", `${pct.toFixed(2)}%`);
+      if (hzSliderBubble) {
+        hzSliderBubble.style.setProperty("--hz-pct", `${pct.toFixed(2)}%`);
+        if (isMobileBookMode()) {
+          const leaf = mobileLeaves[val - 1];
+          const p = leaf ? pages[leaf.pageIndex] : null;
+          const shortTitle = p?.type === "cover" ? "Sampul" : p?.type === "back-cover" ? "Belakang" : p?.category || "";
+          hzSliderBubble.textContent = shortTitle ? `Lbr. ${val} • ${shortTitle}` : `Lembar ${val}`;
+        } else {
+          const p = pages[val - 1];
+          const shortTitle = p?.type === "cover" ? "Sampul" : p?.type === "back-cover" ? "Sampul Belakang" : p?.category || "";
+          hzSliderBubble.textContent = shortTitle ? `Hal. ${val} • ${shortTitle}` : `Hal. ${val}`;
+        }
+        hzSliderBubble.hidden = false;
+      }
+      if (hzPageLabel) hzPageLabel.textContent = `${val} / ${maxVal}`;
+    };
+    const commitSlider = () => {
+      const val = parseInt(hzSlider.value, 10) || 1;
+      if (hzSliderBubble) hzSliderBubble.hidden = true;
+      if (isMobileBookMode()) {
+        goToLeaf(val - 1);
+      } else {
+        goToPage(val - 1);
+      }
+    };
+    hzSlider.addEventListener("input", updateBubble);
+    hzSlider.addEventListener("change", commitSlider);
+    hzSlider.addEventListener("pointerup", () => {
+      if (hzSliderBubble) hzSliderBubble.hidden = true;
+    });
+    hzSlider.addEventListener("mouseleave", () => {
+      if (hzSliderBubble) hzSliderBubble.hidden = true;
+    });
+  }
+
   function handleViewportChange() {
     const nowMobile = isMobileBookMode();
     if (nowMobile !== lastModeMobile) {
@@ -1543,6 +1254,10 @@
   }
   window.addEventListener("resize", handleViewportChange);
   window.addEventListener("orientationchange", () => setTimeout(handleViewportChange, 120));
+
+  viewport.addEventListener("dragstart", (event) => {
+    event.preventDefault();
+  });
 
   // Inisialisasi awal
   populatePageSelect();

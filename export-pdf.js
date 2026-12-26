@@ -19,7 +19,7 @@ const { spawnSync } = require("child_process");
 const { pathToFileURL } = require("url");
 
 const ROOT_DIR = __dirname;
-const INPUT_HTML = path.join(ROOT_DIR, "index.html");
+const INPUT_HTML = path.join(ROOT_DIR, "book-source.html");
 const OUTPUT_PDF = path.join(ROOT_DIR, "Profil-Desa-Luyubakti-2026-Cetak.pdf");
 const HIDE_ISI = process.argv.includes("--no-isi");
 const BASE_URL = pathToFileURL(INPUT_HTML).href;

@@ -152,6 +152,7 @@ a:focus-visible {
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -3942,9 +3943,22 @@ body:not(.highlight-isi) .isi-tag {
     background: #0f2d59 !important;
   }
   .print-sheet .category-badge,
-  .print-sheet .nomor-badge,
-  .print-sheet .team-table th,
-  .print-sheet .group-card-badge,
+  .print-sheet .nomor-badge {
+    background: #0f2d59 !important;
+    color: #ffffff !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .print-sheet .team-table th {
+    background: transparent !important;
+    color: #022a67 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .print-sheet .group-card-badge {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
   .print-sheet .photo-style--bleed {
     margin-left: -11mm !important;
     margin-right: -11mm !important;
@@ -4319,11 +4333,12 @@ body:not(.highlight-isi) .isi-tag {
    - Quiet open-paper footnotes & contact blocks (true printed book!)
    ========================================================= */
 
-/* 1. Inline Typographic Metadata (Replaces Boxy Pill Badges) */
+/* 1. Inline Typographic Metadata (Replaces Boxy Pill Badges, zero trailing dots) */
 .profile-short-info,
 .kkn-meta-chips {
-  gap: 3px 0 !important;
-  row-gap: 2px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px 16px !important;
   margin-top: 5px !important;
 }
 
@@ -4331,21 +4346,16 @@ body:not(.highlight-isi) .isi-tag {
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
-  padding: 0 10px 0 0 !important;
-  margin-right: 10px !important;
-  font-size: 0.74rem !important;
-  line-height: 1.4 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0.72rem !important;
+  line-height: 1.38 !important;
   color: #46566d !important;
-  position: relative;
 }
 
-.info-chip:not(:last-child)::after {
-  content: "•";
-  position: absolute;
-  right: -1px;
-  top: 0;
-  color: #9ab0ce;
-  font-weight: 700;
+.info-chip::after {
+  content: none !important;
+  display: none !important;
 }
 
 .info-chip strong {
@@ -5316,6 +5326,13 @@ body:not(.highlight-isi) .isi-tag {
     height: 120px !important;
   }
 
+  /* Match HTML CSR cover header logo size in print/PDF */
+  .single-cover .csr-cover-logo.cover-crest--logo {
+    width: 52px !important;
+    height: 52px !important;
+    margin: 0 !important;
+  }
+
   .single-cover .cover-title {
     font-size: 1.75rem !important;
     margin: 12px 0 10px !important;
@@ -5389,29 +5406,59 @@ body:not(.highlight-isi) .isi-tag {
   }
 
   .print-sheet .kkn-members-grid--split {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
-    gap: 3mm !important;
-    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5mm !important;
+    height: auto !important;
+    margin-top: 1.5mm !important;
   }
 
   .print-sheet .kkn-member-card--split {
-    height: 100% !important;
-    padding: 3mm 3.5mm !important;
-    gap: 3.5mm !important;
+    height: auto !important;
+    padding: 3.5mm 3.5mm !important;
+    gap: 4mm !important;
+    overflow: visible !important;
   }
 
   .print-sheet .kkn-member-photo--split {
-    height: 100% !important;
-    width: auto !important;
+    width: 31mm !important;
+    min-width: 31mm !important;
+    height: 41.3mm !important;
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
     aspect-ratio: 3 / 4 !important;
+  }
+
+  .print-sheet .kkn-members-grid--solo .kkn-member-card--split {
+    display: block !important;
+    padding: 4.5mm 5mm !important;
+  }
+
+  .print-sheet .kkn-members-grid--solo .kkn-member-photo--split {
+    display: block !important;
+    width: 38mm !important;
+    min-width: 38mm !important;
+    height: 50mm !important;
+    margin: 0 auto 4mm !important;
+  }
+
+  .print-sheet .kkn-members-grid--solo .kkn-member-info--split {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .print-sheet .kkn-members-grid--solo .kkn-member-msg--split {
+    font-size: 0.67rem !important;
+    line-height: 1.38 !important;
+    margin-top: 2.5mm !important;
+    padding-top: 2.5mm !important;
   }
 
   .print-sheet .kkn-photo-img {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
+    object-position: top center !important;
   }
 
   .print-sheet .page-photo-img {
@@ -6130,7 +6177,839 @@ body:not(.highlight-isi) .isi-tag {
   }
 }
 
+/* =========================================================
+   HEYZINE-STYLE MAGAZINE VIEWER EXPERIENCE
+   (Floating frosted pill dock, interactive slider scrubber,
+    dynamic stacked paper depth, fullscreen & ambient stage)
+   ========================================================= */
+body.hud-hidden {
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(255, 255, 255, 0.78) 0%, rgba(226, 233, 244, 0.85) 56%, rgba(206, 217, 234, 0.96) 100%);
+}
+
+body.hud-hidden .stage {
+  padding: 58px 20px 64px !important;
+}
+
+/* Floating translucent frosted-glass control dock (top-right, like Heyzine) */
+.hz-controls {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(2, 42, 103, 0.12);
+  box-shadow: 0 8px 24px rgba(2, 24, 58, 0.12), 0 1px 3px rgba(2, 24, 58, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: top 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body:not(.hud-hidden) .hz-controls {
+  display: none;
+}
+
+.hz-ctrl-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #163056;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.hz-ctrl-btn:hover {
+  background: rgba(2, 42, 103, 0.09);
+  color: #022a67;
+}
+
+.hz-ctrl-btn:active {
+  transform: scale(0.95);
+}
+
+.hz-ctrl-btn:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 1px;
+}
+
+.hz-ctrl-btn .sound-icon--off,
+.hz-ctrl-btn .fs-icon--exit,
+.hz-ctrl-btn .hz-zoom-out-icon,
+.hz-ctrl-btn .hud-icon--close {
+  display: none;
+}
+
+.hz-ctrl-btn.is-muted .sound-icon--on,
+.hz-ctrl-btn.is-fullscreen .fs-icon--enter,
+.hz-ctrl-btn.is-zoomed .hz-zoom-in-icon {
+  display: none;
+}
+
+.hz-ctrl-btn.is-muted .sound-icon--off,
+.hz-ctrl-btn.is-fullscreen .fs-icon--exit,
+.hz-ctrl-btn.is-zoomed .hz-zoom-out-icon {
+  display: block;
+}
+
+.hz-ctrl-btn.is-muted {
+  color: #6b7c93;
+}
+
+.hz-ctrl-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(2, 42, 103, 0.14);
+  margin: 0 3px;
+}
+
+.hz-ctrl-btn--menu {
+  background: rgba(2, 42, 103, 0.07);
+  padding: 0 10px 0 8px;
+}
+
+/* Keep the standalone close pill visible when the full top/bottom bars are open */
+body:not(.hud-hidden) .hz-controls {
+  display: inline-flex;
+  top: 76px;
+  right: 16px;
+  padding: 3px 5px;
+  background: #022a67;
+  border-color: #022a67;
+}
+
+body:not(.hud-hidden) .hz-controls > *:not(#btn-hud-toggle) {
+  display: none !important;
+}
+
+body:not(.hud-hidden) .hz-ctrl-btn--menu {
+  background: transparent;
+  color: #ffffff;
+}
+
+body:not(.hud-hidden) .hz-ctrl-btn--menu .hud-icon--open {
+  display: none;
+}
+
+body:not(.hud-hidden) .hz-ctrl-btn--menu .hud-icon--close {
+  display: block;
+}
+
+/* Interactive Bottom Page Slider Scrubber (Heyzine show_slider: 3) */
+.hz-page-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 55;
+  width: min(460px, calc(100vw - 32px));
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(2, 42, 103, 0.12);
+  box-shadow: 0 8px 24px rgba(2, 24, 58, 0.12), 0 1px 3px rgba(2, 24, 58, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body:not(.hud-hidden) .hz-page-bar {
+  display: none;
+}
+
+.hz-bar-edge {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #163056;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.hz-bar-edge:hover:not(:disabled) {
+  background: rgba(2, 42, 103, 0.09);
+}
+
+.hz-bar-edge:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.hz-slider-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.hz-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #022a67 0%,
+    #022a67 var(--hz-pct, 0%),
+    rgba(2, 42, 103, 0.18) var(--hz-pct, 0%),
+    rgba(2, 42, 103, 0.18) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.hz-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #022a67;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(2, 24, 58, 0.32);
+  cursor: grab;
+  transition: transform 0.12s ease;
+}
+
+.hz-slider::-webkit-slider-thumb:hover,
+.hz-slider:active::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+
+.hz-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #022a67;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(2, 24, 58, 0.32);
+  cursor: grab;
+}
+
+.hz-slider-bubble {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: var(--hz-pct, 0%);
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #022a67;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(2, 24, 58, 0.25);
+}
+
+.hz-slider-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #022a67;
+}
+
+.hz-slider-bubble[hidden] {
+  display: none;
+}
+
+.hz-page-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #022a67;
+  white-space: nowrap;
+  min-width: 44px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Realistic Stacked Paper Depth Thickness (left & right outer edges) */
+.book-depth {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  width: var(--depth-w, 0px);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: width 0.28s ease, opacity 0.22s ease;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f8f4ea 0px,
+      #f8f4ea 1px,
+      #d8d1c2 1px,
+      #d8d1c2 2px
+    );
+  box-shadow: 0 8px 18px rgba(2, 24, 58, 0.14);
+}
+
+.book-depth--left {
+  left: calc(-1 * var(--depth-w, 0px) + 1px);
+  border-radius: 6px 0 0 6px;
+  border-left: 1px solid rgba(2, 24, 58, 0.22);
+  border-top: 1px solid rgba(2, 24, 58, 0.12);
+  border-bottom: 1px solid rgba(2, 24, 58, 0.12);
+}
+
+.book-depth--right {
+  right: calc(-1 * var(--depth-w, 0px) + 1px);
+  border-radius: 0 6px 6px 0;
+  border-right: 1px solid rgba(2, 24, 58, 0.22);
+  border-top: 1px solid rgba(2, 24, 58, 0.12);
+  border-bottom: 1px solid rgba(2, 24, 58, 0.12);
+}
+
+@media screen and (max-width: 960px) {
+  body.hud-hidden .stage {
+    padding: 56px 10px 64px !important;
+  }
+  body.hud-hidden .nav-arrow {
+    display: none !important;
+  }
+  .hz-controls {
+    top: 10px;
+    right: 10px;
+    padding: 4px 6px;
+  }
+  body:not(.hud-hidden) .hz-controls {
+    top: 62px;
+    right: 10px;
+  }
+  .hz-ctrl-btn {
+    height: 30px;
+    min-width: 30px;
+    padding: 0 6px;
+  }
+  .hz-page-bar {
+    width: calc(100vw - 20px);
+    max-width: 390px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    height: 36px;
+  }
+  .book-depth {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   SWISS-EDITORIAL BOOK FIXES (Gambar 1–5 Anti-Slop Polish)
+   Applied identically to Screen & Print PDF source of truth
+   ========================================================= */
+
+/* 1. Daftar Isi (Hal. 4): clean Swiss book index, zero pill clutter, all 8 chapters fit */
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  border-top: 1.5px solid #022a67;
+}
+
+.toc-item {
+  display: grid !important;
+  grid-template-columns: 28px minmax(0, 1fr) 28px !important;
+  column-gap: 10px !important;
+  align-items: baseline !important;
+  padding: 8px 2px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(2, 42, 103, 0.11) !important;
+  background: transparent !important;
+}
+
+.toc-num {
+  width: 24px !important;
+  height: auto !important;
+  background: transparent !important;
+  color: #022a67 !important;
+  font-family: var(--font-serif) !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  display: inline-block !important;
+  text-align: left !important;
+  flex-shrink: 0 !important;
+}
+
+.toc-info {
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+.toc-info strong {
+  font-family: var(--font-serif) !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #0f2442 !important;
+}
+
+.toc-info small {
+  display: block !important;
+  font-size: 0.7rem !important;
+  line-height: 1.32 !important;
+  color: #526277 !important;
+  margin-top: 1.5px !important;
+}
+
+.toc-dots {
+  display: none !important;
+}
+
+.toc-page {
+  min-width: 24px !important;
+  text-align: right !important;
+  font-family: var(--font-serif) !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #022a67 !important;
+}
+
+/* 2. Profil Umum (Hal. 5): crisp stacked label-over-value inside 2-column grid */
+.info-grid-2 .kv-list {
+  display: grid !important;
+  gap: 8px !important;
+}
+
+.info-grid-2 .kv-list li {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 1px !important;
+  padding-bottom: 6px !important;
+  border-bottom: 1px solid rgba(2, 42, 103, 0.09) !important;
+}
+
+.info-grid-2 .kv-list li:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.info-grid-2 .kv-list span {
+  font-size: 0.64rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #64748b !important;
+  text-align: left !important;
+}
+
+.info-grid-2 .kv-list strong {
+  font-size: 0.81rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: #0f2442 !important;
+  text-align: left !important;
+}
+
+/* 3. Ringkasan UMKM (Hal. 19): perfectly aligned top micro-eyebrows, zero dark pill boxes */
+.summary-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+
+.group-card {
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-top: 2px solid #022a67 !important;
+  background: #f6f8fc !important;
+  padding: 10px 11px 12px !important;
+}
+
+.group-card-badge {
+  display: block !important;
+  background: transparent !important;
+  color: #b7791f !important;
+  padding: 0 !important;
+  margin: 0 0 6px !important;
+  border-radius: 0 !important;
+  font-size: 0.59rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.25 !important;
+  min-height: 2.5em;
+  text-transform: uppercase !important;
+}
+
+.group-card h4 {
+  margin: 0 0 5px !important;
+  font-family: var(--font-serif) !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  color: #022a67 !important;
+}
+
+.group-card p {
+  margin: 0 !important;
+  font-size: 0.72rem !important;
+  line-height: 1.44 !important;
+  color: #3a4a60 !important;
+}
+
+/* 4. UMKM 2-Profil (Hal. 20, 22, etc.): tidy 2-column metadata grid, zero dangling bullets */
+.right-body:has(.profile-card--compact) {
+  gap: 8px !important;
+}
+
+.right-body:has(.profile-card--compact) .right-section-header {
+  border-bottom: none !important;
+  padding-bottom: 1px !important;
+  margin-bottom: 0 !important;
+}
+
+.profile-card--compact {
+  padding: 5px 0 4px !important;
+  gap: 4px !important;
+}
+
+.profile-card--compact .profile-header {
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+.profile-card--compact .profile-short-info,
+.profile-card:not(.profile-card--compact) .profile-short-info {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 3px 14px !important;
+  margin-top: 5px !important;
+  align-items: start !important;
+}
+
+.profile-card .profile-short-info .info-chip {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.67rem !important;
+  line-height: 1.28 !important;
+  color: #1f334f !important;
+}
+
+.profile-card .profile-short-info .info-chip strong {
+  font-size: 0.56rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.055em !important;
+  text-transform: uppercase !important;
+  color: #64748b !important;
+  line-height: 1.2 !important;
+}
+
+.profile-card--compact .info-chip::after {
+  content: none !important;
+  display: none !important;
+}
+
+.profile-card--compact .profile-description {
+  font-size: 0.71rem !important;
+  line-height: 1.38 !important;
+  margin-top: 1px !important;
+}
+
+.profile-card--compact .contact-box {
+  background: #f4f7fc !important;
+  border: none !important;
+  border-top: 1.5px solid #022a67 !important;
+  border-bottom: 1px solid #d7e0ed !important;
+  border-radius: 0 !important;
+  padding: 5px 9px !important;
+}
+
+.profile-card--compact .notes-box {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #d7e0ed !important;
+  padding: 4px 0 0 !important;
+}
+
+.profile-card--compact .notes-box-text {
+  font-size: 0.68rem !important;
+  line-height: 1.28 !important;
+}
+
+.profile-card--compact + .profile-card--compact {
+  border-top: 1.5px solid #022a67 !important;
+  margin-top: 3px !important;
+  padding-top: 8px !important;
+}
+
+/* 5. KKN Member Cards (Hal. 34–38): balanced readable scale, zero clipping */
+.kkn-members-grid--duo {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  height: auto !important;
+}
+
+.kkn-member-card--split,
+.kkn-member-info--split {
+  overflow: visible !important;
+}
+
+.kkn-members-grid--duo .kkn-member-name--split {
+  font-size: 0.96rem !important;
+}
+
+.kkn-members-grid--duo .kkn-member-row--split {
+  font-size: 0.72rem !important;
+  line-height: 1.32 !important;
+}
+
+.kkn-members-grid--duo .kkn-member-msg--split {
+  font-size: 0.66rem !important;
+  line-height: 1.36 !important;
+  margin-top: 6px !important;
+  color: #263850 !important;
+}
+
+.kkn-members-grid--duo .kkn-member-photo--split {
+  width: 112px !important;
+  min-width: 112px !important;
+  height: 149px !important;
+  flex: 0 0 auto !important;
+}
+
+.kkn-members-grid--solo .kkn-member-name--split {
+  font-size: 1.12rem !important;
+}
+
+.kkn-members-grid--solo .kkn-member-row--split {
+  font-size: 0.8rem !important;
+  line-height: 1.35 !important;
+}
+
+.kkn-members-grid--solo .kkn-member-msg--split {
+  font-size: 0.72rem !important;
+  line-height: 1.46 !important;
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+  color: #263850 !important;
+}
+
+/* 6. Tim Penyusun Table (Hal. 40): clean Swiss hairline editorial table */
+.team-table--full {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  font-size: 0.78rem !important;
+  border-top: 1.5px solid #022a67 !important;
+}
+
+.team-table--full thead th {
+  background: transparent !important;
+  color: #022a67 !important;
+  padding: 9px 10px 8px 0 !important;
+  font-size: 0.63rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid #022a67 !important;
+  text-align: left !important;
+}
+
+.team-table--full thead th:nth-child(1),
+.team-table--full tbody td:nth-child(1) {
+  width: 27% !important;
+}
+
+.team-table--full thead th:nth-child(2),
+.team-table--full tbody td:nth-child(2) {
+  width: 50% !important;
+}
+
+.team-table--full thead th:nth-child(3),
+.team-table--full tbody td:nth-child(3) {
+  width: 23% !important;
+  padding-right: 0 !important;
+}
+
+.team-table--full tbody td {
+  padding: 11px 12px 11px 0 !important;
+  vertical-align: top !important;
+  line-height: 1.42 !important;
+  border-bottom: 1px solid rgba(2, 42, 103, 0.12) !important;
+  color: #23364f !important;
+}
+
+.team-table--full tbody td:nth-child(1) {
+  font-weight: 600 !important;
+  color: #0f2442 !important;
+}
+
+.team-table--full tbody td:nth-child(3) {
+  color: #526277 !important;
+  font-size: 0.73rem !important;
+}
+
+/* 7. Posyandu Schedule List (Hal. 18): clean single-column rows, zero broken times */
+.facts-grid--list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-top: 1.5px solid #022a67 !important;
+  border-bottom: 1px solid rgba(2, 42, 103, 0.16) !important;
+}
+
+.facts-grid--list .fact-box {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 6.5px 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid rgba(2, 42, 103, 0.1) !important;
+  background: transparent !important;
+}
+
+.facts-grid--list .fact-box:last-child {
+  border-bottom: none !important;
+}
+
+.facts-grid--list .fact-box-label {
+  font-size: 0.69rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #0f2442 !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+
+.facts-grid--list .fact-box-value {
+  font-size: 0.67rem !important;
+  font-weight: 500 !important;
+  color: #45566d !important;
+  white-space: nowrap !important;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+  margin: 0 !important;
+}
+
 @media print {
+  .print-sheet .panel-right--toc {
+    padding-right: 21mm !important;
+  }
+  .print-sheet .kkn-members-grid--duo {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5mm !important;
+    height: auto !important;
+  }
+  .print-sheet .kkn-members-grid--duo .kkn-member-card--split {
+    padding: 3.5mm 3.5mm !important;
+    gap: 4mm !important;
+    height: auto !important;
+  }
+  .print-sheet .kkn-members-grid--duo .kkn-member-msg--split {
+    font-size: 0.65rem !important;
+    line-height: 1.35 !important;
+  }
+  .print-sheet .group-card-badge {
+    background: transparent !important;
+    color: #b7791f !important;
+    padding: 0 !important;
+  }
+  .print-sheet .info-chip::after {
+    content: none !important;
+    display: none !important;
+  }
+  .print-sheet .info-grid-2 .kv-list li {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .print-sheet .info-grid-2 .kv-list strong {
+    text-align: left !important;
+  }
+  .print-sheet .team-table--full thead th {
+    background: transparent !important;
+    color: #022a67 !important;
+  }
+}
+
+/* =========================================================
+   SIMPLE CONSISTENT PAGE TRANSITION (Desktop & Mobile)
+   Clean, fast, zero clipping, zero stuck overlays
+   ========================================================= */
+@keyframes simpleTurnInNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes simpleTurnInPrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mobile-leaf-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.page-turn-next {
+  animation: simpleTurnInNext 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-turn-prev {
+  animation: simpleTurnInPrev 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media print {
+  .hz-controls,
+  .hz-page-bar,
+  .book-depth,
   .hud-toggle-btn,
   .zoom-toolbar,
   .mobile-nav-btn,

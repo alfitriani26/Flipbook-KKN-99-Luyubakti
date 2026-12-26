@@ -822,13 +822,15 @@ const FLIPBOOK_DATA = {
           ],
           description:
             "Tersebar di lima dusun Desa Luyubakti dengan 5 kader di tiap unit. Jadwal rutin bulanan berdasarkan pendataan lapangan:",
+          factsLayout: "list",
           facts: [
             { label: "Cilangkap I (dekat MDT Miftahul Huda)", value: "Dusun Cilangkap • Tgl 7 • 08.00–10.00" },
             { label: "Cilangkap II (kawasan SDN Cilangkap)", value: "Dusun Cilangkap • Tgl 15 • 10.00–11.00" },
             { label: "Posyandu Dangdeur", value: "Dusun Karangsari • Tgl 10 • 08.00–10.00" },
             { label: "Posyandu Cicanir", value: "Dusun Mulyasari • Tgl 10 • 10.00–11.00" },
             { label: "Posyandu Bunisari", value: "Dusun Bunisari • Tgl 5 • 08.00–10.00" },
-            { label: "Cikuya Girang & Legok Kapol", value: "Mulyasari (Tgl 17, 10–11) • Karangsari (Tgl 12, 10–11)" }
+            { label: "Posyandu Cikuya Girang", value: "Dusun Mulyasari • Tgl 17 • 10.00–11.00" },
+            { label: "Posyandu Legok Kapol", value: "Dusun Karangsari • Tgl 12 • 10.00–11.00" }
           ],
           contactBox: [
             { label: "Cakupan Wilayah", value: "5 Dusun Desa Luyubakti, Kec. Puspahiang", full: true },

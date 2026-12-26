@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#022a67" />
+  <meta name="description" content="Flipbook Profil Desa Luyubakti Tahun 2026: informasi wilayah, pendidikan, kesehatan, UMKM, dan fasilitas desa di Kecamatan Puspahiang." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Flipbook Profil Desa Luyubakti 2026" />
+  <meta property="og:description" content="Informasi wilayah, sejarah, pendidikan, kesehatan, UMKM, dan fasilitas Desa Luyubakti, Kecamatan Puspahiang, Kabupaten Tasikmalaya." />
+  <meta property="og:image" content="logo-kkn99-mark.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>Flipbook Profil Desa Luyubakti 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="hud-hidden">
+  <!-- Floating Heyzine-style Magazine Control Pill (Top-Right) -->
+  <div id="hz-controls" class="hz-controls" role="toolbar" aria-label="Kontrol Flipbook">
+    <button id="btn-hz-toc" class="hz-ctrl-btn" type="button" title="Daftar Isi" aria-label="Daftar Isi">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h10"></path>
+      </svg>
+    </button>
+    <button id="btn-hz-search" class="hz-ctrl-btn" type="button" title="Cari di dalam buku (Ctrl+K)" aria-label="Cari di dalam buku">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+    </button>
+    <button id="btn-hz-zoom" class="hz-ctrl-btn" type="button" title="Perbesar / Reset zoom" aria-label="Perbesar atau reset zoom">
+      <svg class="hz-zoom-in-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path>
+      </svg>
+      <svg class="hz-zoom-out-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5M8 11h6"></path>
+      </svg>
+    </button>
+    <button id="btn-hz-sound" class="hz-ctrl-btn" type="button" title="Matikan / nyalakan suara balik kertas" aria-label="Suara balik kertas" aria-pressed="true">
+      <svg class="sound-icon sound-icon--on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="sound-icon sound-icon--off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+    <a id="btn-hz-download" class="hz-ctrl-btn" href="Profil-Desa-Luyubakti-2026-Cetak.pdf" download="Profil-Desa-Luyubakti-2026-Cetak.pdf" title="Unduh PDF" aria-label="Unduh PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m0 0-4-4m4 4 4-4"></path>
+        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+      </svg>
+    </a>
+    <button id="btn-fullscreen" class="hz-ctrl-btn" type="button" title="Layar penuh" aria-label="Layar penuh" aria-pressed="false">
+      <svg class="fs-icon fs-icon--enter" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+      </svg>
+      <svg class="fs-icon fs-icon--exit" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 14h6v6m10-10h-6V4m0 6 7-7M3 21l7-7"></path>
+      </svg>
+    </button>
+    <span class="hz-ctrl-sep" aria-hidden="true"></span>
+    <button id="btn-hud-toggle" class="hz-ctrl-btn hz-ctrl-btn--menu" type="button" aria-expanded="false" aria-label="Tampilkan / sembunyikan menu lengkap" title="Menu lengkap">
+      <svg class="hud-icon hud-icon--open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="5" cy="12" r="1.4" fill="currentColor"></circle>
+        <circle cx="12" cy="12" r="1.4" fill="currentColor"></circle>
+        <circle cx="19" cy="12" r="1.4" fill="currentColor"></circle>
+      </svg>
+      <svg class="hud-icon hud-icon--close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+      <span id="hud-page-chip" class="hud-page-chip">1/41</span>
+    </button>
+  </div>
+  <div class="app-shell">
+    <!-- Top Control Bar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button id="btn-cover" class="brand-btn" type="button" title="Kembali ke Sampul">
+          <span class="brand-emblem brand-emblem--logo" aria-hidden="true">
+            <img class="brand-logo" src="logo-kkn99-mark.png" alt="Logo KKN 99 Desa Luyubakti" />
+          </span>
+          <span class="brand-text">
+            <strong>Profil Desa Luyubakti</strong>
+            <small>Kecamatan Puspahiang, Kabupaten Tasikmalaya (2026)</small>
+          </span>
+        </button>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Navigasi Cepat">
+        <button id="btn-toc" class="tool-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"></path>
+          </svg>
+          Daftar Isi
+        </button>
+        <button id="btn-search" class="tool-btn" type="button" title="Cari isi buku (Ctrl+K atau /)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          Cari
+        </button>
+        <select id="page-select" class="page-select" aria-label="Pilih Halaman"></select>
+        <button id="btn-share-link" class="tool-btn" type="button" title="Salin link halaman ini">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span id="share-link-label">Salin Link</span>
+        </button>
+        <button id="btn-highlight-isi" class="tool-btn tool-btn--active" type="button" aria-pressed="true" title="Sorot bagian yang masih perlu diisi">
+          Sorot [isi] <span id="isi-count-pill" class="count-pill">0</span>
+        </button>
+        <button id="btn-sound" class="tool-btn tool-btn--sound tool-btn--active" type="button" aria-pressed="true" aria-label="Suara balik kertas" title="Matikan / nyalakan suara balik kertas">
+          <svg class="sound-icon sound-icon--on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="sound-icon sound-icon--off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="sound-label">Suara</span>
+        </button>
+        <a id="btn-download-pdf" class="tool-btn tool-btn--primary" href="Profil-Desa-Luyubakti-2026-Cetak.pdf" download="Profil-Desa-Luyubakti-2026-Cetak.pdf" title="Unduh file PDF Profil Desa Luyubakti 2026">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4"></path>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+          </svg>
+          Unduh PDF
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Flipbook Stage -->
+    <main class="stage" aria-live="polite">
+      <button id="btn-prev" class="nav-arrow nav-arrow--prev" type="button" aria-label="Halaman sebelumnya" title="Halaman sebelumnya (Panah Kiri)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+
+      <div id="book-scale-wrap" class="book-scale-wrap">
+        <div id="book-depth-left" class="book-depth book-depth--left" aria-hidden="true"></div>
+        <div id="book-depth-right" class="book-depth book-depth--right" aria-hidden="true"></div>
+        <div id="book-viewport" class="book-viewport">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- Heyzine-style Floating Bottom Slider Scrubber -->
+      <div id="hz-page-bar" class="hz-page-bar" aria-label="Penggeser halaman">
+        <button id="btn-hz-first" class="hz-bar-edge" type="button" title="Ke halaman pertama" aria-label="Halaman pertama">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 18l-6-6 6-6M7 6v12"></path>
+          </svg>
+        </button>
+        <div class="hz-slider-wrap">
+          <div id="hz-slider-bubble" class="hz-slider-bubble" hidden>Hal. 1</div>
+          <input id="hz-slider" class="hz-slider" type="range" min="1" max="41" value="1" step="1" aria-label="Geser halaman buku" />
+        </div>
+        <span id="hz-page-label" class="hz-page-label">1 / 41</span>
+        <button id="btn-hz-last" class="hz-bar-edge" type="button" title="Ke halaman terakhir" aria-label="Halaman terakhir">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 6l6 6-6 6M17 6v12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="zoom-toolbar" role="group" aria-label="Kontrol zoom buku">
+        <button id="btn-zoom-out" class="zoom-bar-btn" type="button" title="Perkecil buku" aria-label="Perkecil buku">−</button>
+        <button id="btn-reset-zoom" class="zoom-bar-label" type="button" title="Kembalikan ke 100%">
+          <span id="zoom-level-label">100%</span>
+        </button>
+        <button id="btn-zoom-in" class="zoom-bar-btn" type="button" title="Perbesar buku" aria-label="Perbesar buku">+</button>
+      </div>
+
+      <button id="btn-next" class="nav-arrow nav-arrow--next" type="button" aria-label="Halaman berikutnya" title="Halaman berikutnya (Panah Kanan)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+    </main>
+
+    <!-- Bottom Progress & Chapter Quick Bar -->
+    <footer class="bottombar">
+      <div id="chapter-pills" class="chapter-pills" aria-label="Pintasan Bab"></div>
+      <div class="progress-wrap">
+        <button id="btn-mobile-prev" class="mobile-nav-btn" type="button" aria-label="Halaman sebelumnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <div class="progress-info">
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <span id="bottom-page-indicator" class="bottom-indicator">Halaman 1 dari 1</span>
+        </div>
+        <button id="btn-mobile-next" class="mobile-nav-btn" type="button" aria-label="Halaman berikutnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Wadah cetak / ekspor seluruh halaman ke PDF -->
+  <div id="print-book" class="print-book"></div>
+
+  <!-- Dialog Pencarian Cepat -->
+  <dialog id="search-dialog" class="book-dialog" aria-labelledby="search-dialog-title">
+    <div class="dialog-header">
+      <h2 id="search-dialog-title" class="dialog-title">Cari di Dalam Buku</h2>
+      <button id="btn-close-search" class="dialog-close" type="button" aria-label="Tutup pencarian">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <input id="search-input" class="search-input" type="search" placeholder="Cari UMKM, sekolah, dusun, atau topik..." autocomplete="off" />
+      <div id="search-meta" class="search-meta">Ketik kata kunci untuk mencari di seluruh halaman.</div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Lightbox Peta / Gambar -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="Pratinjau gambar layar penuh">
+    <button id="btn-close-lightbox" class="lightbox-close" type="button" aria-label="Tutup pratinjau">&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

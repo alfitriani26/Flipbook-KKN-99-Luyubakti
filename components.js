@@ -37,9 +37,10 @@ function renderProfileCard(profile, compact = false) {
     )
     .join("");
 
+  const factsClass = profile.factsLayout === "list" ? "profile-facts facts-grid--list" : "profile-facts";
   const factsHtml =
     profile.facts && profile.facts.length
-      ? `<div class="profile-facts">
+      ? `<div class="${factsClass}">
           ${profile.facts
             .map(
               (fact) => `
@@ -358,7 +359,7 @@ function renderCoverSingle(page, opts = {}) {
 
         <div class="csr-cover-bottom">
           <span>${escapeHtml(c.location)}</span>
-          <span>${showScreenChrome ? `Halaman ${opts.pageNumber} dari ${opts.totalPages}` : "KKN 99 UNSIL"}</span>
+          <span>${opts.pageNumber && opts.totalPages ? `Halaman ${opts.pageNumber} dari ${opts.totalPages}` : "KKN 99 UNSIL"}</span>
         </div>
       </div>
     </article>
@@ -419,7 +420,7 @@ function renderBackCoverSingle(page, opts = {}) {
 
         <div class="csr-cover-bottom">
           <span>${formatText(bc.note)}</span>
-          <span>${showScreenChrome ? `Halaman ${opts.pageNumber} dari ${opts.totalPages}` : `Edisi ${escapeHtml(bc.year)}`}</span>
+          <span>${opts.pageNumber && opts.totalPages ? `Halaman ${opts.pageNumber} dari ${opts.totalPages}` : `Edisi ${escapeHtml(bc.year)}`}</span>
         </div>
       </div>
     </article>
@@ -541,7 +542,6 @@ function renderTOCBody(ctx) {
       ${ctx.chapters
         .map((chapter) => {
           const targetIndex = ctx.chapterStartMap[chapter.id] ?? 0;
-          const isReady = chapter.status === "Data Tersedia";
           return `
             <button type="button" class="toc-item" data-goto-page="${targetIndex}">
               <span class="toc-num">${escapeHtml(chapter.number)}</span>
@@ -549,10 +549,8 @@ function renderTOCBody(ctx) {
                 <strong>${escapeHtml(chapter.title)}</strong>
                 <small>${escapeHtml(chapter.description)}</small>
               </span>
-              <span class="toc-status ${isReady ? "toc-status--ready" : "toc-status--draft"}">
-                ${escapeHtml(chapter.status)}
-              </span>
-              <span class="toc-page">Hal. ${targetIndex + 1}</span>
+              <span class="toc-dots" aria-hidden="true"></span>
+              <span class="toc-page">${targetIndex + 1}</span>
             </button>
           `;
         })
