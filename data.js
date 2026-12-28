@@ -107,7 +107,7 @@ const FLIPBOOK_DATA = {
           { label: "Edisi", value: "Tahun 2026" },
           { label: "Lokasi", value: "Kec. Puspahiang, Kab. Tasikmalaya" },
           { label: "Penyusun", value: "Tim KKN 99 Desa Luyubakti" },
-          { label: "Penerbit", value: "Pemerintah Desa Luyubakti" },
+          { label: "Penerbit", value: "Tim KKN 99 Desa Luyubakti" },
           { label: "Tahun Terbit", value: "2026" },
           { label: "Cetakan Ke-", value: "Pertama" },
           { label: "Kontak", value: "luyubakti@gmail.com" }
