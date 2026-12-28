@@ -1523,6 +1523,7 @@ const FLIPBOOK_DATA = {
         highlights: [
           { label: "Kelompok", value: "KKN 99 Desa Luyubakti" },
           { label: "Perguruan Tinggi", value: "Universitas Siliwangi" },
+          { label: "Dosen Pembimbing Lapangan", value: "Mufti Ali, M.Pd." },
           { label: "Jumlah Anggota", value: "18 Orang" },
           { label: "Periode", value: "Desember 2026" }
         ]
@@ -1873,11 +1874,12 @@ const FLIPBOOK_DATA = {
           "Profil Desa ini bukan sekadar kumpulan data, melainkan wujud terima kasih dan penghargaan kami atas kesempatan belajar dan mengabdi di Desa Luyubakti. Kami berharap buku ini bermanfaat sebagai rujukan pembangunan dan pengenalan potensi desa ke depan. Mohon maaf atas segala kekurangan dalam penyusunannya. Terima kasih atas sambutan hangat dan pelajaran berharga yang tidak akan kami lupakan."
       },
       team: [
-        { role: "Penanggung Jawab / Pembimbing", name: "Mufti Ali", unit: "Dosen Pembimbing Lapangan KKN 99 Luyubakti" },
+        { role: "Penanggung Jawab / Pembimbing", name: "Mufti Ali, M.Pd.", unit: "Dosen Pembimbing Lapangan KKN 99 Luyubakti" },
         { role: "Koordinator Penyusun", name: "Tim KKN 99 Luyubakti 2026", unit: "Universitas Siliwangi" },
         { role: "Tim Pendataan Pendidikan & Fasilitas", name: "Wina Nuralvia, Syahal Hibatullah, Pirani Radiana Nuraini, Muhammad Hilmi Fauzi Solihin, Ryan Alviansyah, Reisa Aura Fanissa", unit: "KKN 99 Luyubakti" },
         { role: "Tim Pendataan Lembaga Kesehatan", name: "Ratna Pitriani Indah, Cantika Anggita Putri, Asti Hamidah, Nabila Sakila Putri, Ridwan Fauzi Almalik, Syahran Ramdhani", unit: "KKN 99 Luyubakti" },
         { role: "Tim Pendataan & Wawancara UMKM", name: "Isha Alfitriani, Suci Lestary, Elisya Gustina, Nida Rahma Aulia, Alvito Muhammad Nabil, Rafi Syahran Ramadhan", unit: "KKN 99 Luyubakti" },
+        { role: "Desain Peta", name: "Ryan Alviansyah", unit: "KKN 99 Luyubakti" },
         { role: "Desain Flipbook", name: "Isha Alfitriani", unit: "KKN 99 Luyubakti" }
       ]
     },
